@@ -22,13 +22,13 @@ research: Research
 research_lead: The ground supports almost everything we build, yet its behavior remains difficult to predict.
 research_sub: Soils and rocks are porous, granular, and often fractured, and their behavior emerges from interactions between grains and pore fluids. We study the mechanics and multiphysics of these materials across scales, from microscopic processes to engineering systems.
 scales:
-  - name: Grains and Pores
-    text: Microscopic processes
-  - name: Specimen
+  - name: Microscale
+    text: Grains and pore fluids
+  - name: Specimen Scale
     text: Material behavior
-  - name: Site
+  - name: Field Scale
     text: Engineering systems
-scales_alt: Grains with water in their pores, a loaded soil specimen with a band of failure, and a site with a slope and a building on piles, each a closer look at the next
+scales_alt: "Microscale, grains with water in their pores; specimen scale, a loaded soil specimen with a band of failure; field scale, a slope and a building on piles; each a closer look at the next"
 applications: Applications
 related: Related Papers
 figures: From our papers
