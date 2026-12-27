@@ -23,6 +23,18 @@ function initPage(root) {
     // Upright photos: narrower rather than taller than the window.
     g.style.maxWidth = Math.round(660 * Math.min(...split(best).map(sum))) + 'px';
   }
+  // Research: the bar of section links gets its background once it sticks, and marks the current part.
+  const sub = root.querySelector('.sub');
+  if (sub) {
+    const links = [...sub.querySelectorAll('a')], parts = links.map((l) => document.getElementById(l.hash.slice(1)));
+    const mark = () => {
+      if (!sub.isConnected) return removeEventListener('scroll', mark);
+      const line = sub.getBoundingClientRect().bottom, now = parts.findLastIndex((p) => p.getBoundingClientRect().top <= line + 90);
+      sub.classList.toggle('stuck', root.querySelector('.head').getBoundingClientRect().bottom < line);
+      links.forEach((l, i) => { if (i === now) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+    };
+    addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark();
+  }
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const videos = [...root.querySelectorAll('video.auto')], motion = root.querySelector('.motion');
   let on = !still || !motion;
