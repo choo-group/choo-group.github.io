@@ -25,9 +25,6 @@
     link: https://doi.org/10.1007/s10064-026-05168-8
     whole: true
   papers:
-  - title: An agentic-AI calibrate–diagnose–suggest workflow for parameter identification in soil constitutive models
-    venue: Computers and Geotechnics, 2027
-    link: https://doi.org/10.1016/j.compgeo.2026.108851
   - title: 'Influence of drainage direction on creep behavior of soft ground: an experimental investigation'
     venue: Bulletin of Engineering Geology and the Environment, 2026
     link: https://doi.org/10.1007/s10064-026-05168-8
@@ -40,6 +37,9 @@
   - title: 'Extended Barton–Bandis model for rock joints under cyclic loading: Formulation and implicit algorithm'
     venue: International Journal for Numerical and Analytical Methods in Geomechanics, 2023
     link: https://doi.org/10.1002/nag.3472
+  - title: Shear fracture energies of stiff clays and shales
+    venue: Acta Geotechnica, 2021
+    link: https://doi.org/10.1007/s11440-021-01145-5
   illustration_alt: City above a train line, with a tunnel boring machine and the stress it causes in the surrounding ground
 - id: hazards-resilience
   old_id: geohazards-resilience
@@ -79,9 +79,9 @@
   - title: 'Circumventing volumetric locking in explicit material point methods: A simple, efficient, and general approach'
     venue: International Journal for Numerical Methods in Engineering, 2023
     link: https://doi.org/10.1002/nme.7347
-  - title: Revealing the role of forests in the mobility of geophysical flows
-    venue: Computers and Geotechnics, 2023
-    link: https://doi.org/10.1016/j.compgeo.2022.105194
+  - title: Hybrid continuum–discrete simulation of granular impact dynamics
+    venue: Acta Geotechnica, 2022
+    link: https://doi.org/10.1007/s11440-022-01598-2
   - title: Stabilized material point methods for coupled large deformation and fluid flow in porous materials
     venue: Computer Methods in Applied Mechanics and Engineering, 2020
     link: https://doi.org/10.1016/j.cma.2019.112742
@@ -118,9 +118,6 @@
   - title: Coupled material point and level set methods for simulating soils interacting with rigid objects with complex geometry
     venue: Computers and Geotechnics, 2023
     link: https://doi.org/10.1016/j.compgeo.2023.105708
-  - title: Hybrid continuum–discrete simulation of granular impact dynamics
-    venue: Acta Geotechnica, 2022
-    link: https://doi.org/10.1007/s11440-022-01598-2
   - title: A barrier method for frictional contact on embedded interfaces
     venue: Computer Methods in Applied Mechanics and Engineering, 2022
     link: https://doi.org/10.1016/j.cma.2022.114820
@@ -152,19 +149,19 @@
   - title: Roles of temperature-dependent density and viscosity in non-isothermal fracture flow and transport
     venue: Advances in Water Resources, 2026
     link: https://doi.org/10.1016/j.advwatres.2026.105441
-  - title: Hyperspectral imaging with machine learning for non-destructive characterization of compacted bentonite
-    venue: Acta Geotechnica, 2026
-    link: https://doi.org/10.1007/s11440-026-03101-7
   - title: 'Crack opening calculation in phase-field modeling of fluid-filled fracture: A robust and efficient strain-based method'
     venue: Computers and Geotechnics, 2025
     link: https://doi.org/10.1016/j.compgeo.2024.106890
-  - title: Pore-morphology-based estimation of the freezing characteristic curve of water-saturated porous media
-    venue: Water Resources Research, 2024
-    link: https://doi.org/10.1029/2024WR037035
+  - title: Effects of internal airflows on the heat exchange potential and mechanics of energy walls
+    venue: Renewable Energy, 2022
+    link: https://doi.org/10.1016/j.renene.2022.07.135
   - title: Phase-field modeling of rock fractures with roughness
     venue: International Journal for Numerical and Analytical Methods in Geomechanics, 2022
     link: https://doi.org/10.1002/nag.3317
   - title: An anisotropic viscoplasticity model for shale based on layered microstructure homogenization
     venue: International Journal for Numerical and Analytical Methods in Geomechanics, 2021
     link: https://doi.org/10.1002/nag.3167
+  - title: 'Cracking and damage from crystallization in pores: Coupled chemo-hydro-mechanics and phase-field modeling'
+    venue: Computer Methods in Applied Mechanics and Engineering, 2018
+    link: https://doi.org/10.1016/j.cma.2018.01.044
   illustration_alt: Rock caverns storing energy below surface tanks, a deep repository, and snow over frozen ground

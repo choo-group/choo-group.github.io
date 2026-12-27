@@ -9,9 +9,9 @@
   - title: 'GeoWarp: An automatically differentiable and GPU-accelerated implicit MPM framework for geomechanics based on NVIDIA Warp'
     venue: Advances in Engineering Software, 2026
     link: https://doi.org/10.1016/j.advengsoft.2025.104072
-  - title: 'Unstructured moving least squares material point methods: a stable kernel approach with continuous gradient reconstruction on general unstructured tessellations'
-    venue: Computational Mechanics, 2025
-    link: https://doi.org/10.1007/s00466-024-02524-x
+  - title: 'Circumventing volumetric locking in explicit material point methods: A simple, efficient, and general approach'
+    venue: International Journal for Numerical Methods in Engineering, 2023
+    link: https://doi.org/10.1002/nme.7347
   - title: Double-phase-field formulation for mixed-mode fracture in rocks
     venue: Computer Methods in Applied Mechanics and Engineering, 2021
     link: https://doi.org/10.1016/j.cma.2020.113655
