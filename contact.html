@@ -8,22 +8,15 @@ photo: /assets/img/home/campus.jpg
 photo_h: 1065
 photo_alt: Main gate of Seoul National University below Gwanaksan
 photo_y: 60%
+photo_low: true
 ---
-{% include head.html title=site.data.text.contact %}
-<section class="band flush"><div class="in cols"><div><h2>Jinhyun Choo</h2><p>Associate Professor<br>Department of Civil, Urban and Environmental Engineering<br>Seoul National University</p></div><div class="ad"><p><a class="em" data-u="jinhyun.choo" data-d="snu.ac.kr">jinhyun.choo [at] snu.ac.kr</a></p><p>{{ site.data.text.address }}</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Seoul+National+University+Building+35">Directions</a></p></div></div></section>
-<section class="band flush" id="join"><div class="in cols"><h2>Joining the lab</h2><div><p class="big">Our students work with theory, simulation, experiments, and AI on problems from landslides and faults to vehicles on soft ground and underground energy storage.</p><p>We look forward to welcoming new students and collaborators. To ask about joining, please write by email.</p>
-<h3>Student awards</h3>
-<ul class="facts">
-<li><div><a href="/news/yidong-received-phd-dissertation-award">PhD Dissertation Award</a>, KAIST College of Engineering<br>Yidong Zhao</div><span>2025</span></li>
-<li><div><a href="/news/yidong-won-1st-place-in-asce-engineering-mechanics-institution-paper-competition">Winner, student paper competition</a>, ASCE Engineering Mechanics Institute, Poromechanics Committee<br>Yidong Zhao</div><span>2023</span></li>
-<li><div><a href="https://engg.hku.hk/News-Events-Details/6940">Winner, student poster competition</a>, ASCE Engineering Mechanics Institute, Poromechanics Committee<br>Yidong Zhao</div><span>2021</span></li>
-<li><div><a href="https://engg.hku.hk/News-Events-Details/6940">Runner-up, student paper competition</a>, ASCE Engineering Mechanics Institute, Computational Mechanics Committee<br>Fan Fei</div><span>2021</span></li>
-</ul>
-<h3>Where our researchers went next</h3>
-<ul class="facts">
-<li><div><strong>ETH Zurich</strong>, postdoctoral researcher</div><span>Yidong Zhao</span></li>
-<li><div><strong>Lawrence Livermore National Laboratory</strong>, postdoctoral researcher</div><span>Fan Fei</span></li>
-<li><div><strong>Leibniz University Hannover</strong>, junior professor</div><span>Yupeng Jiang</span></li>
-</ul>
-</div></div></section>
-<section class="band flush" id="collaborate"><div class="in cols"><h2>Working together</h2><div><p class="big">We work with companies, institutes, and funding agencies on how ground responds to construction, how machines and tires perform on soil and snow, and how rock behaves deep underground.</p><p>See all <a href="/research#projects">projects and sponsors</a>. To discuss a problem or a project, please write by email.</p></div></div></section>
+{% assign t = site.data.text %}{% include head.html title=t.contact %}
+<section class="band flush"><div class="in reach"><div><h2>{{ t.contact_lead }}</h2>
+<p class="mail"><a class="em" data-u="jinhyun.choo" data-d="snu.ac.kr">jinhyun.choo [at] snu.ac.kr</a></p>
+<p><strong>Jinhyun Choo</strong><br>Associate Professor<br>Department of Civil, Urban and Environmental Engineering<br>Seoul National University</p>
+<p>{{ t.address | replace: "35, 1", "35<br>1" | replace: "gu, Seoul", "gu<br>Seoul" }}</p>
+<p class="kr" lang="ko">{{ t.address_ko }}</p></div>
+<div><figure class="map"><img src="/assets/img/contact/campus.svg" alt="{{ t.map_alt }}" width="1000" height="1126"><span class="here" style="left: 52.1%; top: 81.1%">Building 35</span><span class="dot" style="left: 26.7%; top: 7.4%">Main Gate</span><span style="left: 52.4%; top: 55.5%">Central Library</span></figure>
+<p class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=37.456582,126.952039">Google Maps</a><a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%2035%EB%8F%99">Naver Map</a><small>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, <a href="https://overturemaps.org">Overture Maps Foundation</a></small></p></div></div></section>
+<section class="band flush"><div class="in write"><div id="join"><h2>Prospective students</h2><p>{{ t.contact_students }}</p></div>
+<div id="collaborate"><h2>Collaboration</h2><p>{{ t.contact_partners }}</p><p><a class="more" href="/research#projects">Projects</a></p></div></div></section>

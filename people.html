@@ -17,3 +17,16 @@ photo_small: /assets/img/people/dinner-1200.jpg
 {% for g in site.data.members %}<section class="grp"><h2>{{ g.group }}</h2>
 <div class="people{% unless g.people[0].photo %} names{% endunless %}">{% for m in g.people %}{% unless m.role == "Principal Investigator" %}<div class="person">{% if m.photo %}<img src="{{ m.photo }}" alt="{{ m.name | escape }}" loading="lazy">{% endif %}<h3>{{ m.name }}</h3><p>{{ m.role }}{% if m.info %}<br>{{ m.info }}{% endif %}</p>{% if m.links %}<p class="links">{% for l in m.links %}<a href="{{ l.url | escape }}">{{ l.label }}</a>{% endfor %}</p>{% endif %}</div>{% endunless %}{% endfor %}</div></section>
 {% endfor %}
+<section class="grp two"><div><h2>Student awards</h2>
+<ul class="facts">
+<li><div><a href="/news/yidong-received-phd-dissertation-award">PhD Dissertation Award</a>, KAIST College of Engineering<br>Yidong Zhao</div><span>2025</span></li>
+<li><div><a href="/news/yidong-won-1st-place-in-asce-engineering-mechanics-institution-paper-competition">Winner, student paper competition</a>, ASCE Engineering Mechanics Institute, Poromechanics Committee<br>Yidong Zhao</div><span>2023</span></li>
+<li><div><a href="https://engg.hku.hk/News-Events-Details/6940">Winner, student poster competition</a>, ASCE Engineering Mechanics Institute, Poromechanics Committee<br>Yidong Zhao</div><span>2021</span></li>
+<li><div><a href="https://engg.hku.hk/News-Events-Details/6940">Runner-up, student paper competition</a>, ASCE Engineering Mechanics Institute, Computational Mechanics Committee<br>Fan Fei</div><span>2021</span></li>
+</ul></div>
+<div><h2>Where our researchers went next</h2>
+<ul class="facts">
+<li><div><strong>ETH Zurich</strong>, postdoctoral researcher</div><span>Yidong Zhao</span></li>
+<li><div><strong>Lawrence Livermore National Laboratory</strong>, postdoctoral researcher</div><span>Fan Fei</span></li>
+<li><div><strong>Leibniz University Hannover</strong>, junior professor</div><span>Yupeng Jiang</span></li>
+</ul></div></section>
