@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{% comment %} A course page. Everything shown here is written at the top of the course's own file in courses/. {% endcomment %}{% assign tba = '<span class="tba">To be announced</span>' %}{% capture draft %}{% if page.draft %}<p class="draft">{{ page.draft }}</p>{% endif %}{% endcapture %}{% include head.html title=page.title joined=true %}
+<section class="ovw course"><div class="in"><div class="ov"><div><p class="lead">{{ page.intro }}</p><p>{{ page.text }}</p></div>
+<div><dl><div><dt>Semester</dt><dd>{{ page.semester }}</dd></div>
+<div><dt>Class Time</dt><dd>{{ page.class_time | default: tba }}</dd></div>
+<div><dt>Classroom</dt><dd>{{ page.classroom | default: tba }}</dd></div>
+<div><dt>Instructor</dt><dd><a href="/jinhyun-choo">Jinhyun Choo</a><br><a class="em" data-u="jinhyun.choo" data-d="snu.ac.kr">jinhyun.choo [at] snu.ac.kr</a><br>Room 415, Building 35</dd></div>
+<div><dt>Assistant</dt><dd>{{ page.teaching_assistant | default: tba }}</dd></div>
+{% if page.open_to %}<div><dt>Open to</dt><dd>{{ page.open_to }}</dd></div>{% endif %}</dl>
+<p class="notes">{% if page.notes_url %}<a href="{{ page.notes_url }}" class="go">Lecture Notes</a><span>{{ page.notes_hint }}</span>{% else %}<span class="go off">Lecture Notes</span><span>The link will be added here.</span>{% endif %}</p></div></div></div></section>
+<div class="body course">
+<section><h2>Course Outline</h2><div class="parts">{% assign n = 0 %}{% for p in page.parts %}<article>{% if p.image %}<figure><img src="{{ p.image }}" alt="" width="440" height="260"><figcaption>{{ p.caption }}</figcaption></figure>{% endif %}<h3><span>Part {{ forloop.index }}</span>{{ p.name }}</h3>
+<ol start="{{ n | plus: 1 }}">{% for t in p.topics %}{% assign n = n | plus: 1 %}<li>{{ t }}</li>{% endfor %}</ol></article>
+{% endfor %}</div></section>
+<section><h2>Course Materials</h2><div class="rows">{% for m in page.materials %}<div><h3>{{ m.name }}</h3><div><p>{{ m.text }}</p></div></div>{% endfor %}</div></section>
+<section><h2>Assessment</h2><ul class="weights">{% for w in page.weights %}<li><strong>{{ w[0] }}</strong><span class="bar" aria-hidden="true"><i style="width: {{ w[1] | times: 100 | divided_by: 30 }}%"></i></span><b>{{ w[1] }}%</b><span>{{ w[2] }}</span></li>{% endfor %}</ul></section>
+<section><h2>Course Policies</h2>{{ draft }}<div class="rows">{% for m in page.policies %}<div><h3>{{ m.name }}</h3><div>{% for t in m.text %}<p>{{ t }}</p>{% endfor %}</div></div>{% endfor %}</div></section>
+</div>
