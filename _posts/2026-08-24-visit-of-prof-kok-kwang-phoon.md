@@ -1,8 +1,7 @@
 ---
 title: Visit of Prof. Kok-Kwang Phoon
 date: 2026-08-24 14:31:20 +0900
-image: /assets/img/thumbs/phoon-1.jpg
-image_fit: contain
+image: /assets/img/cards/phoon-1.jpg
 topic: Talks, Visits and Events
 ---
 
