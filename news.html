@@ -4,15 +4,10 @@ title: News
 nav: /news
 wide: true
 permalink: /news/
-photo: /assets/img/heads/news.jpg
-photo_small: /assets/img/heads/news-1000.jpg
-photo_w: 1600
-photo_alt: Group members at the 2026 Fall Conference of the Korean Geotechnical Society
-photo_y: 42%
 ---
 <div class="find" data-find=".card" data-group=".yr">
-<div class="chips" role="group" aria-label="Type of news"><button type="button" aria-pressed="true" data-topic="">All</button>{% assign topics = site.posts | group_by: "topic" | sort: "size" | reverse %}{% for t in topics %}<button type="button" aria-pressed="false" data-topic="{{ t.name }}">{{ t.name }} <span>{{ t.size }}</span></button>{% endfor %}</div>
 <label>Search news <input type="search" id="news-search" autocomplete="off"></label>
+<div class="chips" role="group" aria-label="Type of news"><button type="button" aria-pressed="true" data-topic="">All</button>{% assign topics = site.posts | group_by: "topic" | sort: "size" | reverse %}{% for t in topics %}<button type="button" aria-pressed="false" data-topic="{{ t.name }}">{{ t.name }} <span>{{ t.size }}</span></button>{% endfor %}</div>
 <p class="none" role="status"></p>
 </div>
 {% assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}

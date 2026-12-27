@@ -60,6 +60,7 @@
   large: true
   people:
   - name: Yidong Zhao (赵忆冬)
+    lang: zh-Hans
     after: "After PhD: Postdoctoral Researcher at ETH Zurich"
     role: Ph.D. KAIST (2025)
     photo: /assets/img/people/yidong-zhao.jpg
@@ -81,6 +82,7 @@
     - label: LinkedIn
       url: https://www.linkedin.com/in/yidong-zhao-756103154/
   - name: Fan Fei (费凡)
+    lang: zh-Hans
     after: "After PhD: Postdoctoral Researcher at Lawrence Livermore National Laboratory"
     role: Ph.D. The University of Hong Kong (2022)
     photo: /assets/img/people/fan-fei.jpg
@@ -105,6 +107,7 @@
   half: true
   people:
   - name: Yupeng Jiang (姜宇鹏)
+    lang: zh-Hans
     role: Postdoctoral Research Fellow, The University of Hong Kong (2021–2022)
     after: "After Postdoc: Junior Professor, Leibniz University Hannover"
 - group: Other Alumni
@@ -134,23 +137,29 @@
     role: Graduate Student Researcher
     info: (2022–2025)
   - name: Cheuk Ying Chow (周卓瑩)
+    lang: zh-Hant
     role: Undergraduate Student Researcher
     info: (2021)
   - name: Ruoying Li (李若颖)
+    lang: zh-Hans
     role: Graduate Student Researcher
     info: (2021–2022)
   - name: Quanwei Dai (戴权伟)
+    lang: zh-Hans
     role: Graduate Student Researcher
     info: (2020–2022)
   - name: Yuan Sun (孙远)
+    lang: zh-Hans
     role: Graduate Student Researcher
     info: (2020–2022)
   - name: Ammar Sohail
     role: Undergraduate Student Researcher
     info: (2020)
   - name: Chong Liu (刘冲)
+    lang: zh-Hans
     role: Graduate Student Researcher
     info: (2019–2021)
   - name: Junwei Zhang (张峻伟)
+    lang: zh-Hans
     role: Undergraduate Student Researcher
     info: (2019)

@@ -1,1 +1,1 @@
-{% if include.name contains ' (' %}{{ include.name | replace: ' (', ' <span class="own">(' }}</span>{% else %}{{ include.name }}{% endif %}
+{% capture own %} <span class="own"{% if include.lang %} lang="{{ include.lang }}"{% endif %}>({% endcapture %}{% if include.name contains ' (' %}{{ include.name | replace: ' (', own }}</span>{% else %}{{ include.name }}{% endif %}

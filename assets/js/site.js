@@ -57,12 +57,28 @@ function initPage(root) {
   const videos = [...root.querySelectorAll('video.auto')], motion = root.querySelector('.motion');
   let on = !still || !motion;
   const seen = new Set(), held = new Set();
+  // iPhones in Low Power Mode refuse to start a video by themselves. A moving picture (assets/img/moving/, same name) then takes its place; until it has loaded, the first touch starts the videos.
+  const stand = new Map(), refused = new Set();
+  const play = (v) => {
+    if (stand.get(v)?.isConnected) return;
+    v.play().then(() => refused.delete(v), (e) => {
+      if (e.name !== 'NotAllowedError' || refused.has(v)) return;
+      refused.add(v);
+      const i = new Image(); i.className = v.className; i.alt = v.getAttribute('aria-label') || ''; i.width = v.width; i.height = v.height;
+      i.onload = () => { if (v.isConnected && v.paused && refused.has(v) && on && !held.has(v)) { v.replaceWith(i); stand.set(v, i); } };
+      // A tap on the picture stops it: the video comes back, paused, and the next tap plays it.
+      i.onclick = () => { i.replaceWith(v); stand.delete(v); refused.delete(v); if (motion) { on = false; apply(); } else held.add(v); };
+      i.src = v.getAttribute('src').replace('/video/', '/img/moving/').replace('.mp4', '.webp');
+    });
+  };
+  const touch = (e) => { if (!root.isConnected || e.target.closest?.('.auto')) return; for (const v of refused) if (on && seen.has(v) && !held.has(v)) play(v); };
+  for (const t of ['touchend', 'click']) document.addEventListener(t, touch, { capture: true, passive: true });
   const apply = () => {
     for (const v of videos) { v.muted = true; if (!on || !seen.has(v) || held.has(v)) { v.pause(); continue; }
       // Pictures side by side start one after another on wide screens.
       const wait = innerWidth > 960 && !v.dataset.started ? Number(v.dataset.wait || 0) : 0;
       v.dataset.started = 1;
-      if (wait) setTimeout(() => { if (on && seen.has(v) && !held.has(v)) v.play().catch(() => {}); }, wait); else v.play().catch(() => {});
+      if (wait) setTimeout(() => { if (on && seen.has(v) && !held.has(v)) play(v); }, wait); else play(v);
     }
     if (motion) motion.textContent = on ? motion.dataset.pause : motion.dataset.play;
   };
@@ -72,10 +88,10 @@ function initPage(root) {
   }, { threshold: 0.25 });
   videos.forEach((v) => watch.observe(v));
   // The home video stops and restarts on a click or tap; the button appears only for keyboard users.
-  if (motion) { motion.onclick = () => { on = !on; apply(); }; for (const v of videos) v.onclick = motion.onclick; }
+  if (motion) { motion.onclick = () => { on = !on; apply(); }; for (const v of videos) v.onclick = () => { on = v.paused; apply(); }; }
   // A video in a figure stops and restarts by itself, with a click, a tap, Enter or the space bar.
   else for (const v of videos) {
-    const flip = () => { if (v.paused) { held.delete(v); v.play().catch(() => {}); } else { held.add(v); v.pause(); } };
+    const flip = () => { if (v.paused) { held.delete(v); play(v); } else { held.add(v); v.pause(); } };
     if (still) held.add(v);
     v.tabIndex = 0; v.title = 'Click to pause or play';
     v.onclick = flip; v.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } };
