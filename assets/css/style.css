@@ -144,7 +144,7 @@ video.ill { cursor: pointer; }
 .social svg { width: 20px; height: 20px; margin-right: 9px; fill: currentColor; } .social a { display: inline-flex; align-items: center; }
 /* page title over a photo: one height for every page, the lowest that keeps all faces on the People photo; the shade ends before the faces */
 /* a header photo sits below the title, so that nothing covers a face */
-.head.photo { display: flex; flex-direction: column-reverse; padding: var(--ht) 0 0; } .head.photo img { display: block; width: 100%; height: auto; aspect-ratio: 2.8; object-fit: cover; } .head.photo .in { width: 100%; padding: 0 var(--pad) var(--hb); }
+.head.photo { display: flex; flex-direction: column-reverse; padding: var(--ht) 0 0; } .head.photo img { display: block; width: 100%; height: auto; aspect-ratio: 2.8; object-fit: cover; } .head.photo .in { width: 100%; max-width: none; padding: 0 max(var(--pad), calc(50% - 720px)) var(--hb); }
 @media (max-width: 700px) { .head.photo img { aspect-ratio: 1.85; } }
 /* pages without a picture: the title stands where it does on the pictures */
 /* The navy block is equally tall on every page, with or without a photo: --ht above the title, --hb below it. */
