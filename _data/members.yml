@@ -55,7 +55,7 @@
   - name: Junhee Kim (김준희)
     role: Undergraduate Student Researcher
     photo: /assets/img/people/junhee-kim.jpg
-# People with a photo are shown first, with their dissertation and awards. "next" and "place" are the first position after the lab.
+# People with "next" (first position after the lab, at "place") are shown first, like the current members. Without a photo, give "initials".
 - group: Alumni
   next: true
   people:
@@ -98,6 +98,7 @@
     - label: LinkedIn
       url: https://www.linkedin.com/in/fan-fei-6b9940112/
   - name: Yupeng Jiang (姜宇鹏)
+    initials: YJ
     place: Leibniz University Hannover
     next: Junior Professor
     role: Postdoctoral Research Fellow
