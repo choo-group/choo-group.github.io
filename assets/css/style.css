@@ -12,7 +12,7 @@
 @font-face { font-family: Paperlogy; font-weight: 600; font-display: swap; src: url("../fonts/Paperlogy-6SemiBold.woff2") format("woff2"); unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3; }
 /* Chinese names on People: only the characters used there, so that all come from one font. A new name needs a new copy (Noto Sans SC, weight 600, pyftsubset). */
 @font-face { font-family: Names; font-weight: 600; font-display: swap; size-adjust: 91%; src: url("../fonts/NotoSansSC-names-600.woff2") format("woff2"); unicode-range: U+4E00-9FFF; }
-:root { --h2: clamp(28px, 2.7vw, 40px); --h3: clamp(24px, 2.2vw, 32px); --blue: #0f0f70; --beige: #dcdab2; --tint: #f4f3e3; --line: #d8d5b4; --orange: #f78f1e; --ink: #22222e; --soft: #4a4a58; --link: #2a2a9c; --pad: clamp(24px, 8vw, 160px); --sec: clamp(88px, 11vw, 200px); }
+:root { --h2: clamp(27px, 2.4vw, 36px); --h3: clamp(23px, 2vw, 30px); --blue: #0f0f70; --beige: #dcdab2; --tint: #f4f3e3; --line: #d8d5b4; --orange: #f78f1e; --ink: #22222e; --soft: #4a4a58; --link: #2a2a9c; --pad: clamp(24px, 8vw, 160px); --sec: clamp(88px, 11vw, 200px); }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; }
 body { margin: 0; font: 16px/1.8 Poppins, Paperlogy, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", Arial, sans-serif; color: var(--ink); background: #fff; overflow-wrap: break-word; }
@@ -152,7 +152,7 @@ figure video.auto { cursor: pointer; } video:focus-visible { outline: 3px solid 
 @media (max-width: 700px) { .head.photo img { aspect-ratio: 1.85; } }
 /* pages without a picture: the title stands where it does on the pictures */
 /* The navy block is equally tall on every page, with or without a photo: --ht above the title, --hb below it. */
-:root { --ht: clamp(14px, 1.25vw, 20px); --hb: clamp(26px, 2.6vw, 40px); --h1: clamp(32px, 3.35vw, 48px); --strip: calc(var(--ht) + 1.15 * var(--h1) + var(--hb));
+:root { --ht: clamp(14px, 1.25vw, 20px); --hb: clamp(26px, 2.6vw, 40px); --h1: clamp(30px, 2.7vw, 40px); --strip: calc(var(--ht) + 1.15 * var(--h1) + var(--hb));
 /* --first: height of everything between the menu bar and the bottom of the first screen. The opening of Home, title + photo, and title + introduction of Research all have it. */
 --first: max(calc(var(--strip) + 30vw), min(calc(100vh - 104px), max(820px, 54vw))); } .head.flat { padding: var(--ht) var(--pad) var(--hb); }
 .head.joined { margin-bottom: 0; }
@@ -174,7 +174,7 @@ figure video.auto { cursor: pointer; } video:focus-visible { outline: 3px solid 
 .cvs { padding-top: 32px; border-top: 2px solid var(--orange); }
 .apr .ap { margin-top: 28px; }
 /* News articles: title in the navy strip, date beside the text, photos across the full width */
-.head.art { margin-bottom: 0; } .head.art p { margin: 0 0 14px; font-size: 16px; } .head.art p a { color: #d9daf2; text-underline-offset: 4px; } .head.art p a:hover { color: #fff; text-decoration-color: var(--orange); } .head.art h1 { max-width: 1000px; font-size: clamp(28px, 3.1vw, 44px); line-height: 1.2; }
+.head.art { margin-bottom: 0; } .head.art p { margin: 0 0 14px; font-size: 16px; } .head.art p a { color: #d9daf2; text-underline-offset: 4px; } .head.art p a:hover { color: #fff; text-decoration-color: var(--orange); } .head.art h1 { max-width: 1000px; font-size: clamp(27px, 2.6vw, 38px); line-height: 1.2; }
 .post { --gap: clamp(8px, 1.1vw, 16px); position: relative; max-width: calc(1440px + 2 * var(--pad)); padding: clamp(40px, 4.2vw, 68px) var(--pad) var(--sec); } .post > p, .post > ul, .post > ol { max-width: none; margin: 0 0 24px; line-height: 1.8; } .post > .date { margin: 0 0 18px; font-size: 15px; line-height: 1.6; } .date span::before { content: "·"; margin: 0 9px; } .post > p:has(> img, > video, > iframe) { max-width: none; }
 .post > p > img:only-child { margin: 16px 0; } .post img, .post video, .yt { border-radius: 6px; }
 .post .gallery { display: flex; flex-wrap: wrap; gap: var(--gap); margin: clamp(36px, 3.4vw, 52px) 0 0; } .post .gallery img { flex: none; width: calc((100% - var(--n, 2) * var(--gap)) * var(--w, .333) - .1px); height: auto; max-height: none; margin: 0; }
@@ -197,7 +197,7 @@ figure video.auto { cursor: pointer; } video:focus-visible { outline: 3px solid 
 @media (max-width: 760px) { .grps > .half { grid-column: 1 / -1; } } @media (max-width: 640px) { .grad { row-gap: 20px; } .grad > div { grid-column: 1 / -1; } .grad h3 { font-size: 20px; } }
 @media (max-width: 380px) { .tiles strong { hyphens: auto; } .tiles { gap: 36px 18px; } .tiles strong { font-size: 16px; } }
 /* Research: links to the three parts, on the line of the page title; while scrolling, a slim bar under the main menu */
-.sub { --bar: 52px; position: sticky; top: 104px; z-index: 4; height: var(--bar); margin: calc(-1 * var(--hb) - var(--bar)) 0 var(--hb); padding: 0 var(--pad); pointer-events: none; transition: background .2s; } .sub .in { display: flex; justify-content: flex-end; align-items: center; gap: clamp(18px, 2.3vw, 38px); height: 100%; }
+.sub { --bar: 52px; position: sticky; top: 104px; z-index: 4; height: var(--bar); margin: calc(-1 * var(--hb) - .575 * var(--h1) - .5 * var(--bar)) 0 calc(var(--hb) + .575 * var(--h1) - .5 * var(--bar)); padding: 0 var(--pad); pointer-events: none; transition: background .2s; } .sub .in { display: flex; justify-content: flex-end; align-items: center; gap: clamp(18px, 2.3vw, 38px); height: 100%; }
 .sub a { pointer-events: auto; padding: 10px 0; color: #fff; font: 500 17px/1.6 Jost, Poppins, sans-serif; text-decoration: none; } .sub a:hover, .sub a[aria-current] { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 3px; text-underline-offset: 8px; }
 .sub.stuck { pointer-events: auto; background: var(--blue); box-shadow: 0 1px 0 rgba(255, 255, 255, .16); } html:has(.sub) { scroll-padding-top: 156px; }
 @media (max-width: 1040px) { .sub { top: 84px; } html:has(.sub) { scroll-padding-top: 136px; } } @media (max-width: 700px) { .sub { --bar: 46px; margin: 0; background: var(--blue); pointer-events: auto; } .sub .in { justify-content: flex-start; gap: 26px; } .head.flat:has(+ .sub) { padding-bottom: 4px; } }
