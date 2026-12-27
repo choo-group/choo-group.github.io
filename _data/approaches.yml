@@ -1,6 +1,6 @@
 # Approaches at the top of the Research page. Papers: newest first.
 - id: modeling
-  title: Physics-Based Modeling & Simulation
+  title: Modeling & Simulation
   text: 'When the ground fails, it can deform severely, fracture, and flow, often while interacting with fluids and heat. Standard analysis methods rarely capture this behavior in full. We focus on these demanding problems, developing constitutive models and numerical methods for high-fidelity simulation. High-performance computing makes the simulations practical at realistic scales.'
   image: /assets/img/approaches/modeling.jpg
   video: /assets/video/modeling.mp4
