@@ -34,7 +34,7 @@ img.whole { object-fit: contain; }
 .card .t { display: block; margin-top: 8px; font: 600 19px/1.35 Jost, Paperlogy, Poppins, sans-serif; color: var(--blue); }
 .card:hover .t, .tiles a:hover span, .pn a:hover { text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 4px; }
 .years { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 36px; } .years a { padding: 8px 0; }
-.people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(48px, 5vw, 80px) clamp(36px, 6vw, 100px); }
+.people { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(48px, 5vw, 80px) clamp(36px, 6vw, 100px); }
 .person img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 20%; background: var(--tint); margin-bottom: 22px; }
 .person h3 { margin: 0; font-size: 20px; line-height: 1.35; } .person p { margin: 12px 0 0; font-size: 16px; line-height: 1.7; color: var(--soft); }
 .links { display: flex; flex-wrap: wrap; gap: 2px 16px; }
@@ -62,6 +62,8 @@ figcaption { padding-top: 10px; font-size: 15px; line-height: 1.45; color: var(-
 @media (max-width: 960px) { .pp li { grid-template-columns: 110px 1fr; } .pp span { grid-column: 2; } } @media (max-width: 760px) { .pc { grid-template-columns: 1fr; gap: 20px; } .pc li { padding: 28px 24px 24px; } .pc img { width: 112px; top: 14px; right: 14px; } .pt { min-height: 90px; margin-right: 112px; } .pc h4 { font-size: 19px; } .pf { grid-template-columns: 1fr; padding-top: 20px; } .pp li { grid-template-columns: 1fr; } .pp span { grid-column: 1; } }
 summary { margin: 0; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.45; } summary { cursor: pointer; font-weight: 500; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (min-width: 1041px) and (max-width: 1500px) { .people { column-gap: 44px; } .people:not(.grad) .person h3 { font-size: 18px; } } /* names stay on one line beside each other */
+@media (max-width: 1040px) { .people { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 22px; } .person h3 { font-size: 17px; } .person p { font-size: 15px; } }
 
 [hidden] { display: none !important; }
@@ -210,3 +212,14 @@ video.ill { cursor: pointer; }
 /* A large photo with smaller ones above each other beside it (data-rows="1+2", see site.js). On phones they join the normal rows. */
 @media (min-width: 641px) { .post .gallery { --part: .333; --gaps: 1; --small: calc((100% - var(--gaps) * var(--gap)) * var(--part) - .1px); } .post .gallery .stack { flex: none; width: var(--small); display: flex; flex-direction: column; gap: var(--gap); } .post .gallery .stack img { width: 100%; } .post .gallery .big { width: calc(100% - var(--gap) - var(--small) - .2px); } }
 @media (max-width: 640px) { .post .gallery .stack { display: contents; } }
+/* Publications: years in the title strip like the section links on Research; where they do not fit beside the title, a row that scrolls sideways. */
+.sub a.off { opacity: .38; pointer-events: none; } .ybar a { flex: none; white-space: nowrap; } .ybar + .body { margin-top: clamp(56px, 6vw, 96px); }
+@media (min-width: 701px) and (max-width: 1100px) { .ybar { --bar: 46px; margin: 0; background: var(--blue); pointer-events: auto; } .ybar .in { justify-content: flex-start; } .head.flat:has(+ .ybar) { padding-bottom: 4px; } }
+@media (max-width: 1100px) { .ybar { padding: 0; } .ybar .in { overflow-x: auto; scrollbar-width: none; padding: 0 var(--pad); gap: clamp(20px, 2.6vw, 28px); } }
+/* No single word alone on the last line, where the browser can avoid it. */
+p, li, figcaption, .pubs strong, .rel a, .card h3 { text-wrap: pretty; }
+/* Links that stand alone are at least 44 px tall to the finger, without moving anything. */
+@media (max-width: 1040px), (pointer: coarse) { .links a, .maps > a, .more { position: relative; } .links a::after, .maps > a::after, .more::after { content: ""; position: absolute; inset: -9px -6px; } .person .links { row-gap: 12px; } }
+/* Columns change at set widths. */
+.pn { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cl { grid-template-columns: minmax(0, 1fr); } @media (min-width: 1100px) { .cl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 641px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (min-width: 961px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } } @media (min-width: 1600px) { .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

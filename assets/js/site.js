@@ -33,16 +33,24 @@ function initPage(root) {
     // Rows stay lower than the window: a narrower gallery rather than a taller one.
     g.style.maxWidth = Math.round(widest) + 'px';
   }
-  // Research: the bar of section links gets its background once it sticks, and marks the current part.
+  // Research and Publications: the bar of links gets its background once it sticks, and marks the current part.
+  // A link can stand for several parts (data-part="y2019 y2018"). Links whose parts a search has hidden are dimmed.
   const sub = root.querySelector('.sub');
   if (sub) {
-    const links = [...sub.querySelectorAll('a')], parts = links.map((l) => root.querySelector('#' + l.dataset.part));
+    const links = [...sub.querySelectorAll('a')], row = sub.querySelector('.in');
+    const parts = links.map((l) => l.dataset.part.split(' ').map((id) => root.querySelector('#' + id))), shown = (list) => list.find((p) => p.getClientRects().length);
+    let last = -1;
     const mark = () => {
       if (!sub.isConnected) return removeEventListener('scroll', mark);
-      const line = sub.getBoundingClientRect().bottom, now = parts.findLastIndex((p) => p.getBoundingClientRect().top <= line + 90);
+      const line = sub.getBoundingClientRect().bottom, now = parts.findLastIndex((p) => shown(p)?.getBoundingClientRect().top <= line + 90);
       sub.classList.toggle('stuck', root.querySelector('.head').getBoundingClientRect().bottom < line);
-      links.forEach((l, i) => { if (i === now) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+      links.forEach((l, i) => { if (i === now) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); l.classList.toggle('off', !shown(parts[i])); });
+      // Where the links do not all fit, the current one is kept in view.
+      if (now !== last && row.scrollWidth > row.clientWidth) row.scrollTo({ left: now < 0 ? 0 : links[now].offsetLeft - row.offsetLeft - (row.clientWidth - links[now].offsetWidth) / 2, behavior: 'smooth' });
+      last = now;
     };
+    links.forEach((l, i) => l.addEventListener('click', (e) => { const p = shown(parts[i]); if (p && p !== parts[i][0]) { e.preventDefault(); p.scrollIntoView(); } }));
+    root.addEventListener('input', () => requestAnimationFrame(mark));
     addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark();
   }
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -1,7 +1,8 @@
 ---
 layout: default
 ---
-{% include head.html title=page.title %}
-<div class="body{% unless page.wide %} text{% endunless %}">
+{% include head.html title=page.title joined=page.years %}
+{% if page.years %}{% comment %} One link for each year of the list from 2020 on, and one for everything older. {% endcomment %}{% assign older = '' %}<nav class="sub ybar" aria-label="Years"><div class="in">{% for y in site.data.publications %}{% assign n = y.year | plus: 0 %}{% assign id = y.year | slugify | prepend: 'y' %}{% if n >= 2020 %}<a href="#{{ id }}" data-part="{{ id }}">{{ y.year }}</a>{% else %}{% assign older = older | append: ' ' | append: id %}{% endif %}{% endfor %}{% assign older = older | strip %}{% if older != '' %}<a href="#{{ older | split: ' ' | first }}" data-part="{{ older }}">Before 2020</a>{% endif %}</div></nav>
+{% endif %}<div class="body{% unless page.wide %} text{% endunless %}">
 {{ content }}
 </div>
