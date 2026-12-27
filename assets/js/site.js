@@ -1,5 +1,11 @@
 // Runs once per page: menu button, videos, and the filters on News and Publications.
 function initPage(root) {
+  // Photos of a post share one shape, the nearest to their average: wide, square or upright.
+  for (const g of root.querySelectorAll('.gallery')) {
+    const r = [...g.querySelectorAll('img')].map((i) => Math.log(i.getAttribute('width') / i.getAttribute('height')));
+    const m = Math.exp(r.reduce((a, b) => a + b, 0) / r.length);
+    if (m < 1.16) { g.style.setProperty('--shape', m < 0.87 ? '3 / 4' : '1'); g.classList.toggle('up', m < 0.87); }
+  }
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const videos = [...root.querySelectorAll('video.auto')], motion = root.querySelector('.motion');
   let on = !still || !motion;

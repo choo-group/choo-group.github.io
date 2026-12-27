@@ -2,9 +2,9 @@
 lab: SNU Geomechanics Lab
 hero: SNU Geomechanics Lab
 sub: We study the mechanics and multiphysics of geosystems to solve problems in infrastructure, mobility, energy, and the environment.
-hero_go: Our research
-pause: Pause video
-play: Play video
+hero_go: Our Research
+pause: Pause Video
+play: Play Video
 video_alt: "Animated illustration of a block of ground: rocks slide down a mountain, a rover drives on loose ground, a train passes through a tunnel, and fluid flows down to storage caverns"
 topics: Research Areas
 approaches: Approaches
@@ -13,10 +13,10 @@ about_text:
   - The SNU Geomechanics Lab investigates how soils, rocks, and other porous and granular materials behave and interact with engineered systems in natural and built environments.
   - We integrate physics-based modeling, computational simulation, experimental characterization, and artificial intelligence to understand and predict deformation, failure, and coupled multiphysical processes in geomaterial systems across scales.
 about_ko: 서울대학교 지반역학연구실은 물리 기반 모델링, 수치해석, 실험적 특성화, 인공지능 기법을 개발하고 활용하여 토사와 암반을 비롯한 다공성·입상 재료의 역학 및 멀티피직스 거동을 연구합니다. 재료 내부의 미시적 현상부터 공학 시스템의 거동까지 다양한 스케일을 아우르며, 연구 성과를 인프라, 모빌리티, 에너지, 환경 분야의 공학적 문제 해결에 적용합니다.
-about_go: Meet the group
+about_go: Meet the Group
 photo_alt: Lab members on a rooftop at Seoul National University with Gwanaksan behind them
 news: Recent News
-news_go: All news
+news_go: All News
 research: Research
 # Top of the Research page: why it matters, then what we do, then the labels under the picture.
 research_lead: The ground supports almost everything we build, yet its behavior remains difficult to predict.
