@@ -198,4 +198,3 @@ video.ill { cursor: pointer; }
 .gf { scroll-margin-top: 48px; }
 @media (min-width: 1041px) { .head.photo { height: var(--first); } .head.photo img, .head.photo.low img { flex: 1; min-height: 0; aspect-ratio: auto; } .head.photo .in { flex: none; } .ovw { min-height: calc(var(--first) - var(--strip)); } }
 @media (max-width: 1040px) { .hero { min-height: min(calc(100vh - 84px), 820px); } }
-@media (min-width: 861px) { footer { padding-block: clamp(80px, 6.6vw, 116px); } }
