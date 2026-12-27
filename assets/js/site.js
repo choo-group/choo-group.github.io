@@ -153,7 +153,7 @@ function mail(root) {
 }
 function initMenu() {
   const b = document.querySelector('.mb'), nav = document.getElementById('menu');
-  const show = (open) => { nav.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'Close' : 'Menu'; };
+  const show = (open) => { nav.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); b.setAttribute('aria-label', open ? 'Close menu' : 'Menu'); };
   b.onclick = () => { show(!nav.classList.contains('open')); };
   nav.addEventListener('click', () => show(false));
 }

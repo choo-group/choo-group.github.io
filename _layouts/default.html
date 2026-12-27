@@ -27,7 +27,7 @@
 <header class="top"><div class="in">
 <a class="logo" href="/"><img width="900" height="155" src="/assets/img/logo-white.png" alt="{{ lab }}"></a>
 <nav id="menu" aria-label="Main">{% for n in site.data.nav %}<a href="{{ n.url }}"{% if n.url == page.nav %} class="on"{% endif %}>{{ n.name }}</a>{% endfor %}</nav>
-<button type="button" class="mb" aria-expanded="false" aria-controls="menu">Menu</button>
+<button type="button" class="mb" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
 </div></header>
 <main id="main">
 {{ content }}
