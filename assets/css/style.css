@@ -204,3 +204,5 @@ video.ill { cursor: pointer; }
 .sc.three figcaption { grid-template-columns: 27% 27.5% 45.5%; }
 @media (max-width: 560px) { .sc.three strong { font-size: 14.5px; } .sc.three figcaption { font-size: 13px; } }
 .ovw + .body { margin-top: clamp(56px, 5.6vw, 96px); }
+/* Home: eight newest posts in rows of four or two; phones show the first four. */
+@media (max-width: 640px) { .cards.four .card:nth-child(n + 5) { display: none; } }

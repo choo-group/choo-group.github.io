@@ -5,4 +5,4 @@
 <section class="band tint"><div class="in"><h2>{{ t.topics }}</h2>
 <div class="tiles">{% for a in site.data.research %}<a href="/research#{{ a.id }}"><div class="pic" data-video="{{ a.animation }}"><img src="{{ a.illustration }}" alt="" width="900" height="900"></div><strong>{{ a.title }}</strong><span>{{ a.line }}</span></a>{% endfor %}</div></div></section>
 <section class="band latest"><div class="in"><div class="row"><h2>{{ t.news }}</h2><a class="more" href="/news">{{ t.news_go }}</a></div>
-<div class="cards four">{% for p in site.posts limit: 4 %}{% include card.html post=p %}{% endfor %}</div></div></section>
+<div class="cards four">{% for p in site.posts limit: 8 %}{% include card.html post=p %}{% endfor %}</div></div></section>
