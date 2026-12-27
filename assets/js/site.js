@@ -79,6 +79,7 @@ function initPage(root) {
     a.onmouseenter = a.onfocus = go; a.onmouseleave = a.onblur = stop;
   }
   mail(root);
+  if (!still) appear(root);
   // Lists of papers under the research topics start folded on phones.
   if (matchMedia('(max-width: 860px)').matches) for (const d of root.querySelectorAll('details.rel')) d.open = false;
 
@@ -100,6 +101,33 @@ function initPage(root) {
     input.oninput = run;
     chips.forEach((c) => { c.onclick = () => { topic = c.dataset.topic; chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c))); run(); }; });
   }
+}
+// Headings, text and pictures below the first screen fade in and rise a little, once, when they come into view.
+// Only this function ever hides them, so without it (no JavaScript, reduced motion, print) everything simply shows.
+// Pictures that blend into the background (.ill, .pic img) must be moved themselves, not inside a moving box.
+function appear(root) {
+  const parts = ['.about > *', '.band .in > h2, .gf h2, .grp > h2, .cg > h2, .pg', '.latest .row, .sponsors .in > p', '.tiles .pic img', '.tiles strong', '.tiles span', '.cards.four .card',
+    '.ap > div', '.area .ill, .area .txt, .area .ev', '.pi', '.people .person:has(img)', '.cl article', '.reach > div, .write > div', '.gallery img'];
+  const waiting = new Map();
+  const watch = new IntersectionObserver((list) => {
+    const now = list.filter((e) => e.isIntersecting && waiting.has(e.target));
+    for (const e of list) {
+      if (waiting.has(e.target)) continue;
+      // First look, right after the page opens: what is on the screen already stays as it is.
+      if (e.boundingClientRect.top < innerHeight) { watch.unobserve(e.target); continue; }
+      const move = e.target.animate({ opacity: [0, 1], translate: ['0 20px', '0 0'] }, { duration: 600, easing: 'cubic-bezier(.2, .7, .2, 1)', fill: 'backwards' });
+      move.pause(); waiting.set(e.target, move);
+    }
+    // Neighbours in a row follow each other from left to right.
+    const columns = [...new Set(now.map((e) => Math.round(e.boundingClientRect.left)))].sort((a, b) => a - b);
+    for (const e of now) {
+      const move = waiting.get(e.target);
+      move.effect.updateTiming({ delay: 80 * Math.min(4, columns.indexOf(Math.round(e.boundingClientRect.left))) });
+      move.play(); watch.unobserve(e.target);
+    }
+  }, { rootMargin: '0px 0px -8% 0px' });
+  for (const e of root.querySelectorAll(parts.join(', '))) watch.observe(e);
+  addEventListener('beforeprint', () => { for (const move of waiting.values()) move.cancel(); });
 }
 // Email addresses are written with [at] in the pages, to keep them from address collectors, and become links here.
 function mail(root) {
