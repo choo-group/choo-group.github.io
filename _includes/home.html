@@ -1,5 +1,5 @@
 {% assign t = site.data.text %}<section class="hero"><video class="auto" width="1200" height="1056" src="/assets/video/ground.mp4" poster="/assets/img/home/ground.jpg" aria-label="{{ t.video_alt }}" muted loop playsinline preload="auto"></video>
-<div class="in"><div class="say"><h1>{{ t.hero }}</h1><p>{{ t.sub }}</p><p><a class="go" href="/research">{{ t.hero_go }}</a></p></div></div>
+<div class="in"><div class="say"><h1>{{ t.hero | replace_first: "Geomechanics Lab", "<span>Geomechanics Lab</span>" }}</h1><p>{{ t.sub }}</p><p><a class="go" href="/research">{{ t.hero_go }}</a></p></div></div>
 <button type="button" class="motion" data-play="{{ t.play }}" data-pause="{{ t.pause }}">{{ t.pause }}</button></section>
 <section class="band"><div class="in about"><img src="/assets/img/home/group.jpg" srcset="/assets/img/home/group-1000.jpg 1000w, /assets/img/home/group.jpg 2000w" sizes="(max-width: 1720px) 84vw, 1440px" alt="{{ t.photo_alt }}" width="2000" height="1020" loading="lazy"><h2>{{ t.about }}</h2><div><p>{{ t.about_text[0] }}</p><p>{{ t.about_text[1] }}</p><p class="kr" lang="ko">{{ t.about_ko }}</p><p><a class="more" href="/people">{{ t.about_go }}</a></p></div></div></section>
 <section class="band tint"><div class="in"><h2>{{ t.topics }}</h2>
