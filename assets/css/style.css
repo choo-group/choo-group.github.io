@@ -224,7 +224,7 @@ p, li, figcaption, .pubs strong, .rel a, .card h3 { text-wrap: pretty; }
 @media (min-width: 641px) { .pn { grid-template-columns: repeat(2, minmax(0, 1fr)); } } .cl { grid-template-columns: minmax(0, 1fr); } @media (min-width: 1100px) { .cl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 641px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (min-width: 961px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } } @media (min-width: 1600px) { .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
-/* Phones. Page titles 28 px, section titles 23 px, titles within a section 20 px, text 16 px; people are centered. Keep this block last. */
+/* Phones. Page titles 28 px, section titles 23 px, titles within a section 20 px, text 16 px; pictures and boxes are as wide as the text and start at its left edge, nothing is centered. Keep this block last. */
 @media (max-width: 640px) {
 :root { --pad: 22px; --sec: 64px; --ht: 6px; --hb: 22px; --h1: 28px; } .mb { margin-block: 10px; }
 .head { margin-bottom: 40px; } .ovw + .body, .ybar + .body { margin-top: 44px; } .head.joined, .head.art { margin-bottom: 0; } .head.art h1 { font-size: 25px; line-height: 1.25; } .head.photo.low img { aspect-ratio: 1.85; }
@@ -235,14 +235,14 @@ p, li, figcaption, .pubs strong, .rel a, .card h3 { text-wrap: pretty; }
 .about { row-gap: 24px; } .about p { margin-top: 18px; } .tiles { gap: 36px 20px; margin-top: 20px; } .tiles strong { margin-top: 12px; font-size: 17px; line-height: 1.3; } .tiles span { margin-top: 8px; line-height: 1.6; }
 /* Research, Teaching */
 .sub .in { gap: clamp(16px, 6vw, 26px); } .sub a { white-space: nowrap; font-size: min(4.4vw, 17px); } html:has(.sub) { scroll-padding-top: 122px; } .gf { scroll-margin-top: 24px; } .js .top nav.open { margin-bottom: 14px; padding: 8px 0 14px; border-top: 1px solid rgba(255, 255, 255, .2); border-bottom: 1px solid rgba(255, 255, 255, .2); }
-.ovw { padding-block: 36px; } .ov { gap: 26px; } .sc { margin-inline: -8px; } .sc strong, .sc.three strong { font-size: 14px; white-space: nowrap; } .sc figcaption, .sc.three figcaption { font-size: 12.5px; }
-.apr { padding-block: 48px 56px; margin-bottom: 56px; } .ap { gap: 52px; } .ap video { max-width: 320px; margin-inline: auto; } .apr .ap { margin-top: 16px; } .ap h4 { margin-top: 20px; }
-.area { padding-block: 48px 40px; } .gf + .area { padding-top: 20px; } .area .in { gap: 22px; } .ill { max-width: 280px; } .rel { margin-bottom: 0; } .cl { gap: 48px; } .cl p { margin-top: 12px; } .cl .m { margin-top: 6px; }
+.ovw { padding-block: 36px; } .ov { gap: 26px; } .sc { margin-inline: 0; } .sc strong, .sc.three strong { font-size: 14px; white-space: nowrap; } .sc figcaption, .sc.three figcaption { font-size: 12.5px; }
+.apr { padding-block: 48px 56px; margin-bottom: 56px; } .ap { gap: 52px; } .ap video { max-width: none; } .apr .ap { margin-top: 16px; } .ap h4 { margin-top: 20px; }
+.area { padding-block: 48px 40px; } .gf + .area { padding-top: 20px; } .area .in { gap: 22px; } .ill { max-width: none; } .rel { margin-bottom: 0; } .cl { gap: 48px; } .cl p { margin-top: 12px; } .cl .m { margin-top: 6px; }
 .pubs li { padding-bottom: 28px; } .pubs li > strong:first-child { margin-bottom: 6px; font-size: 16.5px; } .py + .py { margin-top: 36px; }
-/* People */
-.pi, .bio { gap: 22px; margin-bottom: 0; } .pi img, .bio img { display: block; width: 200px; margin: 0 auto; } .pi h2, .pi .m { text-align: center; } .pi .m { margin-top: 6px; } .pi p { margin-top: 18px; } .pi .links, .person .links { justify-content: center; }
-.people { gap: 36px 16px; } .person { text-align: center; } .person img { width: min(100%, 144px); margin: 0 auto 14px; } .person h3 { font-size: 17px; line-height: 1.3; } .person .own { display: block; font-size: 15.5px; } .person p { margin-top: 6px; line-height: 1.5; } .person .links { margin-top: 2px; } .people > .person:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.grad { row-gap: 14px; } .grad img { width: 144px; grid-column: 1 / -1; margin: 0 auto; } .grad h3 { font-size: 19px; } .grad h3 .own { display: inline; font-size: inherit; } .grad ul { margin: 12px 0; } .grad li { font-size: 15px; } .grad li, .grad p { text-wrap: balance; } .names { row-gap: 26px; }
+/* People: everything starts at the left edge; photos fill the width, or their column */
+.pi, .bio { gap: 20px; margin-bottom: 0; } .pi img, .bio img { display: block; width: 100%; max-width: none; aspect-ratio: 6 / 5; object-fit: cover; object-position: 50% 20%; } .pi .m { margin-top: 6px; } .pi p { margin-top: 16px; }
+.people { gap: 36px 16px; } .person img { margin-bottom: 12px; } .person h3 { font-size: 17px; line-height: 1.3; } .person .own { display: block; font-size: 15.5px; } .person p { margin-top: 6px; line-height: 1.5; } .person .links { margin-top: 2px; }
+.grad { gap: 0 16px; } .grad > div { display: contents; } .grad > div > * { grid-column: 1 / -1; } .grad img { grid-area: 1 / 1 / 3 / 2; margin-bottom: 8px; } .grad h3 { grid-area: 1 / 2; align-self: end; font-size: 19px; } .grad h3 + p { grid-area: 2 / 2; margin-bottom: 8px; } .grad ul { margin: 8px 0; } .grad li { font-size: 15px; } .names { row-gap: 26px; }
 /* News */
 .chips { flex-wrap: nowrap; gap: 8px; margin: 0 calc(-1 * var(--pad)) 14px; padding: 0 var(--pad); overflow-x: auto; scrollbar-width: none; } .chips button { flex: none; padding: 0 15px; font-size: 14.5px; } .cards { gap: 32px 16px; } .post { padding-top: 28px; } .post > p, .post > ul, .post > ol { line-height: 1.75; } .post > .date { margin-bottom: 14px; font-size: 14px; } .pn { margin-top: 56px; }
 /* Contact, Biography, footer */
