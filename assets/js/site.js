@@ -1,10 +1,27 @@
 // Runs once per page: menu button, videos, and the filters on News and Publications.
 function initPage(root) {
-  // Photos of a post share one shape, the nearest to their average: wide, square or upright.
+  // Photos of a post fill whole rows without being cut: three in a row, and one or two rows of two when
+  // the number asks for it (2, 2+2, 3+2, 3+3, ...). Rows of two go where all rows come out most equal in height.
   for (const g of root.querySelectorAll('.gallery')) {
-    const r = [...g.querySelectorAll('img')].map((i) => Math.log(i.getAttribute('width') / i.getAttribute('height')));
-    const m = Math.exp(r.reduce((a, b) => a + b, 0) / r.length);
-    if (m < 1.16) { g.style.setProperty('--shape', m < 0.87 ? '3 / 4' : '1'); g.classList.toggle('up', m < 0.87); }
+    const imgs = [...g.querySelectorAll('img')], n = imgs.length;
+    const r = imgs.map((i) => i.getAttribute('width') / i.getAttribute('height'));
+    const twos = n < 2 ? 0 : [0, 2, 1][n % 3], count = twos + (n - 2 * twos) / 3;
+    const split = (sizes) => { let k = 0; return sizes.map((s) => r.slice(k, k += s)); };
+    const sum = (row) => row.reduce((a, b) => a + b, 0);
+    let best = [n], score = Infinity;
+    for (let i = count - 1; n > 1 && i >= 0; i--) for (let j = i; j >= 0; j--) {
+      if (twos === 2 ? i === j : i !== j) continue;
+      const sizes = Array.from({ length: count }, (_, k) => (twos && (k === i || k === j) ? 2 : 3)), h = split(sizes).map(sum);
+      const s = Math.max(...h) / Math.min(...h);
+      if (s < score - 0.05) { score = s; best = sizes; }
+    }
+    const phone = Array.from({ length: Math.ceil(n / 2) }, (_, k) => (n % 2 && !k ? 1 : 2));
+    for (const [sizes, w, m] of [[best, '--w', '--n'], [phone, '--pw', '--pn']]) {
+      let k = 0;
+      for (const row of split(sizes)) for (const x of row) { imgs[k].style.setProperty(w, x / sum(row)); imgs[k++].style.setProperty(m, row.length - 1); }
+    }
+    // Upright photos: narrower rather than taller than the window.
+    g.style.maxWidth = Math.round(660 * Math.min(...split(best).map(sum))) + 'px';
   }
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const videos = [...root.querySelectorAll('video.auto')], motion = root.querySelector('.motion');

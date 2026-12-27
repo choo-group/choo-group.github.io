@@ -12,8 +12,8 @@ Big congratulations, Yidong!
 KAIST News (in Korean): [https://news.kaist.ac.kr/news/html/news/?mode=V&mng\_no=30050](https://news.kaist.ac.kr/news/html/news/?mode=V&mng_no=30050)
 
 <div class="gallery">
-<a href="/assets/img/news/f66a83a9-bf80-4e42-8cb4-7b6fe59e0efe.jpg"><img width="800" height="800" src="/assets/img/gallery/f66a83a9-bf80-4e42-8cb4-7b6fe59e0efe.jpg" alt="Yidong won 1st place in ASCE Engineering Mechanics Institute Paper Competition, photo 1" loading="lazy"></a>
-<a href="/assets/img/news/128a8017-9b1d-4b16-996c-bc0a604ba350.jpg"><img width="800" height="800" src="/assets/img/gallery/128a8017-9b1d-4b16-996c-bc0a604ba350.jpg" alt="Yidong won 1st place in ASCE Engineering Mechanics Institute Paper Competition, photo 2" loading="lazy"></a>
+<img width="800" height="800" src="/assets/img/gallery/f66a83a9-bf80-4e42-8cb4-7b6fe59e0efe.jpg" srcset="/assets/img/gallery/f66a83a9-bf80-4e42-8cb4-7b6fe59e0efe.jpg 800w, /assets/img/news/f66a83a9-bf80-4e42-8cb4-7b6fe59e0efe.jpg 1600w" sizes="(min-width: 641px) 42vw, 92vw" alt="Yidong won 1st place in ASCE Engineering Mechanics Institute Paper Competition, photo 1" loading="lazy">
+<img width="800" height="800" src="/assets/img/gallery/128a8017-9b1d-4b16-996c-bc0a604ba350.jpg" srcset="/assets/img/gallery/128a8017-9b1d-4b16-996c-bc0a604ba350.jpg 800w, /assets/img/news/128a8017-9b1d-4b16-996c-bc0a604ba350.jpg 1600w" sizes="(min-width: 641px) 42vw, 92vw" alt="Yidong won 1st place in ASCE Engineering Mechanics Institute Paper Competition, photo 2" loading="lazy">
 </div>
 
 ![Yidong won 1st place in ASCE Engineering Mechanics Institute Paper Competition](/assets/img/news/student-competition-certificate-yidong-2023.jpg)

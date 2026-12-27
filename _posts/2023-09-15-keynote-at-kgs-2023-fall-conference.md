@@ -10,7 +10,7 @@ Jinhyun delivered a keynote lecture at the KGS 2023 Fall Conference, on the digi
 ![Keynote at KGS 2023 Fall Conference](/assets/img/news/2023-kgs-keynote-1.jpg)
 
 <div class="gallery">
-<a href="/assets/img/news/2023-kgs-keynote-2.jpg"><img width="600" height="800" src="/assets/img/gallery/2023-kgs-keynote-2.jpg" alt="Keynote at KGS 2023 Fall Conference, photo 2" loading="lazy"></a>
-<a href="/assets/img/news/2023-kgs-keynote-3.jpg"><img width="600" height="800" src="/assets/img/gallery/2023-kgs-keynote-3.jpg" alt="Keynote at KGS 2023 Fall Conference, photo 3" loading="lazy"></a>
-<a href="/assets/img/news/2023-kgs-keynote-4.jpg"><img width="430" height="800" src="/assets/img/gallery/2023-kgs-keynote-4.jpg" alt="Keynote at KGS 2023 Fall Conference, photo 4" loading="lazy"></a>
+<img width="600" height="800" src="/assets/img/gallery/2023-kgs-keynote-2.jpg" srcset="/assets/img/gallery/2023-kgs-keynote-2.jpg 600w, /assets/img/news/2023-kgs-keynote-2.jpg 1200w" sizes="(min-width: 641px) 42vw, 92vw" alt="Keynote at KGS 2023 Fall Conference, photo 2" loading="lazy">
+<img width="600" height="800" src="/assets/img/gallery/2023-kgs-keynote-3.jpg" srcset="/assets/img/gallery/2023-kgs-keynote-3.jpg 600w, /assets/img/news/2023-kgs-keynote-3.jpg 1200w" sizes="(min-width: 641px) 42vw, 92vw" alt="Keynote at KGS 2023 Fall Conference, photo 3" loading="lazy">
+<img width="430" height="800" src="/assets/img/gallery/2023-kgs-keynote-4.jpg" srcset="/assets/img/gallery/2023-kgs-keynote-4.jpg 430w, /assets/img/news/2023-kgs-keynote-4.jpg 860w" sizes="(min-width: 641px) 42vw, 92vw" alt="Keynote at KGS 2023 Fall Conference, photo 4" loading="lazy">
 </div>

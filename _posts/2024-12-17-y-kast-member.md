@@ -16,8 +16,8 @@ Korean article: [https://biz.chosun.com/science-chosun/science/2024/12/17/QGOSNS
 English article: [https://biz.chosun.com/en/en-science/2024/12/17/RKLKS36XZBHQBN57COVD5TTOIY/](https://biz.chosun.com/en/en-science/2024/12/17/RKLKS36XZBHQBN57COVD5TTOIY/)
 
 <div class="gallery">
-<a href="/assets/img/news/079a1138.jpg"><img width="800" height="534" src="/assets/img/gallery/079a1138.jpg" alt="Young Korean Academy of Science and Technology (Y-KAST) Member, photo 1" loading="lazy"></a>
-<a href="/assets/img/news/079a1145.jpg"><img width="800" height="534" src="/assets/img/gallery/079a1145.jpg" alt="Young Korean Academy of Science and Technology (Y-KAST) Member, photo 2" loading="lazy"></a>
-<a href="/assets/img/news/079a1147.jpg"><img width="800" height="534" src="/assets/img/gallery/079a1147.jpg" alt="Young Korean Academy of Science and Technology (Y-KAST) Member, photo 3" loading="lazy"></a>
-<a href="/assets/img/news/079a1340.jpg"><img width="800" height="534" src="/assets/img/gallery/079a1340.jpg" alt="Young Korean Academy of Science and Technology (Y-KAST) Member, photo 4" loading="lazy"></a>
+<img width="800" height="534" src="/assets/img/gallery/079a1138.jpg" srcset="/assets/img/gallery/079a1138.jpg 800w, /assets/img/news/079a1138.jpg 1600w" sizes="(min-width: 641px) 42vw, 92vw" alt="Young Korean Academy of Science and Technology (Y-KAST) Member, photo 1" loading="lazy">
+<img width="800" height="534" src="/assets/img/gallery/079a1145.jpg" srcset="/assets/img/gallery/079a1145.jpg 800w, /assets/img/news/079a1145.jpg 1600w" sizes="(min-width: 641px) 42vw, 92vw" alt="Young Korean Academy of Science and Technology (Y-KAST) Member, photo 2" loading="lazy">
+<img width="800" height="534" src="/assets/img/gallery/079a1147.jpg" srcset="/assets/img/gallery/079a1147.jpg 800w, /assets/img/news/079a1147.jpg 1600w" sizes="(min-width: 641px) 42vw, 92vw" alt="Young Korean Academy of Science and Technology (Y-KAST) Member, photo 3" loading="lazy">
+<img width="800" height="534" src="/assets/img/gallery/079a1340.jpg" srcset="/assets/img/gallery/079a1340.jpg 800w, /assets/img/news/079a1340.jpg 1600w" sizes="(min-width: 641px) 42vw, 92vw" alt="Young Korean Academy of Science and Technology (Y-KAST) Member, photo 4" loading="lazy">
 </div>

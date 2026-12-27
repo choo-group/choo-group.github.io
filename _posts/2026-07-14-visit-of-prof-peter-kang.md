@@ -12,7 +12,7 @@ We are excited to begin a new collaboration through the UMN–SNU Partnership Re
 We are grateful for this wonderful opportunity and look forward to an exciting and fruitful partnership between UMN and SNU.
 
 <div class="gallery">
-<a href="/assets/img/news/kang-1.jpg"><img width="800" height="600" src="/assets/img/gallery/kang-1.jpg" alt="Visit of Prof. Peter Kang, photo 1" loading="lazy"></a>
-<a href="/assets/img/news/kang-2.jpg"><img width="800" height="600" src="/assets/img/gallery/kang-2.jpg" alt="Visit of Prof. Peter Kang, photo 2" loading="lazy"></a>
-<a href="/assets/img/news/kang-3.jpg"><img width="800" height="600" src="/assets/img/gallery/kang-3.jpg" alt="Visit of Prof. Peter Kang, photo 3" loading="lazy"></a>
+<img width="800" height="600" src="/assets/img/gallery/kang-1.jpg" srcset="/assets/img/gallery/kang-1.jpg 800w, /assets/img/news/kang-1.jpg 1600w" sizes="(min-width: 641px) 42vw, 92vw" alt="Visit of Prof. Peter Kang, photo 1" loading="lazy">
+<img width="800" height="600" src="/assets/img/gallery/kang-2.jpg" srcset="/assets/img/gallery/kang-2.jpg 800w, /assets/img/news/kang-2.jpg 1600w" sizes="(min-width: 641px) 42vw, 92vw" alt="Visit of Prof. Peter Kang, photo 2" loading="lazy">
+<img width="800" height="600" src="/assets/img/gallery/kang-3.jpg" srcset="/assets/img/gallery/kang-3.jpg 800w, /assets/img/news/kang-3.jpg 1600w" sizes="(min-width: 641px) 42vw, 92vw" alt="Visit of Prof. Peter Kang, photo 3" loading="lazy">
 </div>

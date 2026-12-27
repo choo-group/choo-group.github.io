@@ -12,6 +12,6 @@ During his visit, Prof. Choi delivered an invited lecture entitled “Engineered
 We are very grateful for this wonderful opportunity and sincerely thank Prof. Choi for his inspiring visit.
 
 <div class="gallery">
-<a href="/assets/img/news/fullsizerender-vsco-2.jpg"><img width="800" height="600" src="/assets/img/gallery/fullsizerender-vsco-2.jpg" alt="Visit of Prof. Clarence Choi, photo 1" loading="lazy"></a>
-<a href="/assets/img/news/fullsizerender-vsco.jpg"><img width="800" height="600" src="/assets/img/gallery/fullsizerender-vsco.jpg" alt="Visit of Prof. Clarence Choi, photo 2" loading="lazy"></a>
+<img width="800" height="600" src="/assets/img/gallery/fullsizerender-vsco-2.jpg" srcset="/assets/img/gallery/fullsizerender-vsco-2.jpg 800w, /assets/img/news/fullsizerender-vsco-2.jpg 1600w" sizes="(min-width: 641px) 42vw, 92vw" alt="Visit of Prof. Clarence Choi, photo 1" loading="lazy">
+<img width="800" height="600" src="/assets/img/gallery/fullsizerender-vsco.jpg" srcset="/assets/img/gallery/fullsizerender-vsco.jpg 800w, /assets/img/news/fullsizerender-vsco.jpg 1600w" sizes="(min-width: 641px) 42vw, 92vw" alt="Visit of Prof. Clarence Choi, photo 2" loading="lazy">
 </div>
