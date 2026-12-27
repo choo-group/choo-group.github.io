@@ -42,7 +42,7 @@ contact_students: We welcome students who are curious about how the ground behav
 contact_partners: We work with public agencies, research institutes, and companies on problems where the behavior of the ground matters, from infrastructure and natural hazards to vehicles and energy. If you have a problem in mind, please send us a brief description. We would be glad to discuss how simulation, machine learning, and experiments could help.
 map_alt: Map of the Gwanak campus of Seoul National University with Building 35 marked in its southern part
 # Introduction at the top of the Teaching page
-teach_lead: Our courses teach students to connect the fundamentals of mechanics and computation with engineering practice.
+teach_lead: Our teaching connects the fundamentals of mechanics and computation with engineering practice.
 teach_sub: Engineering education should prepare students to solve problems they have never seen before. That takes strong fundamentals. Undergraduate courses build them, using mathematics and mechanics to explain how the ground behaves. Graduate courses go deeper into theory and numerical methods, so that students can develop solutions of their own.
 teach_parts:
   - name: Mechanics
