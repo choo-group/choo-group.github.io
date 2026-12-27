@@ -5,7 +5,7 @@
 <section class="dark apr" id="approaches"><div class="in"><h2>{{ t.approaches }}</h2><div class="ap">{% for a in site.data.approaches %}<div id="{{ a.id }}"><video class="auto" data-wait="{{ forloop.index0 | times: 1600 }}" width="1000" height="800" src="{{ a.video }}" poster="{{ a.image }}" aria-label="{{ a.image_alt | escape }}" muted loop playsinline preload="metadata"></video><h3>{{ a.title }}</h3><p>{{ a.text }}</p><h4>{{ t.related }}</h4><ul>{% for p in a.papers %}<li><a href="{{ p.link }}">{{ p.title }}</a><span>{{ p.venue }}</span></li>{% endfor %}</ul></div>{% endfor %}</div></div></section>
 <div class="gf" id="applications"><div class="in"><h2>{{ t.applications }}</h2></div></div>
 {% for a in site.data.research %}<section class="area" id="{{ a.id }}">{% if a.old_id %}<span id="{{ a.old_id }}"></span>{% endif %}<div class="in">
-<img class="ill" src="{{ a.illustration }}" alt="{{ t.illustration }}: {{ a.illustration_alt }}" width="1400" height="1400">
+<video class="auto ill" width="900" height="900" src="{{ a.animation }}" poster="{{ a.illustration }}" aria-label="{{ t.illustration }}: {{ a.illustration_alt | escape }}" muted loop playsinline preload="metadata"></video>
 <div class="txt"><h2>{{ a.title }}</h2><p>{{ a.text }}</p><p class="kw">{% assign kw = a.keywords | split: ' · ' %}{% for k in kw %}<span>{{ k }}</span>{% endfor %}</p></div>
 <div class="ev"><details class="rel" open><summary><h3>{{ t.related }}</h3></summary><ul>{% for p in a.papers %}<li><a href="{{ p.link }}">{{ p.title }}</a><span>{{ p.venue }}</span></li>{% endfor %}</ul></details></div>
 </div></section>

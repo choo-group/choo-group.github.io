@@ -10,23 +10,18 @@ photo_y: 53%
 photo_w: 2400
 photo_h: 1547
 photo_small: /assets/img/people/dinner-1200.jpg
+photo_small_w: 1200
 ---
 {% assign pi = site.data.members[0].people[0] %}<section class="pi"><img src="{{ pi.photo }}" alt="{{ pi.name | escape }}"><div><h2>{{ pi.name }}</h2><p class="m">{{ pi.role }}</p>
 <p>Associate Professor of Civil, Urban and Environmental Engineering at Seoul National University. His research combines physics-based models, computational methods, experimental characterization, and artificial intelligence to study the mechanics and multiphysics of geomaterials and their interactions with natural and engineered systems.</p>
 <p class="links"><a href="/jinhyun-choo">Biography</a><a href="/s/CV_JinhyunChoo.pdf">Curriculum Vitae</a>{% for l in pi.links %}<a href="{{ l.url | escape }}">{{ l.label }}</a>{% endfor %}</p></div></section>
-{% for g in site.data.members %}<section class="grp"><h2>{{ g.group }}</h2>
+{% for g in site.data.members %}{% if g.next %}<section class="grp"><h2>{{ g.group }}</h2><div class="als">
+{% for m in g.people %}{% if m.photo %}<div class="person al"><img src="{{ m.photo }}" alt="{{ m.name | escape }}" loading="lazy">
+<div><h3>{{ m.name }}</h3><p>{{ m.role }}</p>{% if m.thesis %}<p>Dissertation: <a href="{{ m.thesis_url | escape }}">{{ m.thesis }}</a></p>{% endif %}
+{% if m.awards %}<ul>{% for w in m.awards %}<li><a href="{{ w.url | escape }}">{{ w.title }}</a><span>{{ w.by }}</span></li>{% endfor %}</ul>{% endif %}
+<p>Next: {{ m.next }}, {{ m.place }}</p>{% if m.links %}<p class="links">{% for l in m.links %}<a href="{{ l.url | escape }}">{{ l.label }}</a>{% endfor %}</p>{% endif %}</div></div>
+{% endif %}{% endfor %}</div>
+<div class="people names">{% for m in g.people %}{% unless m.photo %}<div class="person"><h3>{{ m.name }}</h3><p>{{ m.role }}{% if m.info %}<br>{{ m.info }}{% endif %}{% if m.next %}<br>Next: {{ m.next }}, {{ m.place }}{% endif %}</p></div>{% endunless %}{% endfor %}</div></section>
+{% else %}<section class="grp"><h2>{{ g.group }}</h2>
 <div class="people{% unless g.people[0].photo %} names{% endunless %}">{% for m in g.people %}{% unless m.role == "Principal Investigator" %}<div class="person">{% if m.photo %}<img src="{{ m.photo }}" alt="{{ m.name | escape }}" loading="lazy">{% endif %}<h3>{{ m.name }}</h3><p>{{ m.role }}{% if m.info %}<br>{{ m.info }}{% endif %}</p>{% if m.links %}<p class="links">{% for l in m.links %}<a href="{{ l.url | escape }}">{{ l.label }}</a>{% endfor %}</p>{% endif %}</div>{% endunless %}{% endfor %}</div></section>
-{% endfor %}
-<section class="grp two"><div><h2>Student Awards</h2>
-<ul class="facts">
-<li><div><a href="/news/yidong-received-phd-dissertation-award">PhD Dissertation Award</a>, KAIST College of Engineering<br>Yidong Zhao</div><span>2025</span></li>
-<li><div><a href="/news/yidong-won-1st-place-in-asce-engineering-mechanics-institution-paper-competition">Winner, student paper competition</a>, ASCE Engineering Mechanics Institute, Poromechanics Committee<br>Yidong Zhao</div><span>2023</span></li>
-<li><div><a href="https://engg.hku.hk/News-Events-Details/6940">Winner, student poster competition</a>, ASCE Engineering Mechanics Institute, Poromechanics Committee<br>Yidong Zhao</div><span>2021</span></li>
-<li><div><a href="https://engg.hku.hk/News-Events-Details/6940">Runner-up, student paper competition</a>, ASCE Engineering Mechanics Institute, Computational Mechanics Committee<br>Fan Fei</div><span>2021</span></li>
-</ul></div>
-<div><h2>Where Our Researchers Went Next</h2>
-<ul class="facts">
-<li><div><strong>ETH Zurich</strong>, postdoctoral researcher</div><span>Yidong Zhao</span></li>
-<li><div><strong>Lawrence Livermore National Laboratory</strong>, postdoctoral researcher</div><span>Fan Fei</span></li>
-<li><div><strong>Leibniz University Hannover</strong>, junior professor</div><span>Yupeng Jiang</span></li>
-</ul></div></section>
+{% endif %}{% endfor %}

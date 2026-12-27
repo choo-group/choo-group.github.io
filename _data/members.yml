@@ -55,22 +55,41 @@
   - name: Junhee Kim (김준희)
     role: Undergraduate Student Researcher
     photo: /assets/img/people/junhee-kim.jpg
-- group: Doctoral Graduates
+# People with a photo are shown first, with their dissertation and awards. "next" and "place" are the first position after the lab.
+- group: Alumni
+  next: true
   people:
   - name: Yidong Zhao (赵忆冬)
+    place: ETH Zurich
+    next: Postdoctoral Researcher
     role: Ph.D. KAIST (2025)
-    info: 'After PhD: Postdoctoral Researcher at ETH Zurich'
+    photo: /assets/img/people/yidong-zhao.jpg
+    awards:
+    - title: PhD Dissertation Award
+      by: KAIST College of Engineering, 2025
+      url: /news/yidong-received-phd-dissertation-award
+    - title: Winner, student paper competition
+      by: ASCE Engineering Mechanics Institute, Poromechanics Committee, 2023
+      url: /news/yidong-won-1st-place-in-asce-engineering-mechanics-institution-paper-competition
+    - title: Winner, student poster competition
+      by: ASCE Engineering Mechanics Institute, Poromechanics Committee, 2021
+      url: https://engg.hku.hk/News-Events-Details/6940
+    thesis: Enhancements to Material Point Method for Soil–Object Interaction Simulation
+    thesis_url: https://www.dropbox.com/scl/fi/s87rk06p6xuncrc4jrjhl/Zhao-Yidong_2025.pdf?rlkey=qabngs9hb59r053fevc1od7hq&dl=0
     links:
-    - label: Dissertation
-      url: https://www.dropbox.com/scl/fi/s87rk06p6xuncrc4jrjhl/Zhao-Yidong_2025.pdf?rlkey=qabngs9hb59r053fevc1od7hq&dl=0
     - label: Google Scholar
       url: https://scholar.google.com/citations?hl=en&user=QbJEG6sAAAAJ
     - label: LinkedIn
       url: https://www.linkedin.com/in/yidong-zhao-756103154/
-    photo: /assets/img/people/yidong-zhao.jpg
   - name: Fan Fei (费凡)
+    place: Lawrence Livermore National Laboratory
+    next: Postdoctoral Researcher
     role: Ph.D. The University of Hong Kong (2022)
-    info: 'After PhD: Postdoctoral Researcher at Lawrence Livermore National Laboratory'
+    photo: /assets/img/people/fan-fei.jpg
+    awards:
+    - title: Runner-up, student paper competition
+      by: ASCE Engineering Mechanics Institute, Computational Mechanics Committee, 2021
+      url: https://engg.hku.hk/News-Events-Details/6940
     links:
     - label: Dissertation
       url: https://www.dropbox.com/s/x7wwka5yngm65iy/Fei%2C%20Fan_2021.pdf?dl=0
@@ -78,24 +97,20 @@
       url: https://scholar.google.com/citations?hl=en&user=sc-D_ZgAAAAJ
     - label: LinkedIn
       url: https://www.linkedin.com/in/fan-fei-6b9940112/
-    photo: /assets/img/people/fan-fei.jpg
-- group: Master’s Graduates
-  people:
-  - name: Sangjoon Park (박상준)
-    role: M.S. KAIST (2025)
-- group: Postdoctoral Researchers
-  people:
   - name: Yupeng Jiang (姜宇鹏)
-    role: Postdoctoral Research Fellow, HKU
-    info: '(2021–2022) After Postdoc: Junior Professor, Leibniz University Hannover'
-- group: Other Alumni
-  people:
+    place: Leibniz University Hannover
+    next: Junior Professor
+    role: Postdoctoral Research Fellow
+    info: (2021–2022)
+  - name: Sangjoon Park (박상준)
+    role: M.S. KAIST
+    info: (2025)
   - name: Jae Yun Hwang (황재연)
     role: Graduate Student Researcher
     info: (2025)
   - name: Juhyeon Kim (김주현)
     role: Graduate Student Researcher
-    info: (2024-2025)
+    info: (2024–2025)
   - name: Hyerim Eam (엄혜림)
     role: Graduate Student Researcher
     info: (2024–2025)
@@ -104,10 +119,10 @@
     info: (2023)
   - name: Sojung Lee (이소정)
     role: Graduate Student Researcher
-    info: (2023-2025)
+    info: (2023–2025)
   - name: Jinyong Kim (김진용)
     role: Graduate Student Researcher
-    info: (2023-2025)
+    info: (2023–2025)
   - name: Daehui Kim (김대희)
     role: Undergraduate Student Researcher
     info: (2023)

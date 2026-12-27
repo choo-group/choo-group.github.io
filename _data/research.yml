@@ -5,6 +5,7 @@
   line: We study how soil and rock behave around structures, for safer underground construction.
   text: 'Safe underground construction depends on knowing how the surrounding ground will deform and fail. We investigate the mechanical behavior of soils and rocks around structures, from laboratory to field scale, and develop constitutive models that represent it. Calibrated against test data, these models provide a predictive core for digital twins of underground infrastructure.'
   illustration: /assets/img/topics/infrastructure.webp
+  animation: /assets/video/infrastructure.mp4
   main:
     image: /assets/img/research/triaxial.jpg
     caption: Cracks linking two flaws inside a rock under true triaxial compression
@@ -39,7 +40,7 @@
   - title: 'Extended Barton–Bandis model for rock joints under cyclic loading: Formulation and implicit algorithm'
     venue: International Journal for Numerical and Analytical Methods in Geomechanics, 2023
     link: https://doi.org/10.1002/nag.3472
-  illustration_alt: City above a braced excavation and a train tunnel, with sensors in the ground
+  illustration_alt: City above a train line, with a tunnel boring machine and the stress it causes in the surrounding ground
 - id: hazards-resilience
   old_id: geohazards-resilience
   title: Hazards & Resilience
@@ -47,6 +48,7 @@
   line: We study how the ground fails and flows, for greater resilience to landslides and other disasters.
   text: 'Landslides, ground collapses, and earthquakes can strike with little warning, which makes it essential to understand how failure begins and develops. We study how slopes fail and turn into flows, how far landslides travel, and how faults rupture, drawing on the mechanics of large deformation and granular flow. This work supports better prediction of natural hazards and more resilient communities.'
   illustration: /assets/img/topics/geohazards.webp
+  animation: /assets/video/geohazards.mp4
   main:
     image: /assets/img/research/landslide-hd.jpg
     caption: Simulated landslides running down a mountain and spreading at its foot
@@ -83,13 +85,14 @@
   - title: Stabilized material point methods for coupled large deformation and fluid flow in porous materials
     venue: Computer Methods in Applied Mechanics and Engineering, 2020
     link: https://doi.org/10.1016/j.cma.2019.112742
-  illustration_alt: Landslide running down a mountain and across a road beside houses, above an active fault
+  illustration_alt: Hillside slipping along a curved failure surface below a village and burying a road
 - id: mobility-robotics
   title: Mobility & Robotics
   keywords: Terramechanics · Field robotics · Construction automation
   line: We study how machines and terrain interact, for vehicles and robots that can handle difficult ground.
   text: 'The performance of off-road vehicles and construction machines is governed by their interaction with the terrain. We study how soil and snow deform and flow under wheels and other moving objects, combining constitutive modeling with large-deformation simulation. This work supports construction automation and the design of vehicles, machines, and robots that operate on difficult terrain.'
   illustration: /assets/img/topics/mobility.webp
+  animation: /assets/video/mobility.mp4
   main:
     image: /assets/img/research/wheel.jpg
     caption: Wheel rolling over soft soil
@@ -128,6 +131,7 @@
   line: We study how solid deformation, fluid flow, heat flow, and chemical reactions interact in the ground, for sustainable energy, safe waste disposal, and climate adaptation.
   text: 'Sustainable energy and environmental protection both depend on ground that remains stable for decades or far longer, even as the climate changes. We study how solid deformation, fluid flow, heat flow, and chemical reactions are coupled in soils and rocks across space and time. This understanding provides a basis for reliable energy infrastructure, for underground storage and disposal that protects the surrounding environment, and for adaptation to climate change.'
   illustration: /assets/img/topics/energy.webp
+  animation: /assets/video/energy.mp4
   main:
     image: /assets/img/research/nam.jpg
     caption: Solute spreading in a fracture under different temperatures and flow rates

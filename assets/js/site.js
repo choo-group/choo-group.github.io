@@ -28,6 +28,21 @@ function initPage(root) {
     v.onclick = flip; v.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } };
   }
   apply();
+  // Research pictures on the home page stay still, and move while the pointer is on them.
+  if (!still && matchMedia('(hover: hover)').matches) for (const a of root.querySelectorAll('.tiles a')) {
+    const pic = a.querySelector('.pic');
+    let v;
+    const go = () => {
+      if (!v) {
+        v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.src = pic.dataset.video;
+        v.onplaying = () => { if (a.matches(':hover, :focus-visible')) pic.classList.add('on'); };
+        pic.append(v);
+      }
+      v.currentTime = 0; v.play().catch(() => {});
+    };
+    const stop = () => { if (v && !a.matches(':hover, :focus-visible')) { v.pause(); pic.classList.remove('on'); } };
+    a.onmouseenter = a.onfocus = go; a.onmouseleave = a.onblur = stop;
+  }
   mail(root);
   // Lists of papers under the research topics start folded on phones.
   if (matchMedia('(max-width: 860px)').matches) for (const d of root.querySelectorAll('details.rel')) d.open = false;
