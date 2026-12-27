@@ -50,7 +50,7 @@ function initPage(root) {
       last = now;
     };
     links.forEach((l, i) => l.addEventListener('click', (e) => { const p = shown(parts[i]); if (p && p !== parts[i][0]) { e.preventDefault(); p.scrollIntoView(); } }));
-    root.addEventListener('input', () => requestAnimationFrame(mark));
+    for (const e of ['input', 'change', 'click']) root.addEventListener(e, () => requestAnimationFrame(mark));
     addEventListener('scroll', mark, { passive: true }); addEventListener('resize', mark); mark();
   }
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -120,19 +120,30 @@ function initPage(root) {
   for (const box of root.querySelectorAll('.find')) {
     const items = [...root.querySelectorAll(box.dataset.find)], groups = [...root.querySelectorAll(box.dataset.group)];
     const input = box.querySelector('input'), chips = [...box.querySelectorAll('button')], none = box.querySelector('.none');
+    // Menus that can be combined (data-by="topic" looks at each item's data-topic). Each shows how many items its choices would leave.
+    const menus = [...box.querySelectorAll('select')], has = (i, m, v) => !v || (i.dataset[m.dataset.by] || '').split(' ').includes(v);
+    for (const m of menus) for (const o of m.options) o.dataset.name = o.textContent;
     let topic = '';
     const run = () => {
       const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
       let count = 0;
       for (const i of items) {
         const text = i.textContent.toLowerCase();
-        i.hidden = (topic && i.dataset.topic !== topic) || !words.every((w) => text.includes(w));
+        i.hidden = (topic && i.dataset.topic !== topic && !(i.dataset.topic || '').split(' ').includes(topic)) || !words.every((w) => text.includes(w));
+        i.found = !i.hidden;
+        if (!menus.every((m) => has(i, m, m.value))) i.hidden = true;
         if (!i.hidden) count++;
       }
       for (const g of groups) g.hidden = ![...g.querySelectorAll(box.dataset.find.split(' ').pop())].some((i) => !i.hidden);
-      none.textContent = words.length || topic ? (count === 1 ? '1 result' : count + ' results') : '';
+      for (const m of menus) for (const o of m.options) {
+        const n = items.filter((i) => i.found && has(i, m, o.value) && menus.every((x) => x === m || has(i, x, x.value))).length;
+        if (o.value) { o.textContent = `${o.dataset.name} (${n})`; o.disabled = !n && !o.selected; }
+      }
+      none.textContent = words.length || topic || menus.some((m) => m.value) ? (count === 1 ? '1 result' : count + ' results') : '';
     };
     input.oninput = run;
+    menus.forEach((m) => { m.onchange = run; });
+    if (menus.length) run();
     chips.forEach((c) => { c.onclick = () => { topic = c.dataset.topic; chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c))); run(); }; });
   }
 }

@@ -6,7 +6,7 @@
 |---|---|
 | 뉴스 글 | `_posts/`에 `2027-01-15-new-paper.md`처럼 날짜와 영문 제목으로 새 파일을 만듭니다 |
 | 구성원 | `_data/members.yml` (사진은 `assets/img/people/`) |
-| 논문 | `_data/publications.yml` |
+| 논문 | `_data/publications.yml` (`topics:`와 `approaches:` 줄이 Publications 메뉴의 분류) |
 | 연구 주제와 접근법 | `_data/research.yml`, `_data/approaches.yml` (소개 그림은 `assets/img/topics/`와 `assets/img/approaches/`) |
 | 연구 과제와 지원 기관 | `_data/projects.yml` |
 | 강의 | `_data/courses.yml` |

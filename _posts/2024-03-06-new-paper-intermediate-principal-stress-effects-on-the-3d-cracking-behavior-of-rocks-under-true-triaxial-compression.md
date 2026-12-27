@@ -1,11 +1,11 @@
 ---
-title: 'New paper: Intermediate principal stress effects on the 3D cracking behavior of rocks under true triaxial compression'
+title: 'New paper: Intermediate principal stress effects on the 3D cracking behavior of flawed rocks under true triaxial compression'
 date: 2024-03-06 10:02:00 +0900
 image: /assets/img/cards/true-triaxial-2024.jpg
 topic: Papers
 ---
 
-Our paper, co-authored with [Prof. Louis N.Y. Wong](https://www.earthsciences.hku.hk/people/academic-staff/prof-wong-louis) at The University of Hong Kong, on intermediate principal stress effects on the 3D cracking behavior of rocks under true triaxial compression has been published in *Rock Mechanics and Rock Engineering*.
+Our paper, co-authored with [Prof. Louis N.Y. Wong](https://www.earthsciences.hku.hk/people/academic-staff/prof-wong-louis) at The University of Hong Kong, on intermediate principal stress effects on the 3D cracking behavior of flawed rocks under true triaxial compression has been published in *Rock Mechanics and Rock Engineering*.
 
 [Link to the paper](https://doi.org/10.1007/s00603-024-03777-x)
 

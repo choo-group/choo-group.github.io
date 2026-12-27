@@ -25,13 +25,13 @@
     link: https://doi.org/10.1007/s10064-026-05168-8
     whole: true
   papers:
-  - title: 'Influence of drainage direction on creep behavior of soft ground: an experimental investigation'
+  - title: 'Influence of drainage direction on creep behavior of soft ground: An experimental investigation'
     venue: Bulletin of Engineering Geology and the Environment, 2026
     link: https://doi.org/10.1007/s10064-026-05168-8
-  - title: Intermediate principal stress effects on the 3D cracking behavior of rocks under true triaxial compression
+  - title: Intermediate principal stress effects on the 3D cracking behavior of flawed rocks under true triaxial compression
     venue: Rock Mechanics and Rock Engineering, 2024
     link: https://doi.org/10.1007/s00603-024-03777-x
-  - title: 'Size effects on the strength and cracking behavior of flawed rocks under uniaxial compression: from laboratory scale to field scale'
+  - title: 'Size effects on the strength and cracking behavior of flawed rocks under uniaxial compression: From laboratory scale to field scale'
     venue: Acta Geotechnica, 2023
     link: https://doi.org/10.1007/s11440-023-01806-7
   - title: 'Extended Barton–Bandis model for rock joints under cyclic loading: Formulation and implicit algorithm'
