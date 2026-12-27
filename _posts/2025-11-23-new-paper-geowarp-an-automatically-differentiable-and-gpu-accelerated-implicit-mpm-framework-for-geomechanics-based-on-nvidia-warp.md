@@ -1,7 +1,7 @@
 ---
 title: 'New paper: GeoWarp: An automatically differentiable and GPU-accelerated implicit MPM framework for geomechanics based on NVIDIA Warp'
 date: 2025-11-23 23:40:00 +0900
-image: /assets/img/thumbs/sparse-jacobian-construction.jpg
+image: /assets/img/cards/sparse-jacobian-construction.jpg
 topic: Papers
 ---
 

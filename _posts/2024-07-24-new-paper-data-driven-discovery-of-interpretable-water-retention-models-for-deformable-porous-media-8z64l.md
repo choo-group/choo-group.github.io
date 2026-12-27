@@ -1,7 +1,7 @@
 ---
 title: 'New paper: Unstructured moving least squares material point methods: a stable kernel approach with continuous gradient reconstruction on general unstructured tessellations'
 date: 2024-07-24 09:32:00 +0900
-image: /assets/img/thumbs/unstructured-mpm.jpg
+image: /assets/img/cards/unstructured-mpm.jpg
 topic: Papers
 ---
 

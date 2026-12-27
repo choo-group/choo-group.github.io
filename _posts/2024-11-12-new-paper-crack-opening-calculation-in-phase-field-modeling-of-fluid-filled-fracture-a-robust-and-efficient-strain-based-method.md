@@ -1,7 +1,7 @@
 ---
 title: 'New paper: Crack opening calculation in phase-field modeling of fluid-filled fracture: A robust and efficient strain-based method'
 date: 2024-11-12 08:20:00 +0900
-image: /assets/img/thumbs/sneddonaperture-comparison-length.jpg
+image: /assets/img/cards/sneddonaperture-comparison-length.jpg
 topic: Papers
 ---
 

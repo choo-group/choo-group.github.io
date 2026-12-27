@@ -1,7 +1,7 @@
 ---
 title: Advances in Engineering Software Editorial Board Membership
 date: 2024-06-07 18:06:00 +0900
-image: /assets/img/thumbs/ades-board.jpg
+image: /assets/img/cards/ades-board.jpg
 topic: Awards and Service
 ---
 

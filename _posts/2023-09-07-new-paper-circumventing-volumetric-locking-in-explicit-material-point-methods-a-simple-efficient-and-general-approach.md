@@ -1,7 +1,7 @@
 ---
 title: 'New paper: Circumventing volumetric locking in explicit material point methods: A simple, efficient, and general approach'
 date: 2023-09-07 10:52:00 +0900
-image: /assets/img/thumbs/dam-break-verification-gimp.jpg
+image: /assets/img/cards/dam-break-verification-gimp.jpg
 topic: Papers
 ---
 

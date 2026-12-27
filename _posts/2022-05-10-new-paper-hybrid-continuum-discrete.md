@@ -1,7 +1,7 @@
 ---
 title: 'New paper: Hybrid continuum–discrete simulation of granular impact dynamics'
 date: 2022-05-10 14:12:00 +0900
-image: /assets/img/thumbs/splash-glass.jpg
+image: /assets/img/cards/splash-glass.jpg
 topic: Papers
 ---
 

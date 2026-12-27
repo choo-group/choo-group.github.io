@@ -1,7 +1,7 @@
 ---
 title: 'New paper: On the normalization of the undrained stress–strain response of soils'
 date: 2025-11-06 09:10:00 +0900
-image: /assets/img/thumbs/undrained-strength-clay.jpg
+image: /assets/img/cards/undrained-strength-clay.jpg
 topic: Papers
 ---
 

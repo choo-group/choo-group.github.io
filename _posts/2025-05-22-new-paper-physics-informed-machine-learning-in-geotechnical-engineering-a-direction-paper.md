@@ -1,7 +1,7 @@
 ---
 title: 'New paper: Physics-informed machine learning in geotechnical engineering: a direction paper'
 date: 2025-05-22 10:20:00 +0900
-image: /assets/img/thumbs/piml.jpg
+image: /assets/img/cards/piml.jpg
 topic: Papers
 ---
 

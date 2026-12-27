@@ -1,7 +1,7 @@
 ---
 title: 'New paper: Extended Barton–Bandis model for rock joints under cyclic loading: Formulation and implicit algorithm'
 date: 2022-12-15 10:21:00 +0900
-image: /assets/img/thumbs/ebb.jpg
+image: /assets/img/cards/ebb.jpg
 topic: Papers
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: 'New paper: A barrier method for frictional contact on embedded interfaces'
 date: 2022-02-26 14:21:00 +0900
-image: /assets/img/thumbs/inclusion-deformed-mesh.jpg
+image: /assets/img/cards/inclusion-deformed-mesh.jpg
 topic: Papers
 ---
 

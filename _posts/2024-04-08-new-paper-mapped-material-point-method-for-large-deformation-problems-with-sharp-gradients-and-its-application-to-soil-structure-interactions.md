@@ -1,7 +1,7 @@
 ---
 title: 'New paper: Mapped material point method for large deformation problems with sharp gradients and its application to soil-structure interactions'
 date: 2024-04-08 10:05:00 +0900
-image: /assets/img/thumbs/3d-circular-footing-elastic-background-grids.jpg
+image: /assets/img/cards/3d-circular-footing-elastic-background-grids.jpg
 topic: Papers
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: Seminar at Stanford University
 date: 2022-01-13 10:54:00 +0900
-image: /assets/img/thumbs/stanford-seminar-flyer.jpg
+image: /assets/img/cards/stanford-seminar-flyer.jpg
 topic: Talks, Visits and Events
 ---
 

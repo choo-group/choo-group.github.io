@@ -1,7 +1,7 @@
 ---
 title: 'New paper: Pore-morphology-based estimation of the freezing characteristic curve of water-saturated porous media'
 date: 2024-08-27 11:38:00 +0900
-image: /assets/img/thumbs/sfcc.jpg
+image: /assets/img/cards/sfcc.jpg
 topic: Papers
 ---
 

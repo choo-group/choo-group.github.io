@@ -1,7 +1,7 @@
 ---
 title: 'New paper: Revealing the role of forests in the mobility of geophysical flows'
 date: 2022-12-29 10:36:00 +0900
-image: /assets/img/thumbs/role-of-trees.jpg
+image: /assets/img/cards/role-of-trees.jpg
 topic: Papers
 ---
 

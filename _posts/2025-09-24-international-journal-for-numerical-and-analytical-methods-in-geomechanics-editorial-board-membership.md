@@ -1,7 +1,7 @@
 ---
 title: 'International Journal for Numerical and Analytical Methods in Geomechanics Editorial Board Membership '
 date: 2025-09-24 15:00:00 +0900
-image: /assets/img/thumbs/ijnamg.jpg
+image: /assets/img/cards/ijnamg.jpg
 topic: Awards and Service
 ---
 

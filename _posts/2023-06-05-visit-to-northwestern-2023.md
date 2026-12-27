@@ -1,7 +1,7 @@
 ---
 title: Visit to Northwestern University
 date: 2023-06-05 18:00:00 +0900
-image: /assets/img/thumbs/img-3827.jpg
+image: /assets/img/cards/img-3827.jpg
 topic: Talks, Visits and Events
 ---
 

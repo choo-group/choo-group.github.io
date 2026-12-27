@@ -2,6 +2,7 @@
 title: APACM Young Investigator Award
 date: 2025-12-08 23:54:00 +0900
 image: /assets/img/thumbs/apacm-yia-ceremony.jpg
+image_pos: 50% 14%
 topic: Awards and Service
 ---
 

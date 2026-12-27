@@ -1,7 +1,7 @@
 ---
 title: 'New paper: Intermediate principal stress effects on the 3D cracking behavior of rocks under true triaxial compression'
 date: 2024-03-06 10:02:00 +0900
-image: /assets/img/thumbs/true-triaxial-cracking.jpg
+image: /assets/img/cards/true-triaxial-cracking.jpg
 topic: Papers
 ---
 

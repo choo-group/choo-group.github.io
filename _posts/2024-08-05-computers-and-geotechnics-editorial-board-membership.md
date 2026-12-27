@@ -1,7 +1,7 @@
 ---
 title: Computers and Geotechnics Editorial Board Membership
 date: 2024-08-05 22:00:00 +0900
-image: /assets/img/thumbs/computers-and-geotechnics.jpg
+image: /assets/img/cards/computers-and-geotechnics.jpg
 topic: Awards and Service
 ---
 

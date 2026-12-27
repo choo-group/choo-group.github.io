@@ -1,7 +1,7 @@
 ---
 title: 'New paper: Erosion and transport of dry soil bed by collisional granular flow: Insights from a combined experimental–numerical investigation'
 date: 2023-09-04 10:44:00 +0900
-image: /assets/img/thumbs/collisional-flow-2.jpg
+image: /assets/img/cards/collisional-flow-2.jpg
 topic: Papers
 ---
 

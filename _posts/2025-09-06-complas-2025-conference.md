@@ -2,6 +2,7 @@
 title: COMPLAS 2025 Conference
 date: 2025-09-06 09:00:00 +0900
 image: /assets/img/thumbs/img-6639.jpg
+image_pos: 50% 38%
 topic: Talks, Visits and Events
 ---
 

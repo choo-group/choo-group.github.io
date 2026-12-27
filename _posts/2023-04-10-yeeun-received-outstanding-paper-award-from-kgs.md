@@ -1,7 +1,7 @@
 ---
 title: Yeeun received outstanding paper award from KGS
 date: 2023-04-10 16:44:00 +0900
-image: /assets/img/thumbs/img-3592.jpg
+image: /assets/img/cards/img-3592.jpg
 topic: Awards and Service
 ---
 

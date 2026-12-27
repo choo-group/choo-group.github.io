@@ -1,7 +1,7 @@
 ---
 title: Talk at KSNVE 2022 Spring Conference
 date: 2022-05-26 15:11:00 +0900
-image: /assets/img/thumbs/ksvne-2022.jpg
+image: /assets/img/cards/ksvne-2022.jpg
 topic: Talks, Visits and Events
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: Acta Geotechnica Editorial Board Membership
 date: 2024-05-08 21:13:43 +0900
-image: /assets/img/thumbs/acta-editorial-board.jpg
+image: /assets/img/cards/acta-editorial-board.jpg
 topic: Awards and Service
 ---
 

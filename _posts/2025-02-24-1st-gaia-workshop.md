@@ -2,6 +2,7 @@
 title: 1st GAIA Workshop
 date: 2025-02-24 08:12:00 +0900
 image: /assets/img/thumbs/1-7.jpg
+image_fit: contain
 topic: Talks, Visits and Events
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: ISSMGE Geo-mechanics Technical Committee (TC105) Core Member
 date: 2024-11-14 08:24:00 +0900
-image: /assets/img/thumbs/tc105.jpg
+image: /assets/img/cards/tc105.jpg
 topic: Awards and Service
 ---
 

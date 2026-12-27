@@ -1,7 +1,7 @@
 ---
 title: Yidong received PhD Dissertation Award
 date: 2025-02-13 21:00:00 +0900
-image: /assets/img/thumbs/phd-dissertation-award-yidong-zhao-eng.jpg
+image: /assets/img/cards/phd-dissertation-award-yidong-zhao-eng.jpg
 topic: Awards and Service
 ---
 

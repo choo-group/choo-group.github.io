@@ -1,7 +1,7 @@
 ---
 title: 'New paper: Influence of drainage direction on creep behavior of soft ground: an experimental investigation'
 date: 2026-08-06 09:07:21 +0900
-image: /assets/img/thumbs/ryu-boeg-1.jpg
+image: /assets/img/cards/ryu-boeg-1.jpg
 topic: Papers
 ---
 

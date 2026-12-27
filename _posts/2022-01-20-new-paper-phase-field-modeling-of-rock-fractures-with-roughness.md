@@ -1,7 +1,7 @@
 ---
 title: 'New paper: Phase-field modeling of rock fractures with roughness'
 date: 2022-01-20 14:30:00 +0900
-image: /assets/img/thumbs/biaxial-nonintersect-cracking-pf.jpg
+image: /assets/img/cards/biaxial-nonintersect-cracking-pf.jpg
 topic: Papers
 ---
 

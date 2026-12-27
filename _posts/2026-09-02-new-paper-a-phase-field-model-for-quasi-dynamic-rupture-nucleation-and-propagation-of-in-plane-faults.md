@@ -1,7 +1,7 @@
 ---
 title: 'New paper: A phase-field model for quasi-dynamic rupture nucleation and propagation of in-plane faults'
 date: 2026-09-02 20:26:57 +0900
-image: /assets/img/thumbs/fei-ijnamg-2026-1.jpg
+image: /assets/img/cards/fei-ijnamg-2026-1.jpg
 topic: Papers
 ---
 

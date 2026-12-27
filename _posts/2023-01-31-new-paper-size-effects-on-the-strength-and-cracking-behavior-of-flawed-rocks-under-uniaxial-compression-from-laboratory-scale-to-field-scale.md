@@ -1,7 +1,7 @@
 ---
 title: 'New paper: Size effects on the strength and cracking behavior of flawed rocks under uniaxial compression: from laboratory scale to field scale'
 date: 2023-01-31 00:00:00 +0900
-image: /assets/img/thumbs/size-effect.jpg
+image: /assets/img/cards/size-effect.jpg
 topic: Papers
 ---
 

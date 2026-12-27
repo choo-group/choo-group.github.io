@@ -1,7 +1,7 @@
 ---
 title: 'New paper: Roles of temperature-dependent density and viscosity in non-isothermal fracture flow and transport'
 date: 2026-08-04 20:16:34 +0900
-image: /assets/img/thumbs/nam-awr-1.jpg
+image: /assets/img/cards/nam-awr-1.jpg
 topic: Papers
 ---
 

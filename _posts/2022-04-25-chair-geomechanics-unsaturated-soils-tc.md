@@ -1,7 +1,7 @@
 ---
 title: Chair of KGS Geomechanics & Unsaturated Soils TC
 date: 2022-04-25 10:04:00 +0900
-image: /assets/img/thumbs/kgs-geomechanics-unsat.jpg
+image: /assets/img/cards/kgs-geomechanics-unsat.jpg
 topic: Awards and Service
 ---
 

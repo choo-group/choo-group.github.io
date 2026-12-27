@@ -2,6 +2,7 @@
 title: Visit to ETH Zurich
 date: 2023-09-01 11:07:00 +0900
 image: /assets/img/thumbs/2023-09-01-2.jpg
+image_pos: 50% 30%
 topic: Talks, Visits and Events
 ---
 

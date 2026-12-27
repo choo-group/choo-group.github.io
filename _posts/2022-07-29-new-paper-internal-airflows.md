@@ -1,7 +1,7 @@
 ---
 title: 'New paper: Effects of internal airflows on the heat exchange potential and mechanics of energy walls'
 date: 2022-07-29 11:42:00 +0900
-image: /assets/img/thumbs/temperature-field.jpg
+image: /assets/img/cards/temperature-field.jpg
 topic: Papers
 ---
 

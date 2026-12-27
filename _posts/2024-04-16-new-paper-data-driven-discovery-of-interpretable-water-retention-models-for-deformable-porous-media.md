@@ -1,7 +1,7 @@
 ---
 title: 'New paper: Data-driven discovery of interpretable water retention models for deformable porous media'
 date: 2024-04-16 20:26:31 +0900
-image: /assets/img/thumbs/symbolic-regression.jpg
+image: /assets/img/cards/symbolic-regression.jpg
 topic: Papers
 ---
 

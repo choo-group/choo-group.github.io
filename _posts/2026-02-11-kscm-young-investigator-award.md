@@ -2,6 +2,7 @@
 title: KSCM Young Investigator Award
 date: 2026-02-11 21:55:06 +0900
 image: /assets/img/thumbs/kscm-yia-photo.jpg
+image_pos: 50% 40%
 topic: Awards and Service
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: 'New paper: A damage–healing finite-strain Cam-Clay model for hard-packed snow'
 date: 2026-03-11 21:59:06 +0900
-image: /assets/img/thumbs/snow-damage.jpg
+image: /assets/img/cards/snow-damage.jpg
 topic: Papers
 ---
 

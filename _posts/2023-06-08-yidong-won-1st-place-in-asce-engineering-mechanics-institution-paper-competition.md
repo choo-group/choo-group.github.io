@@ -2,6 +2,7 @@
 title: Yidong won 1st place in ASCE Engineering Mechanics Institute Paper Competition
 date: 2023-06-08 18:00:00 +0900
 image: /assets/img/thumbs/f66a83a9-bf80-4e42-8cb4-7b6fe59e0efe.jpg
+image_pos: 50% 32%
 topic: Awards and Service
 ---
 

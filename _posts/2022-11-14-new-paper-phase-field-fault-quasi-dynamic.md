@@ -1,7 +1,7 @@
 ---
 title: 'New paper: A phase-field model for quasi-dynamic nucleation, growth, and propagation of rate-and-state faults'
 date: 2022-11-14 09:15:00 +0900
-image: /assets/img/thumbs/random-field-shearing-pf.jpg
+image: /assets/img/cards/random-field-shearing-pf.jpg
 topic: Papers
 ---
 
