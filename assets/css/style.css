@@ -206,3 +206,4 @@ video.ill { cursor: pointer; }
 .ovw + .body { margin-top: clamp(56px, 5.6vw, 96px); }
 /* Home: eight newest posts in rows of four or two; phones show the first four. */
 @media (max-width: 640px) { .cards.four .card:nth-child(n + 5) { display: none; } }
+@media (min-width: 1200px) { .tiles strong { font-size: clamp(16px, 1.24vw, 21.2px); } } /* the longest topic title stays on one line, so all four texts start level */
