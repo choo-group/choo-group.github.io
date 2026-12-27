@@ -43,7 +43,7 @@ contact_partners: We work with public agencies, research institutes, and compani
 map_alt: Map of the Gwanak campus of Seoul National University with Building 35 marked in its southern part
 # Introduction at the top of the Teaching page
 teach_lead: Our courses teach students to connect the fundamentals of mechanics and computation with engineering practice.
-teach_sub: Undergraduate courses cover engineering mathematics and geotechnical engineering. Graduate courses build on this foundation with advanced soil mechanics and computational geomechanics, introducing the theories and numerical methods used in current research.
+teach_sub: Engineering education should prepare students to solve problems they have never seen before. That takes strong fundamentals. Undergraduate courses build them, using mathematics and mechanics to explain how the ground behaves. Graduate courses go deeper into theory and numerical methods, so that students can develop solutions of their own.
 teach_parts:
   - name: Mechanics
     text: Stress and deformation
