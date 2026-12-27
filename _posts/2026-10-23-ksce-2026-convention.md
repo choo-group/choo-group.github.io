@@ -5,7 +5,7 @@ image: /assets/img/thumbs/ksce2026-1.jpg
 topic: Talks, visits and events
 ---
 
-Our group attended the Korean Society of Civil Engineers (KSCE) 2026 Convention, Conference & Civil Expo at High1 Resort. Soohyeok gave a presentation titled “From bevameter tests to Drucker–Prager strength: Simulation-driven discovery of closed-form corrections” in the Computational Mechanics session, and our group also presented work on dense granular flow. It was a great opportunity to share our research with the civil engineering community in Korea!
+Jinhyun, Jinwoo, Seungwon, and Soohyeok attended the KSCE 2026 Convention. Seungwon presented “A Differentiable Rheology Formulation for Granular Flow,” and Soohyeok presented “From Bevameter Tests to Drucker–Prager Strength: Simulation-Driven Discovery of Closed-Form Corrections,” both in the Computational Mechanics session. It was great to share our recent work and exchange ideas with colleagues from across Korea!
 
 <div class="gallery">
 <a href="/assets/img/news/ksce2026-1.jpg"><img width="800" height="600" src="/assets/img/gallery/ksce2026-1.jpg" alt="KSCE 2026 Convention, photo 1" loading="lazy"></a>

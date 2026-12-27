@@ -1,0 +1,17 @@
+---
+title: Genesis Workshop
+date: 2026-11-18 18:00:00 +0900
+image: /assets/img/thumbs/genesis2026-1.jpg
+topic: Talks, visits and events
+---
+
+We held a kickoff workshop for our newly funded project supporting collaboration with the U.S. Genesis Mission. Our research focuses on AI-based fracture-network design for in situ critical mineral recovery.
+
+Together with Prof. Weon Shik Han (Yonsei University) and Prof. Rhokyun Kwak (Hanyang University), we will collaborate with Prof. Peter K. Kang’s team at the University of Minnesota, whose Genesis Mission project is titled “AI-Guided Discovery of Dissolution Regimes and Optimal Conditions for In Situ Critical Mineral Extraction.”
+
+It was great to get together and discuss our research plans!
+
+<div class="gallery">
+<a href="/assets/img/news/genesis2026-1.jpg"><img width="800" height="600" src="/assets/img/gallery/genesis2026-1.jpg" alt="Genesis Workshop, photo 1" loading="lazy"></a>
+<a href="/assets/img/news/genesis2026-2.jpg"><img width="800" height="600" src="/assets/img/gallery/genesis2026-2.jpg" alt="Genesis Workshop, photo 2" loading="lazy"></a>
+</div>
