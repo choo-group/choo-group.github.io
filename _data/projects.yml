@@ -1,4 +1,4 @@
-# Projects on the Research page (current ones are cards: topic: is the id of an application in research.yml), newest first. No funding amounts. Projects with an official Korean title keep it, with the English below (english:).
+# Projects on the Research page (current ones are cards: topic: is the id of a research area in research.yml), newest first. No funding amounts. Projects with an official Korean title keep it, with the English below (english:).
 - group: Current
   projects:
   - title: AI 기반 핵심광물 지중회수 증진을 위한 균열망 진화 설계 연구

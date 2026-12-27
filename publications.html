@@ -10,7 +10,7 @@ years: true
 <p class="intro">See <a href="https://scholar.google.com/citations?hl=en&amp;user=cKhIwRcAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Google Scholar</a> for a complete list of our publications. Choo group members are <u>underlined</u>.</p>
 <div class="find" data-find=".pubs li" data-group=".py">
 <label>Search title, author or journal <input type="search" id="paper-search" autocomplete="off"></label>
-<label>Topic <select data-by="topic"><option value="">All topics</option>{% for r in site.data.research %}<option value="{{ r.id }}">{{ r.title }}</option>{% endfor %}</select></label>
+<label>Area <select data-by="topic"><option value="">All areas</option>{% for r in site.data.research %}<option value="{{ r.id }}">{{ r.title }}</option>{% endfor %}</select></label>
 <label>Approach <select data-by="approach"><option value="">All approaches</option>{% for r in site.data.approaches %}<option value="{{ r.id }}">{{ r.title }}</option>{% endfor %}</select></label>
 <p class="none" role="status"></p>
 </div>
