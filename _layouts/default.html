@@ -40,4 +40,4 @@
 </footer>
 <script src="/assets/js/site.js"></script>
 </body>
-</html>{% endcapture %}{% assign h = 'href="' | append: site.baseurl | append: '/' %}{% assign s = 'src="' | append: site.baseurl | append: '/' %}{% assign p = 'poster="' | append: site.baseurl | append: '/' %}{{ page_html | replace: 'href="/', h | replace: 'src="/', s | replace: 'poster="/', p }}
+</html>{% endcapture %}{% assign h = 'href="' | append: site.baseurl | append: '/' %}{% assign s = 'src="' | append: site.baseurl | append: '/' %}{% assign p = 'poster="' | append: site.baseurl | append: '/' %}{% comment %} Links to other sites, PDFs and photo files open in a new tab; links between our own pages do not. {% endcomment %}{% assign new = '<a target="_blank" rel="noopener" href="' %}{% assign f = new | append: '/s/' %}{% assign a = new | append: '/assets/' %}{% assign w = new | append: 'http' %}{{ page_html | replace: '<a href="http', w | replace: '<a href="/s/', f | replace: '<a href="/assets/', a | replace: 'href="/', h | replace: 'src="/', s | replace: 'poster="/', p }}

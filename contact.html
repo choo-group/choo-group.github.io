@@ -11,12 +11,14 @@ photo_y: 60%
 photo_low: true
 ---
 {% assign t = site.data.text %}{% include head.html title=t.contact %}
-<section class="band flush"><div class="in reach"><div><h2>{{ t.contact_lead }}</h2>
+<section class="band flush"><div class="in reach"><div><h2>Email</h2>
+<p>{{ t.contact_lead }}</p>
 <p class="mail"><a class="em" data-u="jinhyun.choo" data-d="snu.ac.kr">jinhyun.choo [at] snu.ac.kr</a></p>
+<h2>Address</h2>
 <p><strong>Jinhyun Choo</strong><br>Associate Professor<br>Department of Civil, Urban and Environmental Engineering<br>Seoul National University</p>
 <p>{{ t.address | replace: "35, 1", "35<br>1" | replace: "gu, Seoul", "gu<br>Seoul" }}</p>
 <p class="kr" lang="ko">{{ t.address_ko }}</p></div>
-<div><figure class="map"><img src="/assets/img/contact/campus.svg" alt="{{ t.map_alt }}" width="1000" height="1126"><span class="here" style="left: 52.1%; top: 81.1%">Building 35</span><span class="dot" style="left: 26.7%; top: 7.4%">Main Gate</span><span style="left: 52.4%; top: 55.5%">Central Library</span></figure>
-<p class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=37.456582,126.952039">Google Maps</a><a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%2035%EB%8F%99">Naver Map</a><small>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, <a href="https://overturemaps.org">Overture Maps Foundation</a></small></p></div></div></section>
+<div><figure class="map"><img src="/assets/img/contact/campus.svg" alt="{{ t.map_alt }}" width="1000" height="1126"><span class="here" style="left: 52.1%; top: 81.1%">Building 35</span><span class="dot" style="left: 26.7%; top: 7.4%">Main Gate</span><span style="left: 52.4%; top: 55.5%">Central Library</span><small>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://overturemaps.org">Overture Maps Foundation</a></small></figure>
+<p class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=37.456582,126.952039">Google Maps</a><a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EB%8C%80%ED%95%99%EA%B5%90%2035%EB%8F%99">Naver Map</a></p></div></div></section>
 <section class="band flush"><div class="in write"><div id="join"><h2>Prospective students</h2><p>{{ t.contact_students }}</p></div>
 <div id="collaborate"><h2>Collaboration</h2><p>{{ t.contact_partners }}</p><p><a class="more" href="/research#projects">Projects</a></p></div></div></section>
