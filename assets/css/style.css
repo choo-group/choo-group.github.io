@@ -221,5 +221,5 @@ p, li, figcaption, .pubs strong, .rel a, .card h3 { text-wrap: pretty; }
 /* Links that stand alone are at least 44 px tall to the finger, without moving anything. */
 @media (max-width: 1040px), (pointer: coarse) { .links a, .maps > a, .more { position: relative; } .links a::after, .maps > a::after, .more::after { content: ""; position: absolute; inset: -9px -6px; } .person .links { row-gap: 12px; } }
 /* Columns change at set widths. */
-.pn { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cl { grid-template-columns: minmax(0, 1fr); } @media (min-width: 1100px) { .cl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 641px) { .pn { grid-template-columns: repeat(2, minmax(0, 1fr)); } } .cl { grid-template-columns: minmax(0, 1fr); } @media (min-width: 1100px) { .cl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 641px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (min-width: 961px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } } @media (min-width: 1600px) { .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
