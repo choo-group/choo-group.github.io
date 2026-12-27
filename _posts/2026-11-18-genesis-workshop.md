@@ -1,5 +1,5 @@
 ---
-title: Genesis Workshop
+title: "NRF–Genesis Joint Project Kickoff Workshop"
 date: 2026-11-18 18:00:00 +0900
 image: /assets/img/thumbs/genesis2026-1.jpg
 topic: Talks, visits and events
