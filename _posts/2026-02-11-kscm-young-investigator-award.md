@@ -9,6 +9,7 @@ Jinhyun has received the KSCM Young Investigator Award from the [Korean Society 
 
 The KSCM Young Investigator Award recognizes dedication in computational mechanics research and outstanding research potential in the field.
 
-![KSCM Young Investigator Award](/assets/img/news/kscm-yia-photo.jpg)
-
-![KSCM Young Investigator Award](/assets/img/news/kscm-yia.jpg)
+<div class="gallery" data-rows="2">
+<img width="1046" height="1046" src="/assets/img/news/kscm-yia-photo.jpg" alt="KSCM Young Investigator Award" loading="lazy">
+<img width="1600" height="1132" src="/assets/img/news/kscm-yia.jpg" alt="KSCM Young Investigator Award" loading="lazy">
+</div>

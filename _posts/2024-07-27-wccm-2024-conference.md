@@ -7,7 +7,7 @@ topic: Talks, Visits and Events
 
 Jinhyun attended the [WCCM 2024 Conference](https://www.wccm2024.org/) in Vancouver. He gave a presentation at the Computational Geomechanics mini-symposium that he organized with colleagues around the world. It was so nice attending WCCM in person for the first time since 2018!
 
-<div class="gallery">
+<div class="gallery" data-rows="3,3">
 <img width="600" height="800" src="/assets/img/gallery/20240723-093837.jpg" srcset="/assets/img/gallery/20240723-093837.jpg 600w, /assets/img/news/20240723-093837.jpg 1200w" sizes="(min-width: 641px) 42vw, 92vw" alt="WCCM 2024 Conference, photo 1" loading="lazy">
 <img width="800" height="600" src="/assets/img/gallery/20240723-163049.jpg" srcset="/assets/img/gallery/20240723-163049.jpg 800w, /assets/img/news/20240723-163049.jpg 1600w" sizes="(min-width: 641px) 42vw, 92vw" alt="WCCM 2024 Conference, photo 2" loading="lazy">
 <img width="800" height="600" src="/assets/img/gallery/20240723-164956.jpg" srcset="/assets/img/gallery/20240723-164956.jpg 800w, /assets/img/news/20240723-164956.jpg 1600w" sizes="(min-width: 641px) 42vw, 92vw" alt="WCCM 2024 Conference, photo 3" loading="lazy">

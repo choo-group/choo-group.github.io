@@ -207,3 +207,6 @@ video.ill { cursor: pointer; }
 /* Home: eight newest posts in rows of four or two; phones show the first four. */
 @media (max-width: 640px) { .cards.four .card:nth-child(n + 5) { display: none; } }
 @media (min-width: 1200px) { .tiles strong { font-size: clamp(16px, 1.24vw, 21.2px); } } /* the longest topic title stays on one line, so all four texts start level */
+/* A large photo with smaller ones above each other beside it (data-rows="1+2", see site.js). On phones they join the normal rows. */
+@media (min-width: 641px) { .post .gallery { --part: .333; --gaps: 1; --small: calc((100% - var(--gaps) * var(--gap)) * var(--part) - .1px); } .post .gallery .stack { flex: none; width: var(--small); display: flex; flex-direction: column; gap: var(--gap); } .post .gallery .stack img { width: 100%; } .post .gallery .big { width: calc(100% - var(--gap) - var(--small) - .2px); } }
+@media (max-width: 640px) { .post .gallery .stack { display: contents; } }

@@ -11,7 +11,7 @@ Together with [Prof. Weon Shik Han](https://geo.yonsei.ac.kr/index.php?hCode=STA
 
 It was great to get together and discuss our research plans!
 
-<div class="gallery">
+<div class="gallery" data-rows="2">
 <img width="800" height="600" src="/assets/img/gallery/genesis2026-1.jpg" srcset="/assets/img/gallery/genesis2026-1.jpg 800w, /assets/img/news/genesis2026-1.jpg 1600w" sizes="(min-width: 641px) 42vw, 92vw" alt="Genesis Workshop, photo 1" loading="lazy">
 <img width="800" height="600" src="/assets/img/gallery/genesis2026-2.jpg" srcset="/assets/img/gallery/genesis2026-2.jpg 800w, /assets/img/news/genesis2026-2.jpg 1600w" sizes="(min-width: 641px) 42vw, 92vw" alt="Genesis Workshop, photo 2" loading="lazy">
 </div>

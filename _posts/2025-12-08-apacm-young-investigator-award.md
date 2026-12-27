@@ -15,6 +15,7 @@ Korean article (동아일보): [https://www.donga.com/news/People/article/all/20
 
 Korean article (서울대학교 공과대학): [https://eng.snu.ac.kr/snu/bbs/BMSR00005/view.do?boardId=6300&menuNo=200152](https://eng.snu.ac.kr/snu/bbs/BMSR00005/view.do?boardId=6300&menuNo=200152)
 
-![APACM Young Investigator Award](/assets/img/news/apacm-yia-ceremony.jpg)
-
-![APACM Young Investigator Award](/assets/img/news/apacm-yia-scanned.jpg)
+<div class="gallery" data-rows="2">
+<img width="981" height="1308" src="/assets/img/news/apacm-yia-ceremony.jpg" alt="APACM Young Investigator Award" loading="lazy">
+<img width="1200" height="1600" src="/assets/img/news/apacm-yia-scanned.jpg" alt="APACM Young Investigator Award" loading="lazy">
+</div>

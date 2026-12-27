@@ -1,27 +1,37 @@
 // Runs once per page: menu button, videos, and the filters on News and Publications.
 function initPage(root) {
-  // Photos of a post fill whole rows without being cut: three in a row, and one or two rows of two when
-  // the number asks for it (2, 2+2, 3+2, 3+3, ...). Rows of two go where all rows come out most equal in height.
+  // Photos of a post fill whole rows without being cut. data-rows on the gallery says how: "2,3" is a row of two, then
+  // a row of three; "1+2" is one large photo with two smaller ones above each other beside it. Without it: rows of two first,
+  // as many as the number needs, then rows of three.
   for (const g of root.querySelectorAll('.gallery')) {
-    const imgs = [...g.querySelectorAll('img')], n = imgs.length;
-    const r = imgs.map((i) => i.getAttribute('width') / i.getAttribute('height'));
-    const twos = n < 2 ? 0 : [0, 2, 1][n % 3], count = twos + (n - 2 * twos) / 3;
-    const split = (sizes) => { let k = 0; return sizes.map((s) => r.slice(k, k += s)); };
-    const sum = (row) => row.reduce((a, b) => a + b, 0);
-    let best = [n], score = Infinity;
-    for (let i = count - 1; n > 1 && i >= 0; i--) for (let j = i; j >= 0; j--) {
-      if (twos === 2 ? i === j : i !== j) continue;
-      const sizes = Array.from({ length: count }, (_, k) => (twos && (k === i || k === j) ? 2 : 3)), h = split(sizes).map(sum);
-      const s = Math.max(...h) / Math.min(...h);
-      if (s < score - 0.05) { score = s; best = sizes; }
+    const imgs = [...g.querySelectorAll('img')], n = imgs.length, shape = (i) => i.getAttribute('width') / i.getAttribute('height');
+    const twos = n < 2 ? 0 : [0, 2, 1][n % 3], auto = n < 2 ? [n] : [...Array(twos).fill(2), ...Array((n - 2 * twos) / 3).fill(3)];
+    const rows = (g.dataset.rows || auto.join()).split(','), add = (a, b) => a + b;
+    const share = (i, w) => { if (i.srcset) i.sizes = `(min-width: 641px) ${Math.ceil(84 * w)}vw, 92vw`; };
+    let k = 0, widest = Infinity;
+    for (const row of rows) {
+      const [first, beside] = row.split('+').map(Number);
+      if (beside) {
+        const big = imgs[k], small = imgs.slice(k + 1, k + 1 + beside), stack = document.createElement('div');
+        const part = 1 / (1 + shape(big) * small.map((i) => 1 / shape(i)).reduce(add));
+        big.after(stack); stack.className = 'stack'; stack.append(...small); big.classList.add('big');
+        g.style.setProperty('--part', part); g.style.setProperty('--gaps', 1 + shape(big) * (beside - 1));
+        share(big, 1 - part); small.forEach((i) => share(i, part));
+        widest = Math.min(widest, 720 * shape(big) / (1 - part)); k += 1 + beside;
+      } else {
+        const now = imgs.slice(k, k + first), sum = now.map(shape).reduce(add);
+        for (const i of now) { i.style.setProperty('--w', shape(i) / sum); i.style.setProperty('--n', first - 1); share(i, shape(i) / sum); }
+        widest = Math.min(widest, (first > 1 ? 720 : 790) * sum); k += first;
+      }
     }
-    const phone = Array.from({ length: Math.ceil(n / 2) }, (_, k) => (n % 2 && !k ? 1 : 2));
-    for (const [sizes, w, m] of [[best, '--w', '--n'], [phone, '--pw', '--pn']]) {
-      let k = 0;
-      for (const row of split(sizes)) for (const x of row) { imgs[k].style.setProperty(w, x / sum(row)); imgs[k++].style.setProperty(m, row.length - 1); }
+    // Phones: the first photo across, then pairs; when that leaves one over, a second photo across or a last row of three.
+    const phone = n < 4 ? [1, ...(n > 2 ? [2] : n > 1 ? [1] : [])] : n === 4 ? [1, 1, 2] : [1, ...Array((n - (n % 2 ? 1 : 4)) / 2).fill(2), ...(n % 2 ? [] : [3])];
+    for (let i = 0; i < n;) {
+      const now = imgs.slice(i, i += phone.shift()), sum = now.map(shape).reduce(add);
+      for (const x of now) { x.style.setProperty('--pw', shape(x) / sum); x.style.setProperty('--pn', now.length - 1); }
     }
-    // Upright photos: narrower rather than taller than the window.
-    g.style.maxWidth = Math.round(660 * Math.min(...split(best).map(sum))) + 'px';
+    // Rows stay lower than the window: a narrower gallery rather than a taller one.
+    g.style.maxWidth = Math.round(widest) + 'px';
   }
   // Research: the bar of section links gets its background once it sticks, and marks the current part.
   const sub = root.querySelector('.sub');

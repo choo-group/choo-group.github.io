@@ -11,6 +11,7 @@ The visit included two seminar presentations. Dr. Yadong Wang delivered a talk e
 
 The seminars were followed by technical discussions on granular suspensions, constitutive modeling, rate-dependent soil behavior, numerical implementation, and future collaborative research directions.
 
-![MONUGEO Academic Exchange with BOKU University](/assets/img/news/img-3076.jpg)
-
-![MONUGEO Academic Exchange with BOKU University](/assets/img/news/img-3077.jpg)
+<div class="gallery" data-rows="2">
+<img width="1600" height="1200" src="/assets/img/news/img-3076.jpg" alt="MONUGEO Academic Exchange with BOKU University" loading="lazy">
+<img width="1600" height="1200" src="/assets/img/news/img-3077.jpg" alt="MONUGEO Academic Exchange with BOKU University" loading="lazy">
+</div>

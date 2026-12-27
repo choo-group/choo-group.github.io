@@ -11,7 +11,7 @@ During his visit, Prof. Lu delivered an invited lecture entitled “Impacts of S
 
 We are very grateful for this wonderful opportunity and sincerely thank Prof. Lu for his inspiring visit and for sharing his perspectives with our group.
 
-<div class="gallery">
+<div class="gallery" data-rows="1+2">
 <img width="800" height="600" src="/assets/img/gallery/lu-1.jpg" srcset="/assets/img/gallery/lu-1.jpg 800w, /assets/img/news/lu-1.jpg 1600w" sizes="(min-width: 641px) 42vw, 92vw" alt="Visit of Prof. Ning Lu, photo 1" loading="lazy">
 <img width="800" height="600" src="/assets/img/gallery/lu-2.jpg" srcset="/assets/img/gallery/lu-2.jpg 800w, /assets/img/news/lu-2.jpg 1600w" sizes="(min-width: 641px) 42vw, 92vw" alt="Visit of Prof. Ning Lu, photo 2" loading="lazy">
 <img width="800" height="600" src="/assets/img/gallery/lu-3.jpg" srcset="/assets/img/gallery/lu-3.jpg 800w, /assets/img/news/lu-3.jpg 1600w" sizes="(min-width: 641px) 42vw, 92vw" alt="Visit of Prof. Ning Lu, photo 3" loading="lazy">

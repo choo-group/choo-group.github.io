@@ -9,7 +9,7 @@ Jinhyun, Jinwoo, Yeeun, and Younghoon attended the [14th Asian Rock Mechanics Sy
 
 It was great to see so many participants from Korea! And of course, we thoroughly enjoyed the food in Fukuoka!
 
-<div class="gallery">
+<div class="gallery" data-rows="2,3,3">
 <img width="800" height="600" src="/assets/img/gallery/arms14-1.jpg" srcset="/assets/img/gallery/arms14-1.jpg 800w, /assets/img/news/arms14-1.jpg 1600w" sizes="(min-width: 641px) 42vw, 92vw" alt="Four lab members in front of the ARMS14 screen" loading="lazy">
 <img width="800" height="600" src="/assets/img/gallery/arms14-2.jpg" srcset="/assets/img/gallery/arms14-2.jpg 800w, /assets/img/news/arms14-2.jpg 1600w" sizes="(min-width: 641px) 42vw, 92vw" alt="Participants from Korea on the stage of ARMS14" loading="lazy">
 <img width="800" height="600" src="/assets/img/gallery/arms14-3.jpg" srcset="/assets/img/gallery/arms14-3.jpg 800w, /assets/img/news/arms14-3.jpg 1600w" sizes="(min-width: 641px) 42vw, 92vw" alt="A smaller group of participants on the stage of ARMS14" loading="lazy">

@@ -7,6 +7,7 @@ topic: Awards and Service
 
 [Jinhyun](/jinhyun-choo) received a Prize for Excellence in Teaching (우수강의상) from KAIST. Thank you all!
 
-![Prize for Excellence in Teaching](/assets/img/news/teaching-prize.jpg)
-
-![Prize for Excellence in Teaching](/assets/img/news/prize-lunch.jpg)
+<div class="gallery" data-rows="2">
+<img width="1600" height="1067" src="/assets/img/news/teaching-prize.jpg" alt="Prize for Excellence in Teaching" loading="lazy">
+<img width="1600" height="1200" src="/assets/img/news/prize-lunch.jpg" alt="Prize for Excellence in Teaching" loading="lazy">
+</div>
