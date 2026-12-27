@@ -1,5 +1,5 @@
 # To add a paper, copy an entry and edit it. <u>..</u> underlines lab members, **..** is bold, *..* is italic.
-# topics: none, one or two of infrastructure-construction, hazards-resilience, mobility-robotics, energy-environment.
+# topics: none, or one to three of infrastructure-construction, hazards-resilience, mobility-robotics, energy-environment.
 # approaches: one or two of modeling, learning, experiments. The menus and the gray line under each paper follow these two lines.
 - year: '2027'
   papers:
@@ -75,7 +75,7 @@
     venue: In revision
     link: https://arxiv.org/abs/2509.11966
     label: arXiv:2509.11966
-    topics: [energy-environment]
+    topics: [hazards-resilience, energy-environment]
     approaches: [learning]
   - title: 'Physics-informed machine learning in geotechnical engineering: A direction paper'
     authors: Yuan, B., Choo, C.S., Yeo, L.Y., Wang, Y., Yang, Z., Guan, Q., Suryasentana, S., **Choo, J.**, Shen, H., Megia, M., Zhang, J., Liu, Z., Song, Y., Wang, H. & Chen, X.
@@ -295,14 +295,14 @@
     venue: '*Computer Methods in Applied Mechanics and Engineering*, 357, 112568, 2019'
     link: https://doi.org/10.1016/j.cma.2019.112568
     label: doi:10.1016/j.cma.2019.112568
-    topics: [energy-environment]
+    topics: [hazards-resilience, energy-environment]
     approaches: [modeling]
   - title: On the preferential flow patterns induced by transverse isotropy and non-Darcy flow in double porosity media
     authors: Zhang, Q., **Choo, J.** & Borja, R.I.
     venue: '*Computer Methods in Applied Mechanics and Engineering*, 353, 570–592, 2019'
     link: https://doi.org/10.1016/j.cma.2019.04.037
     label: doi:10.1016/j.cma.2019.04.037
-    topics: [energy-environment]
+    topics: [hazards-resilience, energy-environment]
     approaches: [modeling]
 - year: '2018'
   papers:
@@ -318,14 +318,14 @@
     venue: '*International Journal for Numerical Methods in Engineering*, 116(1), 66–90, 2018'
     link: https://doi.org/10.1002/nme.5915
     label: doi:10.1002/nme.5915
-    topics: [energy-environment]
+    topics: [hazards-resilience, energy-environment]
     approaches: [modeling]
   - title: Enriched Galerkin finite elements for coupled poromechanics with local mass conservation
     authors: '**Choo, J.** & Lee, S.'
     venue: '*Computer Methods in Applied Mechanics and Engineering*, 341, 311–332, 2018'
     link: https://doi.org/10.1016/j.cma.2018.06.022
     label: doi:10.1016/j.cma.2018.06.022
-    topics: [energy-environment]
+    topics: [hazards-resilience, energy-environment]
     approaches: [modeling]
   - title: 'Liquid CO<sub>2</sub> fracturing: Effect of fluid permeation on the breakdown pressure and cracking behavior'
     authors: Ha, S.J., **Choo, J.** & Yun, T.S.
@@ -355,7 +355,7 @@
     venue: '*International Journal for Numerical Methods in Engineering*, 111(7), 624–659, 2017'
     link: https://doi.org/10.1002/nme.5476
     label: doi:10.1002/nme.5476
-    topics: [energy-environment]
+    topics: [hazards-resilience, energy-environment]
     approaches: [modeling]
 - year: '2016'
   papers:
@@ -364,7 +364,7 @@
     venue: '*Computer Methods in Applied Mechanics and Engineering*, 309, 653–679, 2016'
     link: https://doi.org/10.1016/j.cma.2016.06.016
     label: doi:10.1016/j.cma.2016.06.016
-    topics: [infrastructure-construction, energy-environment]
+    topics: [infrastructure-construction, hazards-resilience, energy-environment]
     approaches: [modeling]
   - title: Rock moisture dynamics, preferential flow, and the stability of hillside slopes
     authors: Borja, R.I., **Choo, J.** & White, J.A.
@@ -378,7 +378,7 @@
     venue: '*International Journal of Geomechanics*, 16(6), D4016002, 2016'
     link: https://doi.org/10.1061/(ASCE)GM.1943-5622.0000558
     label: doi:10.1061/(ASCE)GM.1943-5622.0000558
-    topics: [energy-environment]
+    topics: [hazards-resilience, energy-environment]
     approaches: [modeling]
 - year: '2015'
   papers:
@@ -387,7 +387,7 @@
     venue: '*Computer Methods in Applied Mechanics and Engineering*, 293, 131–154, 2015'
     link: https://doi.org/10.1016/j.cma.2015.03.023
     label: doi:10.1016/j.cma.2015.03.023
-    topics: [energy-environment]
+    topics: [hazards-resilience, energy-environment]
     approaches: [modeling]
   - title: Numerical investigation of the at-rest earth pressure coefficient of granular materials
     authors: Yun, T.S., Lee, J., Lee, J. & **Choo, J.**
