@@ -2,7 +2,7 @@
 - id: infrastructure-construction
   title: Infrastructure & Construction
   keywords: Geotechnical infrastructure · Smart construction · Digital twins
-  line: We study how soil and rock behave around structures, for safer construction.
+  line: We study how soil and rock behave around structures, for safer and smarter construction.
   text: 'Safe construction depends on knowing how the ground will deform and fail. We investigate the mechanical behavior of soils and rocks around structures, from laboratory to field scale, and develop constitutive models that represent it. Calibrated against test data, these models provide a predictive core for digital twins of infrastructure.'
   illustration: /assets/img/topics/infrastructure.webp
   animation: /assets/video/infrastructure.mp4
