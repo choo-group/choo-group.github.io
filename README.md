@@ -49,4 +49,4 @@ topic: Papers
 
 ## 검색 노출
 
-`_config.yml`의 `hide_from_search`가 `true`이면 검색 엔진에 나오지 않습니다. 임시 주소(github.io)에서 확인하는 동안만 `true`로 두고, choogroup.org를 연결할 때 `false`로 바꿉니다.
+`_config.yml`의 `hide_from_search`가 `true`이면 검색 엔진에 나오지 않습니다. 평소에는 `false`로 둡니다.
