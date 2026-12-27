@@ -183,9 +183,10 @@ video.ill { cursor: pointer; }
 .py { padding: 0; } .py + .py { margin-top: clamp(56px, 5vw, 80px); }
 .cvs .r { padding: 4px 0; line-height: 1.6; }
 @media (max-width: 380px) { .logo { max-width: calc(100% - 100px); } .logo img { width: 100%; height: auto !important; } .map .here { padding: 6px 10px; font-size: 15px; } }
-/* People: alumni who went on to their next position, in the same grid as the members */
-.al ul { list-style: none; margin: 14px 0 0; padding: 0; } .al li { padding: 5px 0; font-size: 16px; line-height: 1.5; } .al li span { display: block; font-size: 14.5px; color: var(--soft); } .people + .names { margin-top: clamp(56px, 5.4vw, 84px); } .nophoto { display: grid; place-items: center; aspect-ratio: 1; margin-bottom: 22px; border-radius: 6px; background: var(--tint); color: var(--blue); font: 500 clamp(40px, 5vw, 72px)/1 Jost, sans-serif; }
-@media (max-width: 640px) { .al li { font-size: 15px; } .al li span { font-size: 13.5px; } }
+/* People: doctoral graduates, a photo as large as the members' with the text beside it; two small groups side by side */
+.grad + .grad { margin-top: clamp(48px, 5vw, 80px); } .grad img { margin: 0; } .grad > div { grid-column: 2 / -1; } .grad h3 { font-size: 24px; } .grad ul { list-style: none; margin: 20px 0; padding: 0; } .grad li { padding: 6px 0; font-size: 16px; line-height: 1.5; } .grad li span { display: block; font-size: 14.5px; color: var(--soft); }
+.grps { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(36px, 6vw, 100px); } .grps > .grp { grid-column: 1 / -1; } .grps > .half { grid-column: auto; } .half .names { grid-template-columns: 1fr; }
+@media (max-width: 760px) { .grps > .half { grid-column: 1 / -1; } } @media (max-width: 640px) { .grad { row-gap: 20px; } .grad > div { grid-column: 1 / -1; } .grad h3 { font-size: 20px; } }
 @media (max-width: 380px) { .tiles strong { hyphens: auto; } .tiles { gap: 36px 18px; } .tiles strong { font-size: 16px; } }
 /* Research: links to the three parts, on the line of the page title; while scrolling, a slim bar under the main menu */
 .sub { --bar: 52px; position: sticky; top: 104px; z-index: 4; height: var(--bar); margin: calc(-1 * var(--hb) - var(--bar)) 0 var(--hb); padding: 0 var(--pad); pointer-events: none; transition: background .2s; } .sub .in { display: flex; justify-content: flex-end; align-items: center; gap: clamp(18px, 2.3vw, 38px); height: 100%; }

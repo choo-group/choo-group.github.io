@@ -55,13 +55,12 @@
   - name: Junhee Kim (김준희)
     role: Undergraduate Student Researcher
     photo: /assets/img/people/junhee-kim.jpg
-# People with "next" (first position after the lab, at "place") are shown first, like the current members. Without a photo, give "initials".
-- group: Alumni
-  next: true
+# Doctoral graduates are shown large: photo beside dissertation and awards. "after" is the first position after the lab.
+- group: Doctoral Graduates
+  large: true
   people:
   - name: Yidong Zhao (赵忆冬)
-    place: ETH Zurich
-    next: Postdoctoral Researcher
+    after: "After PhD: Postdoctoral Researcher at ETH Zurich"
     role: Ph.D. KAIST (2025)
     photo: /assets/img/people/yidong-zhao.jpg
     awards:
@@ -82,30 +81,34 @@
     - label: LinkedIn
       url: https://www.linkedin.com/in/yidong-zhao-756103154/
   - name: Fan Fei (费凡)
-    place: Lawrence Livermore National Laboratory
-    next: Postdoctoral Researcher
+    after: "After PhD: Postdoctoral Researcher at Lawrence Livermore National Laboratory"
     role: Ph.D. The University of Hong Kong (2022)
     photo: /assets/img/people/fan-fei.jpg
     awards:
     - title: Runner-up, student paper competition
       by: ASCE Engineering Mechanics Institute, Computational Mechanics Committee, 2021
       url: https://engg.hku.hk/News-Events-Details/6940
+    thesis: Phase-Field Approaches to Discontinuities and Fractures in Geologic Materials
+    thesis_url: https://www.dropbox.com/s/x7wwka5yngm65iy/Fei%2C%20Fan_2021.pdf?dl=0
     links:
-    - label: Dissertation
-      url: https://www.dropbox.com/s/x7wwka5yngm65iy/Fei%2C%20Fan_2021.pdf?dl=0
     - label: Google Scholar
       url: https://scholar.google.com/citations?hl=en&user=sc-D_ZgAAAAJ
     - label: LinkedIn
       url: https://www.linkedin.com/in/fan-fei-6b9940112/
-  - name: Yupeng Jiang (姜宇鹏)
-    initials: YJ
-    place: Leibniz University Hannover
-    next: Junior Professor
-    role: Postdoctoral Research Fellow
-    info: (2021–2022)
+# Groups with "half" stand side by side on wide screens.
+- group: Master’s Graduates
+  half: true
+  people:
   - name: Sangjoon Park (박상준)
-    role: M.S. KAIST
-    info: (2025)
+    role: M.S. KAIST (2025)
+- group: Postdoctoral Researchers
+  half: true
+  people:
+  - name: Yupeng Jiang (姜宇鹏)
+    role: Postdoctoral Research Fellow, The University of Hong Kong (2021–2022)
+    after: "After Postdoc: Junior Professor, Leibniz University Hannover"
+- group: Other Alumni
+  people:
   - name: Jae Yun Hwang (황재연)
     role: Graduate Student Researcher
     info: (2025)
