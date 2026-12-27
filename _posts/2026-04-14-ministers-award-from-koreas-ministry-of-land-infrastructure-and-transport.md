@@ -2,7 +2,7 @@
 title: Minister’s Award from Korea’s Ministry of Land, Infrastructure and Transport
 date: 2026-04-14 21:45:08 +0900
 image: /assets/img/thumbs/ministers-award.jpg
-topic: Awards and service
+topic: Awards and Service
 ---
 
 Jinhyun has received a Minister’s Commendation from Korea’s Ministry of Land, Infrastructure and Transport on the occasion of Civil Engineering Day 2026. The award ceremony was held on March 30, 2026, during the 29th Civil Engineering Day ceremony in Seoul.

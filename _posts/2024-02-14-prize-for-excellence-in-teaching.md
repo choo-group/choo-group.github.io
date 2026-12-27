@@ -2,7 +2,7 @@
 title: Prize for Excellence in Teaching
 date: 2024-02-14 13:00:00 +0900
 image: /assets/img/thumbs/teaching-prize.jpg
-topic: Awards and service
+topic: Awards and Service
 ---
 
 [Jinhyun](/jinhyun-choo) received a Prize for Excellence in Teaching (우수강의상) from KAIST. Thank you all!

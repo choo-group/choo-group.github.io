@@ -2,7 +2,7 @@
 title: 15th MPM Workshop
 date: 2024-09-07 09:51:00 +0900
 image: /assets/img/thumbs/img-7214.jpg
-topic: Talks, visits and events
+topic: Talks, Visits and Events
 ---
 
 Yidong and Jinhyun attended the [15th MPM Workshop](https://www.mpmworkshop.com) in Berkeley. Yidong presented a talk entitled “[Enhanced Material Point Method for Soil-Object Interaction](https://openreview.net/forum?id=QRhLgl3wZo).” Our collaborator, Lauren Talbot at UC Berkeley, also gave a presentation entitled “[MPM with Levelset and Barrier Method for Geo-Interface Problems](https://openreview.net/forum?id=93kxHwLpou).” After the workshop, we caught up with the 1st PhD graduate of our group, Dr. Fei Fan at Lawrence Livermore National Laboratory!

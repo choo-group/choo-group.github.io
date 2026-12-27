@@ -2,7 +2,7 @@
 title: Visit to ETH Zurich
 date: 2023-09-01 11:07:00 +0900
 image: /assets/img/thumbs/2023-09-01-2.jpg
-topic: Talks, visits and events
+topic: Talks, Visits and Events
 ---
 
 Jinhyun visited ETH Zurich and presented a seminar. It was also really enjoyable meeting up with Profs. [David Kammer](https://ifb.ethz.ch/the-institute/people/person-detail.MjUwODc1.TGlzdC8xMDYwLC0xNTk5MjE4NDY3.html) and [Johan Gaume](https://baug.ethz.ch/en/department/people/professors/personen-detail.MzA5Njcx.TGlzdC8xOTA4LDE1NjE3MjkzNDM=.html) there!

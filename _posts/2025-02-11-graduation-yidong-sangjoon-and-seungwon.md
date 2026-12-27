@@ -2,7 +2,7 @@
 title: 'Graduation: Yidong, Sangjoon, and Seungwon'
 date: 2025-02-11 22:33:00 +0900
 image: /assets/img/thumbs/img-3579.jpg
-topic: Group life
+topic: Group Life
 ---
 
 Congratulations to Yidong (Ph.D.), Sangjoon (M.S.), and Seungwon (B.S.) on their graduation in February 2025! We got together to celebrate this special milestone (though Yidong has already left Korea). Wishing you all the best in your next chapter!

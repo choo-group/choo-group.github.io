@@ -2,7 +2,7 @@
 title: New chapter at SNU!
 date: 2025-09-01 09:00:00 +0900
 image: /assets/img/thumbs/snu-gate2.jpg
-topic: Group life
+topic: Group Life
 ---
 
 Our group is excited to begin a new chapter at [Seoul National University (SNU)](https://en.snu.ac.kr/index.html), as Jinhyun returns to his alma mater, where he earned his B.S. and M.S. degrees, this time as a faculty member. We are grateful for this opportunity and look forward to contributing to SNU’s continued growth as one of the world’s leading universities.

@@ -2,7 +2,7 @@
 title: IAS Symposium on Computational Geomechanics 2024
 date: 2024-03-08 09:00:00 +0900
 image: /assets/img/thumbs/cg2024.jpg
-topic: Talks, visits and events
+topic: Talks, Visits and Events
 ---
 
 The entire group attended the [IAS Symposium on Computational Geomechanics 2024](http://ias.ust.hk/events/202403cgm/) in Hong Kong. It was an extremely fruitful, inspiring, and enjoyable experience for all of us. We are so grateful to the organizers of this exceptional conference.

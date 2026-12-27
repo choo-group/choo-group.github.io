@@ -2,7 +2,7 @@
 title: Visit of Prof. Peter Kang
 date: 2026-07-14 13:59:59 +0900
 image: /assets/img/thumbs/kang-1.jpg
-topic: Talks, visits and events
+topic: Talks, Visits and Events
 ---
 
 It was a pleasure to welcome [Prof. Peter K. Kang](https://cse.umn.edu/esci/peter-k-kang) from the University of Minnesota to Seoul National University in July.

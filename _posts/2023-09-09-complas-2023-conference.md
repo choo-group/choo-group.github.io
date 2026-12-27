@@ -2,7 +2,7 @@
 title: COMPLAS 2023 Conference
 date: 2023-09-09 14:07:00 +0900
 image: /assets/img/thumbs/ac507307-2dcb-4950-bf39-309497c1693b.jpg
-topic: Talks, visits and events
+topic: Talks, Visits and Events
 ---
 
 Jinhyun attended the [COMPLAS 2023 Conference](https://complas2023.cimne.com), which was an exceptional event for many reasons. He very much enjoyed catching up with colleagues at this wonderful conference. The gala dinner was phenomenal. Many thanks to the organizers!

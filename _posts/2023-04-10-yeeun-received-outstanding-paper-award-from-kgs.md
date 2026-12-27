@@ -2,7 +2,7 @@
 title: Yeeun received outstanding paper award from KGS
 date: 2023-04-10 16:44:00 +0900
 image: /assets/img/thumbs/img-3592.jpg
-topic: Awards and service
+topic: Awards and Service
 ---
 
 Yeeun received an outstanding paper award from the KGS 2023 Spring conference. Congratulations!

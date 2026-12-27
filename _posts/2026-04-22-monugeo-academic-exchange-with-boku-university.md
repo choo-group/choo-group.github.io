@@ -2,7 +2,7 @@
 title: MONUGEO Academic Exchange with BOKU University
 date: 2026-04-22 21:53:22 +0900
 image: /assets/img/thumbs/img-3076.jpg
-topic: Talks, visits and events
+topic: Talks, Visits and Events
 ---
 
 As part of the [Horizon Europe Marie Skłodowska-Curie Actions Staff Exchanges Project MONUGEO](https://sites.google.com/view/monugeo/startsite), our group was pleased to host [Dr. Yadong Wang](https://forschung.boku.ac.at/en/researcher/13DC733806EB78C1) and Mr. Bowen Wang from the Institute of Geotechnical Engineering, BOKU University, Vienna, for an academic exchange at Seoul National University.

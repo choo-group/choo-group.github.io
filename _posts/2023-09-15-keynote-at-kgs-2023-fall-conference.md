@@ -2,7 +2,7 @@
 title: Keynote at KGS 2023 Fall Conference
 date: 2023-09-15 22:00:00 +0900
 image: /assets/img/thumbs/2023-kgs-keynote-1.jpg
-topic: Talks, visits and events
+topic: Talks, Visits and Events
 ---
 
 Jinhyun delivered a keynote lecture at the KGS 2023 Fall Conference, on the digital twin simulations for next-generation geomechanics and engineering. Deep thanks for the invitation!

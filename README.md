@@ -37,7 +37,7 @@ topic: Papers
 
 사진이 여러 장인 글은 작은 사본을 `assets/img/gallery/`에 같은 이름으로 넣고 목록에는 그 사본을 씁니다. 사본이 없으면 원본 주소를 그대로 써도 됩니다.
 
-`topic`은 News 화면의 종류입니다. `Papers`, `Awards and service`, `Talks, visits and events`, `Group life` 가운데 하나를 씁니다.
+`topic`은 News 화면의 종류입니다. `Papers`, `Awards and Service`, `Talks, Visits and Events`, `Group Life` 가운데 하나를 씁니다.
 
 ## 연구 주제 그림 바꾸기
 

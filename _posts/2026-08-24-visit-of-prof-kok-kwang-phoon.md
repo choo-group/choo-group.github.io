@@ -2,7 +2,7 @@
 title: Visit of Prof. Kok-Kwang Phoon
 date: 2026-08-24 14:31:20 +0900
 image: /assets/img/thumbs/phoon-1.jpg
-topic: Talks, visits and events
+topic: Talks, Visits and Events
 ---
 
 It was a pleasure to welcome [Prof. Kok-Kwang Phoon](https://www.sutd.edu.sg/profile/professor-phoon-kok-kwang/) from the Singapore University of Technology and Design to Seoul National University, co-hosted by [Prof. Junho Song](https://systemreliability.wordpress.com/junhosong/).

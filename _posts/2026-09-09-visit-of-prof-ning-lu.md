@@ -2,7 +2,7 @@
 title: Visit of Prof. Ning Lu
 date: 2026-09-09 14:39:50 +0900
 image: /assets/img/thumbs/lu-1.jpg
-topic: Talks, visits and events
+topic: Talks, Visits and Events
 ---
 
 It was a pleasure to welcome [Prof. Ning Lu](https://www.pc-progress.com/en/Default.aspx?ning-lu) from the Colorado School of Mines to Seoul National University.

@@ -2,7 +2,7 @@
 title: KGS 2026 Fall Conference
 date: 2026-09-18 14:46:37 +0900
 image: /assets/img/thumbs/kgs2026fall-1.jpg
-topic: Talks, visits and events
+topic: Talks, Visits and Events
 ---
 
 Our group attended the [KGS 2026 Fall Conference](https://conference.kgshome.org/confs/info/welcome/) together with the [SNU Geosystems Lab](https://cuee.snu.ac.kr/sub3_2_g.php). It was a great time catching up, sharing ideas, and enjoying the conference!

@@ -2,7 +2,7 @@
 title: Visit to Northwestern University
 date: 2023-06-05 18:00:00 +0900
 image: /assets/img/thumbs/img-3827.jpg
-topic: Talks, visits and events
+topic: Talks, Visits and Events
 ---
 
 Jinhyun gave a talk in the SPREE Seminar Series of the Civil and Environmental Engineering Department at Northwestern University. He also very much enjoyed meeting up with Profs. [Buscarnera](https://www.mccormick.northwestern.edu/research-faculty/directory/profiles/buscarnera-giuseppe.html), [Hambleton](https://www.jimhambleton.com), and [Rotta Loria](https://sites.northwestern.edu/rottaloria/people/principal-investigator/)!

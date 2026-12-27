@@ -2,7 +2,7 @@
 title: WCCM 2024 Conference
 date: 2024-07-27 09:36:00 +0900
 image: /assets/img/thumbs/20240723-093837.jpg
-topic: Talks, visits and events
+topic: Talks, Visits and Events
 ---
 
 Jinhyun attended the [WCCM 2024 Conference](https://www.wccm2024.org/) in Vancouver. He gave a presentation at the Computational Geomechanics mini-symposium that he organized with colleagues around the world. It was so nice attending WCCM in person for the first time since 2018!

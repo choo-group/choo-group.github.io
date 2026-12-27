@@ -2,7 +2,7 @@
 title: 2nd HKGES-KGS Joint Workshop
 date: 2025-02-17 21:00:00 +0900
 image: /assets/img/thumbs/dsc07801.jpg
-topic: Talks, visits and events
+topic: Talks, Visits and Events
 ---
 
 Jinhyun participated in the 2nd Joint Workshop between the Korean Geotechnical Society (KGS) and the Hong Kong Geotechnical Engineering Society (HKGES). He delivered a talk titled *“*Simulating Soil-Wheel Interactions Using a Coupled Material-Point and Level-Set Method.*”* It was an unforgettable experience to take part in this productive exchange as the only attendee with ties to both societies.

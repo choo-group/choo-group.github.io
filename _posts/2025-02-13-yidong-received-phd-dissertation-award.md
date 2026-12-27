@@ -2,7 +2,7 @@
 title: Yidong received PhD Dissertation Award
 date: 2025-02-13 21:00:00 +0900
 image: /assets/img/thumbs/phd-dissertation-award-yidong-zhao-eng.jpg
-topic: Awards and service
+topic: Awards and Service
 ---
 
 At his graduation, Yidong was honored with the PhD Dissertation Award from KAIST College of Engineering for his dissertation, “Enhancements to Material Point Method for Soil–Object Interaction Simulation.” Congratulations on this well-deserved recognition!

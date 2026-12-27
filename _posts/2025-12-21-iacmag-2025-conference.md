@@ -2,7 +2,7 @@
 title: IACMAG 2025 Conference
 date: 2025-12-21 19:22:00 +0900
 image: /assets/img/thumbs/lr-01855.jpg
-topic: Talks, visits and events
+topic: Talks, Visits and Events
 ---
 
 Jinhyun attended the [IACMAG 2025 Conference](https://www.iacmag2025.com/) in Hong Kong. He delivered an invited talk titled “An Image-based framework for modeling the freezing process in water-saturated porous media” and co-chaired a minisymposium entitled “Computational Multiphysics for Porous Media.” He also attended the editorial board meeting of [Computers and Geotechnics](https://www.sciencedirect.com/journal/computers-and-geotechnics). It was a wonderful conference!

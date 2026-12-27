@@ -2,7 +2,7 @@
 title: Visit of Prof. David Frost
 date: 2026-04-01 21:03:56 +0900
 image: /assets/img/thumbs/img-1871.jpg
-topic: Talks, visits and events
+topic: Talks, Visits and Events
 ---
 
 It was a pleasure to welcome [Prof. David Frost](https://ce.gatech.edu/directory/person/j-david-frost) from the Georgia Institute of Technology to Seoul National University, just days after meeting him at the 2nd GAIA Workshop.

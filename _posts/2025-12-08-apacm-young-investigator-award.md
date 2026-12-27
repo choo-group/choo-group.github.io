@@ -2,7 +2,7 @@
 title: APACM Young Investigator Award
 date: 2025-12-08 23:54:00 +0900
 image: /assets/img/thumbs/apacm-yia-ceremony.jpg
-topic: Awards and service
+topic: Awards and Service
 ---
 
 Jinhyun has been honored with the APACM Young Investigator Award from the [Asian Pacific Association for Computational Mechanics (APACM)](https://www.apacm-association.org/). The award ceremony was held on December 8, 2025, during the [APCOM–ACCM 2025 Conference](https://www.apcom2025.org/) in Brisbane, Australia.

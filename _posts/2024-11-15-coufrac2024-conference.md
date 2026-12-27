@@ -2,7 +2,7 @@
 title: CouFrac2024 Conference
 date: 2024-11-15 21:49:00 +0900
 image: /assets/img/thumbs/coufrac2024-1.jpg
-topic: Talks, visits and events
+topic: Talks, Visits and Events
 ---
 
 Jinhyun attended the [CouFrac2024 Conference](https://www.ec-convention.com/coufrac2024/) in Kyoto, giving an invited talk entitled “Phase-field Modeling of Geologic Fractures” as an Emerging Scientist. Thank you so much for the invitation!

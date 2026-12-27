@@ -2,7 +2,7 @@
 title: CouFrac 2026 Conference
 date: 2026-09-23 21:03:11 +0900
 image: /assets/img/thumbs/coufrac2026-1.jpg
-topic: Talks, visits and events
+topic: Talks, Visits and Events
 ---
 
 Yeeun attended the [CouFrac 2026 Conference](https://www.coufrac2026.com/) in Uppsala, Sweden. She gave a presentation titled “Temperature-dependent fluid density and viscosity control fracture flow and transport.” It was a great opportunity for her to share our work with researchers studying coupled processes in fractured geological media!

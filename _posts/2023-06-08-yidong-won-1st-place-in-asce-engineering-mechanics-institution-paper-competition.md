@@ -2,7 +2,7 @@
 title: Yidong won 1st place in ASCE Engineering Mechanics Institute Paper Competition
 date: 2023-06-08 18:00:00 +0900
 image: /assets/img/thumbs/f66a83a9-bf80-4e42-8cb4-7b6fe59e0efe.jpg
-topic: Awards and service
+topic: Awards and Service
 ---
 
 Yidong placed 1st in the Student Paper Competition organized by the American Society of Civil Engineers (ASCE) Engineering Mechanics Institute (EMI) Poromechanics Committee at the EMI 2023 conference. The paper was entitled “A New Assumed Deformation Gradient Approach to Circumvent Volumetric Locking in Explicit Material Point Methods” and co-authored with [Prof. Chenfanfu Jiang](https://www.math.ucla.edu/~cffjiang/) (UCLA) and [Prof. Jinhyun Choo](/jinhyun-choo) (KAIST).

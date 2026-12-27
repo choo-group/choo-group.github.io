@@ -2,7 +2,7 @@
 title: KSCE 2025 Convention
 date: 2025-11-14 18:00:00 +0900
 image: /assets/img/thumbs/img-8384.jpg
-topic: Talks, visits and events
+topic: Talks, Visits and Events
 ---
 
 Jinhyun, Jinyong, and Seungwon attended the KSCE 2025 Convention. Jinhyun gave a presentation titled “A Differentiable Implicit MPM Simulator for Geomechanics using NVIDIA Warp” in the Computational Mechanics session. It was nice to catch up with Korean colleagues!

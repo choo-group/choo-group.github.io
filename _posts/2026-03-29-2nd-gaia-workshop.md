@@ -2,7 +2,7 @@
 title: 2nd GAIA Workshop
 date: 2026-03-29 23:30:22 +0900
 image: /assets/img/thumbs/img-1750.jpg
-topic: Talks, visits and events
+topic: Talks, Visits and Events
 ---
 
 Jinhyun, Jung-Hyun, Younghoon, and Seungwon attended the 2nd [GAIA (Geomechanics Alliance in Asia)](https://www.kz.tsukuba.ac.jp/~tmatsu/GAIA_homepage/index.html) Workshop in Jinan, China. Jinhyun delivered a keynote lecture entitled “Toward Predictive Simulation of Soil–Object Interaction.” Jung-Hyun gave an oral presentation, and Younghoon and Seungwon presented posters. It was wonderful to meet geomechanics colleagues in Asia and beyond!

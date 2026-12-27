@@ -2,7 +2,7 @@
 title: Young Korean Academy of Science and Technology (Y-KAST) Member
 date: 2024-12-17 10:00:00 +0900
 image: /assets/img/thumbs/079a1138.jpg
-topic: Awards and service
+topic: Awards and Service
 ---
 
 Jinhyun has been elected as one of the 20 new members of the [Young Korean Academy of Science and Technology (Y-KAST)](https://y-kast.or.kr/).

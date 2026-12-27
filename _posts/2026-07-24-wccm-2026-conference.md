@@ -2,7 +2,7 @@
 title: WCCM 2026 Conference
 date: 2026-07-24 14:14:44 +0900
 image: /assets/img/thumbs/wccm2026-1.jpg
-topic: Talks, visits and events
+topic: Talks, Visits and Events
 ---
 
 Jinhyun attended the [WCCM-ECCOMAS 2026 conference](https://wccm-eccomas2026.org/) in Munich, Germany, giving a talk titled “An Automatically Differentiable, GPU-Accelerated Implicit MPM Framework for Geomechanics.” It was great to reconnect with colleagues and friends in computational mechanics and geomechanics from around the world. It was especially nice to catch up with our group alumnus, Dr. Yidong Zhao, in person!
