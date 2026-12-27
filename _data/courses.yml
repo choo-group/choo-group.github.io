@@ -20,7 +20,7 @@
   - title: Introduction to Computational Mechanics
     when: Summer 2021
     text: The objective of this course is to provide an introductory overview of computational methods for modeling the deformation and failure of solids, with particular attention to inelastic and porous materials. By the end of this course, the students will be able to understand, formulate, implement, and apply standard methods in computational mechanics to analyze solids and structural systems in a variety of engineering applications.
-- group: Courses at other institutions
+- group: Courses at Other Institutions
   courses:
   - title: Geomechanics Modeling and Simulation
     level: KAIST

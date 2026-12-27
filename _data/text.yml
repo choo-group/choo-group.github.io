@@ -6,23 +6,23 @@ hero_go: Our research
 pause: Pause video
 play: Play video
 video_alt: "Animated illustration of a block of ground: rocks slide down a mountain, a rover drives on loose ground, a train passes through a tunnel, and fluid flows down to storage caverns"
-topics: Research areas
+topics: Research Areas
 approaches: Approaches
-about: About us
+about: About Us
 about_text:
   - The SNU Geomechanics Lab investigates how soils, rocks, and other porous and granular materials behave and interact with engineered systems in natural and built environments.
   - We integrate physics-based modeling, computational simulation, experimental characterization, and artificial intelligence to understand and predict deformation, failure, and coupled multiphysical processes in geomaterial systems across scales.
 about_ko: 서울대학교 지반역학연구실은 물리 기반 모델링, 수치해석, 실험적 특성화, 인공지능 기법을 개발하고 활용하여 토사와 암반을 비롯한 다공성·입상 재료의 역학 및 멀티피직스 거동을 연구합니다. 재료 내부의 미시적 현상부터 공학 시스템의 거동까지 다양한 스케일을 아우르며, 연구 성과를 인프라, 모빌리티, 에너지, 환경 분야의 공학적 문제 해결에 적용합니다.
 about_go: Meet the group
 photo_alt: Lab members on a rooftop at Seoul National University with Gwanaksan behind them
-news: Recent news
+news: Recent News
 news_go: All news
 research: Research
 # Top of the Research page: why it matters, then what we do, then the labels under the picture.
 research_lead: The ground supports almost everything we build, yet its behavior remains difficult to predict.
 research_sub: Soils and rocks are porous, granular, and often fractured, and their behavior emerges from interactions between grains and pore fluids. We study the mechanics and multiphysics of these materials across scales, from microscopic processes to engineering systems.
 scales:
-  - name: Grains and pores
+  - name: Grains and Pores
     text: Microscopic processes
   - name: Specimen
     text: Material behavior
@@ -30,7 +30,7 @@ scales:
     text: Engineering systems
 scales_alt: Grains with water in their pores, a loaded soil specimen with a band of failure, and a site with a slope and a building on piles, each a closer look at the next
 applications: Applications
-related: Related papers
+related: Related Papers
 figures: From our papers
 illustration: Illustration
 projects: Projects

@@ -125,7 +125,7 @@
       when: 2026-
     - text: 한국지반공학회 지반역학 및 불포화지반 위원회 위원장
       when: 2022-2024
-  - group: Invited Talks (selected)
+  - group: Invited Talks (Selected)
     items:
     - text: 'GAIA 2026: 2nd International Workshop of Geomechanics Alliance In Asia Keynote'
       when: Mar 2026
