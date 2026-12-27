@@ -26,7 +26,7 @@ function initPage(root) {
   // Research: the bar of section links gets its background once it sticks, and marks the current part.
   const sub = root.querySelector('.sub');
   if (sub) {
-    const links = [...sub.querySelectorAll('a')], parts = links.map((l) => document.getElementById(l.hash.slice(1)));
+    const links = [...sub.querySelectorAll('a')], parts = links.map((l) => root.querySelector('#' + l.dataset.part));
     const mark = () => {
       if (!sub.isConnected) return removeEventListener('scroll', mark);
       const line = sub.getBoundingClientRect().bottom, now = parts.findLastIndex((p) => p.getBoundingClientRect().top <= line + 90);
