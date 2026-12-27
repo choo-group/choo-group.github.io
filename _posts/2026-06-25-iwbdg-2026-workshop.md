@@ -5,7 +5,7 @@ image: /assets/img/thumbs/iwbdg2026-1.jpg
 topic: Talks, visits and events
 ---
 
-Following the 21st ICSMGE, Jinhyun attended the [13th International Workshop on Bifurcation and Degradation in Geomaterials (IWBDG 2026)](https://iwbdg2026.com/), hosted by Prof. Wei Wu at BOKU University. He gave a talk titled ”Length-Regularized B-Spline Material Point Method for Discretization-Insensitive Strain Localization Analysis.“ It was a delightful workshop full of inspiring presentations and warm conversations, plus a musical night out!
+Following the 21st ICSMGE, Jinhyun attended the [13th International Workshop on Bifurcation and Degradation in Geomaterials (IWBDG 2026)](https://iwbdg2026.com/), hosted by [Prof. Wei Wu](https://boku.ac.at/lawi/geot/personen/prof-dr-ing-wu-wei) at BOKU University. He gave a talk titled ”Length-Regularized B-Spline Material Point Method for Discretization-Insensitive Strain Localization Analysis.“ It was a delightful workshop full of inspiring presentations and warm conversations, plus a musical night out!
 
 <div class="gallery">
 <a href="/assets/img/news/iwbdg2026-1.jpg"><img width="800" height="600" src="/assets/img/gallery/iwbdg2026-1.jpg" alt="IWBDG 2026 Workshop, photo 1" loading="lazy"></a>

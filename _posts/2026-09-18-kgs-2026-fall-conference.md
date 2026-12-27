@@ -5,7 +5,7 @@ image: /assets/img/thumbs/kgs2026fall-1.jpg
 topic: Talks, visits and events
 ---
 
-Our group attended the KGS 2026 Fall Conference together with the SNU Geosystems Lab. It was a great time catching up, sharing ideas, and enjoying the conference!
+Our group attended the [KGS 2026 Fall Conference](https://conference.kgshome.org/confs/info/welcome/) together with the [SNU Geosystems Lab](https://cuee.snu.ac.kr/sub3_2_g.php). It was a great time catching up, sharing ideas, and enjoying the conference!
 
 <div class="gallery">
 <a href="/assets/img/news/kgs2026fall-1.jpg"><img width="800" height="600" src="/assets/img/gallery/kgs2026fall-1.jpg" alt="KGS 2026 Fall Conference, photo 1" loading="lazy"></a>

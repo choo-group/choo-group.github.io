@@ -5,7 +5,7 @@ image: /assets/img/thumbs/img-1750.jpg
 topic: Talks, visits and events
 ---
 
-Jinhyun, Jung-Hyun, Younghoon, and Seungwon attended the 2nd GAIA (Geomechanics Alliance in Asia) Workshop in Jinan, China. Jinhyun delivered a keynote lecture entitled “Toward Predictive Simulation of Soil–Object Interaction.” Jung-Hyun gave an oral presentation, and Younghoon and Seungwon presented posters. It was wonderful to meet geomechanics colleagues in Asia and beyond!
+Jinhyun, Jung-Hyun, Younghoon, and Seungwon attended the 2nd [GAIA (Geomechanics Alliance in Asia)](https://www.kz.tsukuba.ac.jp/~tmatsu/GAIA_homepage/index.html) Workshop in Jinan, China. Jinhyun delivered a keynote lecture entitled “Toward Predictive Simulation of Soil–Object Interaction.” Jung-Hyun gave an oral presentation, and Younghoon and Seungwon presented posters. It was wonderful to meet geomechanics colleagues in Asia and beyond!
 
 <div class="gallery">
 <a href="/assets/img/news/img-1750.jpg"><img width="800" height="534" src="/assets/img/gallery/img-1750.jpg" alt="2nd GAIA Workshop, photo 1" loading="lazy"></a>
