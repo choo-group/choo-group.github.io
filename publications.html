@@ -1,0 +1,17 @@
+---
+layout: page
+title: Publications
+nav: /publications
+wide: true
+permalink: /publications.html
+---
+<h2>Selected papers</h2>
+<p class="intro">See <a href="https://scholar.google.com/citations?hl=en&amp;user=cKhIwRcAAAAJ">Google Scholar</a> for a complete list of our publications. Choo group members are <u>underlined</u>.</p>
+<div class="find" data-find=".pubs li" data-group=".py">
+<label>Search title, author or journal <input type="search" id="paper-search" autocomplete="off"></label>
+<p class="none" role="status"></p>
+</div>
+{% for y in site.data.publications %}<section class="py"><h3 id="y{{ y.year | slugify }}">{{ y.year }}</h3>
+<ul class="pubs">{% for p in y.papers %}<li><strong>{{ p.title }}</strong><br>{{ p.authors | markdownify | remove: '<p>' | remove: '</p>' | strip }} {{ p.venue | markdownify | remove: '<p>' | remove: '</p>' | strip }}.{% if p.link %} <a href="{{ p.link }}">{{ p.label }}</a>{% endif %}{% if p.note %}<span class="note">{{ p.note }}</span>{% endif %}</li>
+{% endfor %}</ul></section>
+{% endfor %}

@@ -1,0 +1,137 @@
+# To add a member, put the photo in assets/img/people/ and copy an entry.
+- group: Current Members
+  people:
+  - name: Jinhyun Choo (주진현)
+    role: Principal Investigator
+    links:
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/jinhyun-choo
+    photo: /assets/img/people/jinhyun-choo.jpg
+  - name: Jinwoo Kim (김진우)
+    role: BK Assistant Professor
+    links:
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/jinwoo-kim-463929106/
+    photo: /assets/img/people/jinwoo-kim.jpg
+  - name: Jung-Hyun Ryu (류정현)
+    role: Ph.D. Candidate
+    links:
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/jung-hyun-ryu-0a34a43b6/
+    photo: /assets/img/people/jung-hyun-ryu.jpg
+  - name: Younghoon Kim (김영훈)
+    role: Ph.D. Student
+    links:
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/younghoon-kim-3b4848392/
+    photo: /assets/img/people/younghoon-kim.jpg
+  - name: Yeeun Nam (남예은)
+    role: Ph.D. Student
+    links:
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/yeeun-nam/
+    photo: /assets/img/people/yeeun-nam.jpg
+  - name: Seungwon Ok (옥승원)
+    role: Ph.D. Student
+    links:
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/seungwon-ok-95b833232/
+    photo: /assets/img/people/seungwon-ok.jpg
+  - name: Jeongwon Bang (방정원)
+    role: M.S. Student
+    links:
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/jeongwon-bang-17a02938b/
+    photo: /assets/img/people/jeongwon-bang.jpg
+  - name: Soohyeok Im (임수혁)
+    role: M.S. Student
+    links:
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/soohyeok-im-638701155/
+    photo: /assets/img/people/soohyeok-im.jpg
+  - name: Suho Chung (정수호)
+    role: Undergraduate Student Researcher
+    photo: /assets/img/people/suho-chung.jpg
+  - name: Junhee Kim (김준희)
+    role: Undergraduate Student Researcher
+    photo: /assets/img/people/junhee-kim.jpg
+- group: Doctoral Graduates
+  people:
+  - name: Yidong Zhao (赵忆冬)
+    role: Ph.D. KAIST (2025)
+    info: 'After PhD: Postdoctoral Researcher at ETH Zurich'
+    links:
+    - label: Dissertation
+      url: https://www.dropbox.com/scl/fi/s87rk06p6xuncrc4jrjhl/Zhao-Yidong_2025.pdf?rlkey=qabngs9hb59r053fevc1od7hq&dl=0
+    - label: Google Scholar
+      url: https://scholar.google.com/citations?hl=en&user=QbJEG6sAAAAJ
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/yidong-zhao-756103154/
+    photo: /assets/img/people/yidong-zhao.jpg
+  - name: Fan Fei (费凡)
+    role: Ph.D. The University of Hong Kong (2022)
+    info: 'After PhD: Postdoctoral Researcher at Lawrence Livermore National Laboratory'
+    links:
+    - label: Dissertation
+      url: https://www.dropbox.com/s/x7wwka5yngm65iy/Fei%2C%20Fan_2021.pdf?dl=0
+    - label: Google Scholar
+      url: https://scholar.google.com/citations?hl=en&user=sc-D_ZgAAAAJ
+    - label: LinkedIn
+      url: https://www.linkedin.com/in/fan-fei-6b9940112/
+    photo: /assets/img/people/fan-fei.jpg
+- group: Master’s Graduates
+  people:
+  - name: Sangjoon Park (박상준)
+    role: M.S. KAIST (2025)
+- group: Postdoctoral Researchers
+  people:
+  - name: Yupeng Jiang (姜宇鹏)
+    role: Postdoctoral Research Fellow, HKU
+    info: '(2021–2022) After Postdoc: Junior Professor, Leibniz University Hannover'
+- group: Other Alumni
+  people:
+  - name: Jae Yun Hwang (황재연)
+    role: Graduate Student Researcher
+    info: (2025)
+  - name: Juhyeon Kim (김주현)
+    role: Graduate Student Researcher
+    info: (2024-2025)
+  - name: Hyerim Eam (엄혜림)
+    role: Graduate Student Researcher
+    info: (2024–2025)
+  - name: Jihyun Kim (김지현)
+    role: Undergraduate Student Researcher
+    info: (2023)
+  - name: Sojung Lee (이소정)
+    role: Graduate Student Researcher
+    info: (2023-2025)
+  - name: Jinyong Kim (김진용)
+    role: Graduate Student Researcher
+    info: (2023-2025)
+  - name: Daehui Kim (김대희)
+    role: Undergraduate Student Researcher
+    info: (2023)
+  - name: Jaewoo Kang (강재우)
+    role: Graduate Student Researcher
+    info: (2022–2025)
+  - name: Cheuk Ying Chow (周卓瑩)
+    role: Undergraduate Student Researcher
+    info: (2021)
+  - name: Ruoying Li (李若颖)
+    role: Graduate Student Researcher
+    info: (2021–2022)
+  - name: Quanwei Dai (戴权伟)
+    role: Graduate Student Researcher
+    info: (2020–2022)
+  - name: Yuan Sun (孙远)
+    role: Graduate Student Researcher
+    info: (2020–2022)
+  - name: Ammar Sohail
+    role: Undergraduate Student Researcher
+    info: (2020)
+  - name: Chong Liu (刘冲)
+    role: Graduate Student Researcher
+    info: (2019–2021)
+  - name: Junwei Zhang (张峻伟)
+    role: Undergraduate Student Researcher
+    info: (2019)

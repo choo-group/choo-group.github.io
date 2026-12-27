@@ -1,0 +1,52 @@
+# SNU Geomechanics Lab 홈페이지
+
+파일을 고쳐 저장(Commit)하면 1~2분 뒤 홈페이지에 반영됩니다. GitHub 웹 화면에서 바로 고칠 수 있습니다.
+
+| 바꿀 내용 | 고칠 파일 |
+|---|---|
+| 뉴스 글 | `_posts/`에 `2027-01-15-new-paper.md`처럼 날짜와 영문 제목으로 새 파일을 만듭니다 |
+| 구성원 | `_data/members.yml` (사진은 `assets/img/people/`) |
+| 논문 | `_data/publications.yml` |
+| 연구 주제와 접근법 | `_data/research.yml`, `_data/approaches.yml` (소개 그림은 `assets/img/topics/`와 `assets/img/approaches/`) |
+| 연구 과제와 지원 기관 | `_data/projects.yml` |
+| 강의 | `_data/courses.yml` |
+| 교수 소개 글 | `jinhyun-choo.md` |
+| 교수 학력, 경력, 수상 | `_data/cv.yml` |
+| 연락처, 학생과 협력 안내 | `contact.html` |
+| CV | `s/CV_JinhyunChoo.pdf`를 같은 이름으로 교체합니다 |
+| 아이콘 | `favicon.ico`(브라우저 탭), `assets/img/icon-192.png`, `icon-512.png`, `apple-touch-icon.png` |
+| 메뉴 | `_data/nav.yml` |
+| 홈과 Research의 문구, 홈의 한글 소개(`about_ko`) | `_data/text.yml` |
+
+## 뉴스 글 형식
+
+```
+---
+title: "New paper: Title of the paper"
+date: 2027-01-15 09:00:00 +0900
+image: /assets/img/news/photo.jpg
+topic: Papers
+---
+
+본문을 씁니다. [링크 글자](https://example.com)
+
+![사진 설명](/assets/img/news/photo.jpg)
+```
+
+사진은 `assets/img/news/`에 먼저 올립니다. `image`는 목록에 보이는 대표 사진입니다. 제목에 쌍점(:)이 있으면 제목 전체를 큰따옴표로 감쌉니다.
+
+사진이 여러 장인 글은 작은 사본을 `assets/img/gallery/`에 같은 이름으로 넣고 목록에는 그 사본을 씁니다. 사본이 없으면 원본 주소를 그대로 써도 됩니다.
+
+`topic`은 News 화면의 종류입니다. `Papers`, `Awards and service`, `Talks, visits and events`, `Group life` 가운데 하나를 씁니다.
+
+## 연구 주제 그림 바꾸기
+
+`assets/img/topics/`에 새 그림(JPG, PNG, SVG)을 올리고 `_data/research.yml`에서 그 주제의 `illustration` 줄에 있는 파일 이름만 바꿉니다. 홈과 Research 화면에 함께 반영됩니다. 정사각형에 배경이 투명한 그림(예: 1400×1400 WebP나 PNG)이 가장 잘 맞습니다. `illustration_alt`에는 영어 그림 설명을 씁니다.
+
+## 한글 글꼴
+
+한글은 Paperlogy(SIL Open Font License 1.1)로 보이며 글꼴 파일은 `assets/fonts/`에 있습니다. 메뉴와 제목은 로고의 Futura와 닮은 무료 글꼴 Jost(SIL Open Font License 1.1, 같은 폴더), 본문 영문은 Poppins(Google Fonts)입니다.
+
+## 검색 노출
+
+`_config.yml`의 `hide_from_search`가 `true`이면 검색 엔진에 나오지 않습니다. 임시 주소(github.io)에서 확인하는 동안만 `true`로 두고, choogroup.org를 연결할 때 `false`로 바꿉니다.

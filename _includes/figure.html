@@ -1,0 +1,5 @@
+<figure>
+{% if include.f.video %}<video class="auto" src="{{ include.f.video }}" poster="{{ include.f.image }}" aria-label="{{ include.f.caption | escape }}" muted loop playsinline preload="metadata"></video>
+{% else %}<img src="{{ include.f.image }}" alt="{{ include.f.caption | escape }}" loading="lazy"{% if include.f.whole %} class="whole"{% endif %}>
+{% endif %}<figcaption>{{ include.f.caption }}. <a href="{{ include.f.link }}">{{ include.f.source }}</a></figcaption>
+</figure>

@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<article class="post">
+<p class="date"><a href="/news">News</a> <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time></p>
+<h1>{{ page.title }}</h1>
+{{ content }}
+<nav class="pn" aria-label="Other news">{% if page.previous %}<a href="{{ page.previous.url | remove: '.html' }}"><span>Older</span>{{ page.previous.title }}</a>{% endif %}{% if page.next %}<a href="{{ page.next.url | remove: '.html' }}"><span>Newer</span>{{ page.next.title }}</a>{% endif %}</nav>
+</article>

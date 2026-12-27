@@ -1,0 +1,18 @@
+---
+layout: page
+title: People
+nav: /people
+wide: true
+photo: /assets/img/people/dinner.jpg
+photo_alt: Lab members around a dinner table
+permalink: /people.html
+photo_y: 73%
+photo_w: 1536
+photo_h: 829
+---
+{% assign pi = site.data.members[0].people[0] %}<section class="pi"><img src="{{ pi.photo }}" alt="{{ pi.name | escape }}"><div><h2>{{ pi.name }}</h2><p class="m">{{ pi.role }}</p>
+<p>Associate Professor of Civil, Urban and Environmental Engineering at Seoul National University. His research combines physics-based models, computational methods, experimental characterization, and artificial intelligence to study the mechanics and multiphysics of geomaterials and their interactions with natural and engineered systems.</p>
+<p class="links"><a href="/jinhyun-choo">Biography</a><a href="/s/CV_JinhyunChoo.pdf">Curriculum Vitae</a>{% for l in pi.links %}<a href="{{ l.url | escape }}">{{ l.label }}</a>{% endfor %}</p></div></section>
+{% for g in site.data.members %}<section class="grp"><h2>{{ g.group }}</h2>
+<div class="people{% unless g.people[0].photo %} names{% endunless %}">{% for m in g.people %}{% unless m.role == "Principal Investigator" %}<div class="person">{% if m.photo %}<img src="{{ m.photo }}" alt="{{ m.name | escape }}" loading="lazy">{% endif %}<h3>{{ m.name }}</h3><p>{{ m.role }}{% if m.info %}<br>{{ m.info }}{% endif %}</p>{% if m.links %}<p class="links">{% for l in m.links %}<a href="{{ l.url | escape }}">{{ l.label }}</a>{% endfor %}</p>{% endif %}</div>{% endunless %}{% endfor %}</div></section>
+{% endfor %}

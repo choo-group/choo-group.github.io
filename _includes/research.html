@@ -1,0 +1,22 @@
+{% assign t = site.data.text %}<div class="head joined"><div class="in idx"><div><h1>{{ t.research }}</h1><p class="lead">{{ t.research_lead }}</p><p>{{ t.research_sub }}</p></div>
+<nav aria-label="{{ t.research }}"><div><a href="#approaches">{{ t.approaches }}</a>{% for a in site.data.approaches %}<a class="s" href="#{{ a.id }}">{{ a.title }}</a>{% endfor %}</div><div><a href="#applications">{{ t.applications }}</a>{% for a in site.data.research %}<a class="s" href="#{{ a.id }}">{{ a.title }}</a>{% endfor %}</div></nav></div>
+<div class="in"><figure class="sc"><img src="/assets/img/approaches/overview.webp" alt="{{ t.illustration }}: {{ t.scales_alt }}" width="2000" height="880"><figcaption>{% for s in t.scales %}<span><strong>{{ s.name }}</strong>{{ s.text }}</span>{% endfor %}</figcaption></figure></div></div>
+<section class="dark apr" id="approaches"><div class="in"><h2>{{ t.approaches }}</h2><div class="ap">{% for a in site.data.approaches %}<div id="{{ a.id }}"><video class="auto" data-wait="{{ forloop.index0 | times: 1600 }}" width="1000" height="800" src="{{ a.video }}" poster="{{ a.image }}" aria-label="{{ a.image_alt | escape }}" muted loop playsinline preload="metadata"></video><h3>{{ a.title }}</h3><p>{{ a.text }}</p><h4>{{ t.related }}</h4><ul>{% for p in a.papers %}<li><a href="{{ p.link }}">{{ p.title }}</a><span>{{ p.venue }}</span></li>{% endfor %}</ul></div>{% endfor %}</div></div></section>
+<div class="gf" id="applications"><div class="in"><h2>{{ t.applications }}</h2></div></div>
+{% for a in site.data.research %}<section class="area" id="{{ a.id }}">{% if a.old_id %}<span id="{{ a.old_id }}"></span>{% endif %}<div class="in">
+<img class="ill" src="{{ a.illustration }}" alt="{{ t.illustration }}: {{ a.illustration_alt }}" width="1400" height="1400">
+<div class="txt"><h2>{{ a.title }}</h2><p>{{ a.text }}</p><p class="kw">{% assign kw = a.keywords | split: ' · ' %}{% for k in kw %}<span>{{ k }}</span>{% endfor %}</p></div>
+<div class="ev"><details class="rel" open><summary><h3>{{ t.related }}</h3></summary><ul>{% for p in a.papers %}<li><a href="{{ p.link }}">{{ p.title }}</a><span>{{ p.venue }}</span></li>{% endfor %}</ul></details></div>
+</div></section>
+{% endfor %}
+<section class="band sponsors" id="projects"><div class="in">
+<h2>{{ t.projects }}</h2>
+<p>{{ t.projects_text }}</p>
+{% assign now = site.data.projects[0] %}{% assign past = site.data.projects[1] %}
+<h3 class="pg">{{ now.group }}</h3>
+<ul class="pc">{% for p in now.projects %}{% assign a = site.data.research | where: "id", p.topic | first %}<li><img src="{{ a.illustration }}" alt="" width="1400" height="1400" loading="lazy">
+<p class="pt">{{ a.title }}</p><h4{% if p.english %} lang="ko"{% endif %}>{% if p.link %}<a href="{{ p.link }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h4>{% if p.english %}<p class="pe">{{ p.english }}</p>{% endif %}
+<p class="pf"><b>{{ p.years }}</b><span>{{ p.funder }}{% if p.note %}<i>{{ p.note }}</i>{% endif %}</span></p></li>{% endfor %}</ul>
+<h3 class="pg">{{ past.group }}</h3>
+<ul class="pp">{% for p in past.projects %}<li><b>{{ p.years }}</b><div><h4{% if p.english %} lang="ko"{% endif %}>{{ p.title }}</h4>{% if p.english %}<p>{{ p.english }}</p>{% endif %}</div><span>{{ p.funder }}</span></li>{% endfor %}</ul>
+</div></section>

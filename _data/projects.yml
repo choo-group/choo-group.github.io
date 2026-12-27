@@ -1,0 +1,95 @@
+# Projects on the Research page (current ones are cards: topic: is the id of an application in research.yml), newest first. No funding amounts. Projects with an official Korean title keep it, with the English below (english:).
+- group: Current
+  projects:
+  - title: AI 기반 핵심광물 지중회수 증진을 위한 균열망 진화 설계 연구
+    english: AI-Based Design of Fracture Network Evolution for Enhanced In Situ Recovery of Critical Minerals
+    funder: National Research Foundation of Korea
+    topic: energy-environment
+    years: 2026–2027
+  - title: 생체모방 자율 의사결정 지능형 지반 굴착 원천기술 개발
+    english: Bio-inspired Autonomous Decision-Making Framework for Low-Energy Intelligent Ground Excavation
+    funder: Seoul National University, Creative-Pioneering Researchers Program
+    topic: mobility-robotics
+    years: 2026–
+  - title: Coupled Reactive Transport and Geomechanics for Subsurface Water and Energy Systems
+    funder: University of Minnesota – Seoul National University Partnership Research Seed Grant
+    topic: energy-environment
+    years: 2026–2027
+  - title: 서울특별시 지반특성분석지도 모델 개발
+    english: Development of a Geological Model for Ground Characterization in Seoul
+    funder: Seoul Metropolitan Government
+    topic: infrastructure-construction
+    years: 2026–2027
+  - title: "MONUGEO: Modern Numerical Methods for High-Fidelity Simulation of Geohazards"
+    link: https://cordis.europa.eu/project/id/101182721
+    funder: European Union, Horizon Europe MSCA Staff Exchanges
+    note: International partner
+    topic: hazards-resilience
+    years: 2025–2029
+  - title: 대형 액체수소 저장탱크 제작기술 개발 및 실증
+    english: Development and Demonstration of Manufacturing Technology for Large-Scale Liquid Hydrogen Storage Tanks
+    funder: Korea Evaluation Institute of Industrial Technology
+    topic: energy-environment
+    years: 2024–2030
+  - title: 스마트 건설을 위한 지반-기계 상호작용의 디지털 트윈 시뮬레이션 기술 개발
+    english: Digital Twin Simulation of Soil–Machine Interactions for Smart Construction
+    funder: National Research Foundation of Korea, Outstanding Young Researcher and Innovative Laboratory Schemes
+    topic: infrastructure-construction
+    years: 2023–2028
+- group: Past
+  projects:
+  - title: 일정변형률속도(CRS) 압밀시험을 통한 점성토의 압밀/2차압축 거동 분석, 가설 A,B 타당성 평가 및 연직배수재 효과 평가
+    english: "Consolidation and Secondary Compression of Clays from Constant Rate of Strain Tests: Evaluation of Hypotheses A and B and Vertical Drains"
+    funder: Gyeongju Green Energy
+    years: 2026
+  - title: 월류 시 필댐 손상 거동 예측 및 최적 보강 방안 수립 연구
+    english: Prediction of Overtopping Damage in Embankment Dams and Optimal Reinforcement Strategies
+    funder: K-water
+    years: 2025–2026
+  - title: Snow 노면 Tire 제동 Simulation을 위한 입자기반 In-house Tool 개발
+    english: Development of an In-house Tool for Particle-based Simulation of Tire Braking on Snow
+    funder: Hankook Tire & Technology
+    years: 2023–2026
+  - title: Airless Tire 내구성능 예측 Tool 개발
+    english: Development of Airless Tire Durability Performance Prediction Tool
+    funder: Hankook Tire & Technology
+    years: 2024–2025
+  - title: 차세대 지반공학의 지반-구조물 인터페이스 전단거동 연구를 위한 실험인프라 구축
+    english: Experimental Infrastructure for Revealing Soil–Structure Interface Shear Behavior in Next-generation Geoengineering
+    funder: Korea Basic Science Institute
+    years: 2024–2025
+  - title: 전기비저항 탐사와 시추공 데이터 통합을 위한 머신러닝 기법 개발
+    english: Machine Learning Approach for Integrating Borehole Data with Electrical Resistivity Tomography
+    funder: Dasan Engineering
+    years: 2023–2025
+  - title: 사용후핵연료 심지층처분장에 대한 공학적방벽의 THM 모델링 개발을 위한 역학적(M) 거동의 주요 현상 분석 및 수학적 모델 수립
+    english: Geomechanical Analysis and Modeling of Engineered Barriers in Deep Geologic Storage of Spent Nuclear Fuel
+    funder: Taesung S&E
+    years: 2024
+  - title: 불포화토 탄소성 거동 분석 장비 설계 및 BBM 인자 실험적 도출
+    english: Development of an Apparatus for Analyzing Elastoplastic Behavior of Unsaturated Soils and Experimental Characterization of BBM Parameters
+    funder: Korea Atomic Energy Research Institute
+    years: 2023
+  - title: 원심모형실험 운영 및 디지털 트윈 기반 실험완성도 검증
+    english: Centrifuge Modeling Experiments of Rainfall-induced Landslides and Their Verification Based on Digital Twins
+    funder: Korea Institute of Geoscience and Mineral Resources
+    years: 2022–2023
+  - title: 지반 대변형과 복잡 형상 구조물 간 상호작용의 정확하고 효율적인 해석 기법
+    english: Accurate and Efficient Analysis Technique for Large-deformation Interaction between Soil and Structure with Complex Shape
+    funder: National Research Foundation of Korea, Basic Research Scheme
+    years: 2022–2023
+  - title: Development of a Robust Simulator for Coupled Fluid Flow and Large Deformation in Porous Media under Dynamic Conditions
+    funder: The University of Hong Kong
+    years: 2022
+  - title: "Thermally-Induced Deformation of Clays: Combined Experimental and Numerical Investigations Toward a Unified Predictive Framework"
+    funder: Research Grants Council of Hong Kong, General Research Fund
+    years: 2021–2024
+  - title: "Energy Rock Cavern Systems in Hong Kong: Feasibility Study through Thermo-Hydro-Mechanical Analysis"
+    funder: Hong Kong SAR Government, Environment and Conservation Fund
+    years: 2021–2022
+  - title: "3D Cracking Behavior of Rocks under True Triaxial Stress Conditions: Mechanistic Modeling and Investigations"
+    funder: Research Grants Council of Hong Kong, General Research Fund
+    years: 2020–2022
+  - title: "Waterless Fracturing for Unconventional Energy Production: Coupled Geomechanics–Flow Modeling and Investigations"
+    funder: Research Grants Council of Hong Kong, Early Career Scheme
+    years: 2019–2021

@@ -1,0 +1,13 @@
+title: SNU Geomechanics Lab
+description: The Choo Group at Seoul National University studies the mechanics and multiphysics of soils, rocks, and other porous and granular materials.
+url: https://www.choogroup.org
+baseurl: ""
+# true while the site is on the temporary github.io address; change to false when choogroup.org points here
+hide_from_search: true
+timezone: Asia/Seoul
+permalink: /news/:title.html
+plugins: [jekyll-feed]
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: post, nav: /news}
+exclude: [README.md, Gemfile, Gemfile.lock]

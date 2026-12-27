@@ -1,0 +1,333 @@
+# To add a paper, copy an entry and edit it. <u>..</u> underlines lab members, **..** is bold, *..* is italic.
+- year: '2027'
+  papers:
+  - title: An agentic-AI calibrate–diagnose–suggest workflow for parameter identification in soil constitutive models
+    authors: Choi, Y., <u>Ok, S.</u>, Lee, J., Ryu, S. & **Choo, J.**
+    venue: '*Computers and Geotechnics,* 203, 108851, 2027'
+    link: https://doi.org/10.1016/j.compgeo.2026.108851
+    label: doi:10.1016/j.compgeo.2026.108851
+- year: '2026'
+  papers:
+  - title: Automating structural reliability analysis with a multi-agent large language model framework
+    authors: Jeon, J., Lee, C.H., **Choo, J.** & Kim, T.
+    venue: In revision
+    link: https://arxiv.org/abs/2607.16580
+    label: arXiv:2607.16580
+  - title: A phase-field model for quasi-dynamic rupture nucleation and propagation of in-plane faults
+    authors: <u>Fei, F.</u>, Mia, M.S., Elbanna, A.E. & **Choo, J.**
+    venue: '*International Journal for Numerical and Analytical Methods in Geomechanics*, 50(17), 6047–6069, 2026'
+    link: https://doi.org/10.1002/nag.70416
+    label: doi:10.1002/nag.70416
+  - title: Roles of temperature-dependent density and viscosity in non-isothermal fracture flow and transport
+    authors: <u>Nam, Y.</u>, Kang, P.K. & **Choo, J.**
+    venue: '*Advances in Water Resources*, 217, 105441, 2026'
+    link: https://doi.org/10.1016/j.advwatres.2026.105441
+    label: doi:10.1016/j.advwatres.2026.105441
+  - title: 'Influence of drainage direction on creep behavior of soft ground: an experimental investigation'
+    authors: <u>Ryu, J.-H.</u>, Kim, I., <u>Kim, Y.</u>, **Choo, J.** & Chung, C.-K.
+    venue: '*Bulletin of Engineering Geology and the Environment,* 85, 554, 2026'
+    link: https://doi.org/10.1007/s10064-026-05168-8
+    label: doi:10.1007/s10064-026-05168-8
+  - title: Hyperspectral imaging with machine learning for non-destructive characterization of compacted bentonite
+    authors: Kim, M., Lim, H.-H., Lee, Y.H., Kim, J.-S. & **Choo, J.**
+    venue: '*Acta Geotechnica,* 2026'
+    link: https://doi.org/10.1007/s11440-026-03101-7
+    label: doi:10.1007/s11440-026-03101-7
+  - title: A damage–healing finite-strain Cam-Clay model for hard-packed snow
+    authors: Moeineddin, A., Platen, J., <u><u>Zhao, Y.</u></u>, **Choo, J.** & Kaliske, M.
+    venue: '*Computer Methods in Applied Mechanics and Engineering,* 455, 118864, 2026'
+    link: https://doi.org/10.1016/j.cma.2026.118864
+    label: doi:10.1016/j.cma.2026.118864
+  - title: 'GeoWarp: An automatically differentiable and GPU-accelerated implicit MPM framework for geomechanics based on NVIDIA Warp'
+    authors: <u>Zhao, Y.</u>, Li, X., Jiang, C. & **Choo, J.**
+    venue: '*Advances in Engineering Software*, 212, 104072, 2026'
+    link: https://doi.org/10.1016/j.advengsoft.2025.104072
+    label: doi:10.1016/j.advengsoft.2025.104072
+  - title: On the normalization of the undrained stress–strain response of soils
+    authors: Given, J., Soga, K., Kishida, T. & **Choo, J.**
+    venue: '*KSCE Journal of Civil Engineering*, 30(1), 100444, 2026'
+    link: https://doi.org/10.1016/j.kscej.2025.100444
+    label: doi:10.1016/j.kscej.2025.100444
+    note: Invited Review Paper
+- year: '2025'
+  papers:
+  - title: Deep operator network for surrogate modeling of poroelasticity with random permeability fields
+    authors: <u>Park, S.</u>, Shin, Y. & **Choo, J.**
+    venue: In revision
+    link: https://arxiv.org/abs/2509.11966
+    label: arXiv:2509.11966
+  - title: 'Physics-informed machine learning in geotechnical engineering: a direction paper'
+    authors: Yuan, B., Choo, C.S., Yeo, L.Y., Wang, Y., Yang, Z., Guan, Q., Suryasentana, S., **Choo, J.**, Shen, H., Megia, M., Zhang, J., Liu, Z., Song, Y., Wang, H. & Chen, X.
+    venue: '*Geomechanics and Geoengineering*, 20(5), 1128-1159, 2025'
+    link: https://doi.org/10.1080/17486025.2025.2502029
+    label: doi:10.1080/17486025.2025.2502029
+    note: ISSMGE TC309 Physics-Informed Machine Learning Task Force Collaboration Paper
+  - title: 'Unstructured moving least squares material point methods: a stable kernel approach with continuous gradient reconstruction on general unstructured tessellations'
+    authors: Cao, Y., <u>Zhao, Y.</u>, Li, M., Yang, Y., **Choo, J.**, Terzopoulos, D. & Jiang, C.
+    venue: '*Computational Mechanics*, 75(2), 655–678, 2025'
+    link: https://doi.org/10.1007/s00466-024-02524-x
+    label: doi:10.1007/s00466-024-02524-x
+  - title: 'Crack opening calculation in phase-field modeling of fluid-filled fracture: A robust and efficient strain-based method'
+    authors: <u>Fei, F.</u> & **Choo, J.**
+    venue: '*Computers and Geotechnics,* 177, 106890, 2025'
+    link: https://doi.org/10.1016/j.compgeo.2024.106890
+    label: doi:10.1016/j.compgeo.2024.106890
+- year: '2024'
+  papers:
+  - title: Pore-morphology-based estimation of the freezing characteristic curve of water-saturated porous media
+    authors: Suh, H., Na, S. & **Choo, J.**
+    venue: '*Water Resources Research*, 60(8), e2024WR037035'
+    link: https://doi.org/10.1029/2024WR037035
+    label: doi:10.1029/2024WR037035
+  - title: Phase-field modeling of geologic fractures
+    authors: '**Choo, J.**'
+    venue: '*Frontiers in Built Environment*, 10, 1378966'
+    link: https://doi.org/10.3389/fbuil.2024.1378966
+    label: doi:10.3389/fbuil.2024.1378966
+    note: Rising Star in Geotechnical Engineering Award Paper
+  - title: Data-driven discovery of interpretable water retention model for deformable porous media
+    authors: Suh, H.S., Song, J.Y., Kim, Y., Yu, X. & **Choo, J.**
+    venue: '*Acta Geotechnica*, 19, 3821-3835, 2024'
+    link: https://doi.org/10.1007/s11440-024-02322-y
+    label: doi:10.1007/s11440-024-02322-y
+  - title: Mapped material point method for large deformation problems with sharp gradients and its application to soil-structure interactions
+    authors: <u>Zhao, Y.</u>, Li, M., Jiang, C. & **Choo, J.**
+    venue: '*International Journal for Numerical and Analytical Methods in Geomechanics*, 48(9), 2334-2355, 2024'
+    link: https://doi.org/10.1002/nag.3731
+    label: doi:10.1002/nag.3731
+    note: Top Viewed Article 2024
+  - title: Intermediate principal stress effects on the 3D cracking behavior of rocks under true triaxial compression
+    authors: <u>Sun, Y.</u>, <u>Fei, F.</u>, Wong, L.N.Y. & **Choo, J.**
+    venue: '*Rock Mechanics and Rock Engineering*, 57, 4607–4634, 2024'
+    link: https://doi.org/10.1007/s00603-024-03777-x
+    label: doi:10.1007/s00603-024-03777-x
+- year: '2023'
+  papers:
+  - title: Coupled material point and level set methods for simulating soils interacting with rigid objects with complex geometry
+    authors: <u>Zhao, Y.</u>, **Choo, J.**, <u>Jiang, Y.</u> & Li, L.
+    venue: '*Computers and Geotechnics*, 163, 105708, 2023'
+    link: https://doi.org/10.1016/j.compgeo.2023.105708
+    label: doi:10.1016/j.compgeo.2023.105708
+  - title: 'Erosion and transport of dry soil bed by collisional granular flow: Insights from a combined experimental–numerical investigation'
+    authors: <u>Jiang, Y.</u>, Song, P., Choi, C.E. & **Choo, J.**
+    venue: '*Journal of Geophysical Research: Earth Surface*, 128(9), e2023JF007073, 2023'
+    link: https://doi.org/10.1029/2023JF007073
+    label: doi:10.1029/2023JF007073
+  - title: 'Circumventing volumetric locking in explicit material point methods: A simple, efficient, and general approach'
+    authors: <u>Zhao, Y.</u>, Jiang, C. & **Choo, J.**
+    venue: '*International Journal for Numerical Methods in Engineering*, 124(23), 5334-5355, 2023'
+    link: https://doi.org/10.1002/nme.7347
+    label: doi:10.1002/nme.7347
+    note: ASCE EMI 2023 Poromechanics Competition Winner
+  - title: 'Size effects on the strength and cracking behavior of flawed rocks under uniaxial compression: from laboratory scale to field scale'
+    authors: '**Choo, J.**, <u>Sun, Y.</u> & <u>Fei, F.</u>'
+    venue: '*Acta Geotechnica*, 18, 3451–3468, 2023'
+    link: https://doi.org/10.1007/s11440-023-01806-7
+    label: doi:10.1007/s11440-023-01806-7
+  - title: Revealing the role of forests in the mobility of geophysical flows
+    authors: Liang, Z., Choi, C.E., <u>Zhao, Y.</u>, <u>Jiang, Y.</u> & **Choo, J.**
+    venue: '*Computers and Geotechnics*, 155, 105194, 2023'
+    link: https://doi.org/10.1016/j.compgeo.2022.105194
+    label: doi:10.1016/j.compgeo.2022.105194
+  - title: 'Extended Barton–Bandis model for rock joints under cyclic loading: Formulation and implicit algorithm'
+    authors: <u>Fei, F.</u> & **Choo, J.**
+    venue: '*International Journal for Numerical and Analytical Methods in Geomechanics*, 47(3), 349–369, 2023'
+    link: https://doi.org/10.1002/nag.3472
+    label: doi:10.1002/nag.3472
+  - title: A phase-field model for quasi-dynamic nucleation, growth, and propagation of rate-and-state faults
+    authors: <u>Fei, F.</u>, Mia, M.S., Elbanna, A.E. & **Choo, J.**
+    venue: '*International Journal for Numerical and Analytical Methods in Geomechanics*, 47(2), 187–211, 2023'
+    link: https://doi.org/10.1002/nag.3465
+    label: doi:10.1002/nag.3465
+- year: '2022'
+  papers:
+  - title: Hybrid continuum–discrete simulation of granular impact dynamics
+    authors: <u>Jiang, Y.</u>, <u>Zhao, Y.</u>, Choi, C.E. & **Choo, J.**
+    venue: '*Acta Geotechnica*, 17, 5597–5612, 2022'
+    link: https://doi.org/10.1007/s11440-022-01598-2
+    label: doi:10.1007/s11440-022-01598-2
+  - title: Effects of internal airflows on the heat exchange potential and mechanics of energy walls
+    authors: <u>Dai, Q.</u>, Rotta Loria, A.F. & **Choo, J.**
+    venue: '*Renewable Energy*, 197, 1069–1080, 2022'
+    link: https://doi.org/10.1016/j.renene.2022.07.135
+    label: doi:10.1016/j.renene.2022.07.135
+  - title: Convergent graph solvers
+    authors: Park, J. **Choo, J.** & Park, J.
+    venue: '*International Conference on Learning Representations(ICLR)*,2022*.*'
+    link: https://openreview.net/forum?id=ItkxLQU01lD
+    label: OpenReview
+  - title: A barrier method for frictional contact on embedded interfaces
+    authors: <u>Zhao, Y.</u>, **Choo, J.**, <u>Jiang, Y.</u>, Li, M., Jiang, C. & Soga, K.
+    venue: '*Computer Methods in Applied Mechanics and Engineering*, 393, 114820, 2022'
+    link: https://doi.org/10.1016/j.cma.2022.114820
+    label: doi:10.1016/j.cma.2022.114820
+  - title: Phase-field modeling of rock fractures with roughness
+    authors: <u>Fei, F.</u>, **Choo, J.**, <u>Liu, C.</u> & White, J.A.
+    venue: '*International Journal for Numerical and Analytical Methods in Geomechanics*, 46(5), 841–868, 2022'
+    link: https://doi.org/10.1002/nag.3317
+    label: doi:10.1002/nag.3317
+    note: Top Downloaded Article 2022
+- year: '2021'
+  papers:
+  - title: Impacts of saturation-dependent anisotropy on the shrinkage behavior of clay rocks
+    authors: Ip, S.C.Y., **Choo, J.** & Borja, R.I.
+    venue: '*Acta Geotechnica*, 16(11), 3381–3400, 2021'
+    link: https://doi.org/10.1007/s11440-021-01268-9
+    label: doi:10.1007/s11440-021-01268-9
+  - title: Shear fracture energies of stiff clays and shales
+    authors: '**Choo, J.**, <u>Sohail, A.</u>, <u>Fei, F.</u> & Wong, T.-f.'
+    venue: '*Acta Geotechnica*, 16(7), 2291–2299, 2021'
+    link: https://doi.org/10.1007/s11440-021-01145-5
+    label: doi:10.1007/s11440-021-01145-5
+  - title: A locally conservative mixed finite element framework for coupled hydro-mechanical-chemical processes in heterogeneous porous media
+    authors: Kadeethum, T., Lee, S., Ballarin, F., **Choo, J.** & Nick, H.M.
+    venue: '*Computers & Geosciences*, 152, 104774, 2021'
+    link: https://doi.org/10.1016/j.cageo.2021.104774
+    label: doi:10.1016/j.cageo.2021.104774
+  - title: Double-phase-field formulation for mixed-mode fracture in rocks
+    authors: <u>Fei, F.</u> & **Choo, J.**
+    venue: '*Computer Methods in Applied Mechanics and Engineering*, 376, 113655, 2021'
+    link: https://doi.org/10.1016/j.cma.2020.113655
+    label: doi:10.1016/j.cma.2020.113655
+  - title: An anisotropic viscoplasticity model for shale based on layered microstructure homogenization
+    authors: '**Choo, J.**, Semnani, S.J. & White, J.A.'
+    venue: '*International Journal for Numerical and Analytical Methods in Geomechanics*, 45(4), 502–520, 2021'
+    link: https://doi.org/10.1002/nag.3167
+    label: doi:10.1002/nag.3167
+    note: Top Downloaded Article 2019-2020 | Top Cited Article 2021-2022
+- year: '2020'
+  papers:
+  - title: A phase-field model of frictional shear fracture in geologic materials
+    authors: <u>Fei, F.</u> & **Choo, J.**
+    venue: '*Computer Methods in Applied Mechanics and Engineering*, 369, 113265, 2020'
+    link: https://doi.org/10.1016/j.cma.2020.113265
+    label: doi:10.1016/j.cma.2020.113265
+    note: ASCE EMI 2021 Computational Mechanics Competition Runner Up
+  - title: Stabilized material point methods for coupled large deformation and fluid flow in porous materials
+    authors: <u>Zhao, Y.</u> & **Choo, J.**
+    venue: '*Computer Methods in Applied Mechanics and Engineering*, 362, 112742, 2020'
+    link: https://doi.org/10.1016/j.cma.2019.112742
+    label: doi:10.1016/j.cma.2019.112742
+    note: ASCE EMI 2021 Poromechanics Competition Winner
+  - title: A phase-field method for modeling cracks with frictional contact
+    authors: <u>Fei, F.</u> & **Choo, J.**
+    venue: '*International Journal for Numerical Methods in Engineering*, 121(4), 740–762, 2020'
+    link: https://doi.org/10.1002/nme.6242
+    label: doi:10.1002/nme.6242
+- year: '2019'
+  papers:
+  - title: Stabilized mixed continuous/enriched Galerkin formulations for locally mass conservative poromechanics
+    authors: '**Choo, J.**'
+    venue: '*Computer Methods in Applied Mechanics and Engineering*, 357, 112568, 2019'
+    link: https://doi.org/10.1016/j.cma.2019.112568
+    label: doi:10.1016/j.cma.2019.112568
+  - title: On the preferential flow patterns induced by transverse isotropy and non-Darcy flow in double porosity media
+    authors: Zhang, Q., **Choo, J.** & Borja, R.I.
+    venue: '*Computer Methods in Applied Mechanics and Engineering*,353, 570–592, 2019'
+    link: https://doi.org/10.1016/j.cma.2019.04.037
+    label: doi:10.1016/j.cma.2019.04.037
+- year: '2018'
+  papers:
+  - title: Mohr–Coulomb plasticity for sands incorporating density effects without calibration
+    authors: '**Choo, J.**'
+    venue: '*International Journal for Numerical and Analytical Methods in Geomechanics*,42(18), 2193–2206, 2018'
+    link: https://doi.org/10.1002/nag.2851
+    label: doi:10.1002/nag.2851
+  - title: 'Large deformation poromechanics with local mass conservation: An enriched Galerkin finite element framework'
+    authors: '**Choo, J.**'
+    venue: '*International Journal for Numerical Methods in Engineering*, 116(1), 66–90, 2018'
+    link: https://doi.org/10.1002/nme.5915
+    label: doi:10.1002/nme.5915
+  - title: Enriched Galerkin finite elements for coupled poromechanics with local mass conservation
+    authors: '**Choo, J.** & Lee, S.'
+    venue: '*Computer Methods in Applied Mechanics and Engineering*, 341, 311–332, 2018'
+    link: https://doi.org/10.1016/j.cma.2018.06.022
+    label: doi:10.1016/j.cma.2018.06.022
+  - title: 'Liquid CO2 fracturing: Effect of fluid permeation on the breakdown pressure and cracking behavior'
+    authors: Ha, S.J., **Choo, J.** & Yun, T.S.
+    venue: '*Rock Mechanics and Rock Engineering*, 51(11), 3407–3420, 2018'
+    link: https://doi.org/10.1007/s00603-018-1542-x
+    label: doi:10.1007/s00603-018-1542-x
+  - title: 'Cracking and damage from crystallization in pores: Coupled chemo-hydro-mechanics and phase-field modeling'
+    authors: '**Choo, J.** & Sun, W.'
+    venue: '*Computer Methods in Applied Mechanics and Engineering*, 335, 347–379, 2018'
+    link: https://doi.org/10.1016/j.cma.2018.01.044
+    label: doi:10.1016/j.cma.2018.01.044
+  - title: 'Coupled phase-field and plasticity modeling of geological materials: From brittle fracture to ductile flow'
+    authors: '**Choo, J.** & Sun, W.'
+    venue: '*Computer Methods in Applied Mechanics and Engineering*, 330, 1–32, 2018'
+    link: https://doi.org/10.1016/j.cma.2017.10.009
+    label: doi:10.1016/j.cma.2017.10.009
+- year: '2017'
+  papers:
+  - title: Mixed Arlequin method for multiscale poromechanics problems
+    authors: Sun, W., Cai, Z. & **Choo, J.**
+    venue: '*International Journal for Numerical Methods in Engineering*, 111(7), 624–659, 2017'
+    link: https://doi.org/10.1002/nme.5476
+    label: 'doi: 10.1002/nme.5476'
+- year: '2016'
+  papers:
+  - title: 'Cam-Clay plasticity, Part VIII: A constitutive framework for porous materials with evolving internal structure'
+    authors: Borja, R.I. & **Choo, J.**
+    venue: '*Computer Methods in Applied Mechanics and Engineering*, 309, 653–679, 2016'
+    link: https://doi.org/10.1016/j.cma.2016.06.016
+    label: doi:10.1016/j.cma.2016.06.016
+  - title: Rock moisture dynamics, preferential flow, and the stability of hillside slopes
+    authors: Borja, R.I. **Choo, J.** & White, J.A. Ch. 20 in
+    venue: '*Multi-hazard Approaches to Civil Infrastructure Engineering*, Springer, 2016'
+    link: https://doi.org/10.1007/978-3-319-29713-2_20
+    label: doi:10.1007/978-3-319-29713-2\_20
+  - title: Hydromechanical modeling of unsaturated flow in double porosity media
+    authors: '**Choo, J.**, White, J.A. & Borja, R.I.'
+    venue: '*International Journal of Geomechanics*, 16(6), D4016002, 2016'
+    link: https://doi.org/10.1061/(ASCE
+    label: 'doi: 10.1061/(ASCE)GM.1943-5622.0000558'
+- year: '2015'
+  papers:
+  - title: Stabilized mixed finite elements for deformable porous media with double porosity
+    authors: '**Choo, J.** & Borja, R.I.'
+    venue: '*Computer Methods in Applied Mechanics and Engineering*, 293, 131–154, 2015'
+    link: https://doi.org/10.1016/j.cma.2015.03.023
+    label: 'doi: 10.1016/j.cma.2015.03.023'
+  - title: Numerical investigation of the at-rest earth pressure coefficient of granular materials
+    authors: Yun, T.S. Lee, J., Lee, J. & **Choo, J.**
+    venue: '*Granular Matter*,17(4), 413–418, 2015'
+    link: https://doi.org/10.1007/s10035-015-0569-x
+    label: doi:10.1007/s10035-015-0569-x
+- year: 2013 and earlier
+  papers:
+  - title: Effect of pre-shear stress path on nonlinear shear stiffness degradation of cohesive soils
+    authors: '**Choo, J.**, Jung, Y.-H., Cho W. & Chung, C.-K.'
+    venue: '*Geotechnical Testing Journal*, *36*(2), 198–205, 2013'
+    link: https://doi.org/10.1520/GTJ20120116
+    label: doi:10.1520/GTJ20120116
+  - title: Evolution of pore characteristics in the 3D numerical direct shear test
+    authors: Kang, D.H., **Choo, J.** & Yun, T.S.
+    venue: '*Computers and Geotechnics*, 49, 53–61, 2013'
+    link: https://doi.org/10.1016/j.compgeo.2012.10.009
+    label: doi:10.1016/j.compgeo.2012.10.009
+  - title: Stress-induced evolution of anisotropic thermal conductivity of dry granular materials
+    authors: '**Choo, J.**, Kim, Y., Lee, J.H. Yun, T.S., Lee, J. & Kim, Y.S.'
+    venue: '*Acta Geotechnica*, 8(1), 91–106, 2013'
+    link: https://doi.org/10.1007/s11440-012-0174-7
+    label: doi:10.1007/s11440-012-0174-7
+  - title: Patterns of nonlinear shear stiffness degradation of reconstituted clay with different stress histories
+    authors: Jung, Y.-H. **Choo, J.** & Chung, C.-K.
+    venue: '*Marine Georesources and Geotechnology*, 31(4), 309–331, 2012'
+    link: https://doi.org/10.1080/1064119x.2012.676158
+    label: doi:10.1080/1064119x.2012.676158
+  - title: Quantifying the distribution of paste-void spacing of hardened cement paste using X-ray computed tomography
+    authors: Yun, T.S., Kim, K.Y. **Choo, J.** & Kang, D.H.
+    venue: '*Materials Characterization*, 73, 137–143, 2012'
+    link: https://doi.org/10.1016/j.matchar.2012.08.008
+    label: doi:10.1016/j.matchar.2012.08.008
+  - title: Determination of air-void parameters of hardened cement-based materials using X-ray computed tomography
+    authors: Kim, K.Y., Yun, T.S., **Choo, J.**, Kang, D.H. & Shin, H.S.
+    venue: '*Construction and Building Materials*, 37, 93–101, 2012'
+    link: https://doi.org/10.1016/j.conbuildmat.2012.07.012
+    label: doi:10.1016/j.conbuildmat.2012.07.012
+  - title: Effect of directional stress history on anisotropy of initial stiffness of cohesive soils measured by bender element tests
+    authors: '**Choo, J.**, Jung, Y.-H. & Chung, C.-K.'
+    venue: '*Soils and Foundations*, 51(4), 737–747, 2011'
+    link: https://doi.org/10.3208/sandf.51.737
+    label: doi:10.3208/sandf.51.737

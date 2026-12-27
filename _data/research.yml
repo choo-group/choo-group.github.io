@@ -1,0 +1,166 @@
+# Each entry is one topic on the Research page. Reorder, rename, add or delete entries freely.
+- id: infrastructure-construction
+  title: Infrastructure & Construction
+  keywords: Underground space · Soft ground · Digital twins
+  line: We study how soil and rock behave around structures, for safer underground construction.
+  text: 'Safe underground construction depends on knowing how the surrounding ground will deform and fail. We investigate the mechanical behavior of soils and rocks around structures, from laboratory to field scale, and develop constitutive models that represent it. Calibrated against test data, these models provide a predictive core for digital twins of underground infrastructure.'
+  illustration: /assets/img/topics/infrastructure.webp
+  main:
+    image: /assets/img/research/triaxial.jpg
+    caption: Cracks linking two flaws inside a rock under true triaxial compression
+    source: Rock Mechanics and Rock Engineering 2024
+    link: https://doi.org/10.1007/s00603-024-03777-x
+    video: /assets/video/true-triaxial-cracking.mp4
+    whole: true
+  more:
+  - image: /assets/img/research/flaws.jpg
+    caption: Simulated cracks growing from flaws in rock
+    source: Acta Geotechnica 2023
+    link: https://doi.org/10.1007/s11440-023-01806-7
+    whole: true
+  - image: /assets/img/research/drain.jpg
+    caption: Vertical and radial drainage in creep tests on soft ground
+    source: Bulletin of Engineering Geology and the Environment 2026
+    link: https://doi.org/10.1007/s10064-026-05168-8
+    whole: true
+  papers:
+  - title: An agentic-AI calibrate–diagnose–suggest workflow for parameter identification in soil constitutive models
+    venue: Computers and Geotechnics, 2027
+    link: https://doi.org/10.1016/j.compgeo.2026.108851
+  - title: 'Influence of drainage direction on creep behavior of soft ground: an experimental investigation'
+    venue: Bulletin of Engineering Geology and the Environment, 2026
+    link: https://doi.org/10.1007/s10064-026-05168-8
+  - title: Intermediate principal stress effects on the 3D cracking behavior of rocks under true triaxial compression
+    venue: Rock Mechanics and Rock Engineering, 2024
+    link: https://doi.org/10.1007/s00603-024-03777-x
+  - title: 'Size effects on the strength and cracking behavior of flawed rocks under uniaxial compression: from laboratory scale to field scale'
+    venue: Acta Geotechnica, 2023
+    link: https://doi.org/10.1007/s11440-023-01806-7
+  - title: 'Extended Barton–Bandis model for rock joints under cyclic loading: Formulation and implicit algorithm'
+    venue: International Journal for Numerical and Analytical Methods in Geomechanics, 2023
+    link: https://doi.org/10.1002/nag.3472
+  illustration_alt: City above a braced excavation and a train tunnel, with sensors in the ground
+- id: hazards-resilience
+  old_id: geohazards-resilience
+  title: Hazards & Resilience
+  keywords: Landslides · Ground safety · Disaster prediction
+  line: We study how the ground fails and flows, for greater resilience to landslides and other disasters.
+  text: 'Landslides, ground collapses, and earthquakes can strike with little warning, which makes it essential to understand how failure begins and develops. We study how slopes fail and turn into flows, how far landslides travel, and how faults rupture, drawing on the mechanics of large deformation and granular flow. This work supports better prediction of natural hazards and more resilient communities.'
+  illustration: /assets/img/topics/geohazards.webp
+  main:
+    image: /assets/img/research/landslide-hd.jpg
+    caption: Simulated landslides running down a mountain and spreading at its foot
+    source: Computers and Geotechnics 2023
+    link: https://doi.org/10.1016/j.compgeo.2023.105708
+    video: /assets/video/landslide-hd.mp4
+  more:
+  - image: /assets/img/research/fault.jpg
+    caption: Faults nucleating and growing in a sheared random medium
+    source: International Journal for Numerical and Analytical Methods in Geomechanics 2023
+    link: https://doi.org/10.1002/nag.3465
+  - image: /assets/img/research/erosion.jpg
+    caption: Granular flow eroding a dry soil bed
+    source: 'Journal of Geophysical Research: Earth Surface 2023'
+    link: https://doi.org/10.1029/2023JF007073
+  - image: /assets/img/research/slope.jpg
+    caption: Slope failure and runout, colored by plastic strain
+    source: International Journal for Numerical Methods in Engineering 2023
+    link: https://doi.org/10.1002/nme.7347
+    whole: true
+  papers:
+  - title: A phase-field model for quasi-dynamic rupture nucleation and propagation of in-plane faults
+    venue: International Journal for Numerical and Analytical Methods in Geomechanics, 2026
+    link: https://doi.org/10.1002/nag.70416
+  - title: 'Erosion and transport of dry soil bed by collisional granular flow: Insights from a combined experimental–numerical investigation'
+    venue: 'Journal of Geophysical Research: Earth Surface, 2023'
+    link: https://doi.org/10.1029/2023JF007073
+  - title: 'Circumventing volumetric locking in explicit material point methods: A simple, efficient, and general approach'
+    venue: International Journal for Numerical Methods in Engineering, 2023
+    link: https://doi.org/10.1002/nme.7347
+  - title: Revealing the role of forests in the mobility of geophysical flows
+    venue: Computers and Geotechnics, 2023
+    link: https://doi.org/10.1016/j.compgeo.2022.105194
+  - title: Stabilized material point methods for coupled large deformation and fluid flow in porous materials
+    venue: Computer Methods in Applied Mechanics and Engineering, 2020
+    link: https://doi.org/10.1016/j.cma.2019.112742
+  illustration_alt: Landslide running down a mountain and across a road beside houses, above an active fault
+- id: mobility-robotics
+  title: Mobility & Robotics
+  keywords: Terramechanics · Field robotics · Construction automation
+  line: We study how machines and terrain interact, for vehicles and robots that can handle difficult ground.
+  text: 'The performance of off-road vehicles and construction machines is governed by their interaction with the terrain. We study how soil and snow deform and flow under wheels and other moving objects, combining constitutive modeling with large-deformation simulation. This work supports construction automation and the design of vehicles, machines, and robots that operate on difficult terrain.'
+  illustration: /assets/img/topics/mobility.webp
+  main:
+    image: /assets/img/research/wheel.jpg
+    caption: Wheel rolling over soft soil
+    source: Computers and Geotechnics 2023
+    link: https://doi.org/10.1016/j.compgeo.2023.105708
+    video: /assets/video/wheel.mp4
+  more:
+  - image: /assets/img/research/footing.jpg
+    caption: Pressure bulb beneath a footing
+    source: International Journal for Numerical and Analytical Methods in Geomechanics 2024
+    link: https://doi.org/10.1002/nag.3731
+  - image: /assets/img/research/splash.jpg
+    caption: Sphere impacting a granular bed
+    source: Acta Geotechnica 2022
+    link: https://doi.org/10.1007/s11440-022-01598-2
+  papers:
+  - title: A damage–healing finite-strain Cam-Clay model for hard-packed snow
+    venue: Computer Methods in Applied Mechanics and Engineering, 2026
+    link: https://doi.org/10.1016/j.cma.2026.118864
+  - title: Mapped material point method for large deformation problems with sharp gradients and its application to soil-structure interactions
+    venue: International Journal for Numerical and Analytical Methods in Geomechanics, 2024
+    link: https://doi.org/10.1002/nag.3731
+  - title: Coupled material point and level set methods for simulating soils interacting with rigid objects with complex geometry
+    venue: Computers and Geotechnics, 2023
+    link: https://doi.org/10.1016/j.compgeo.2023.105708
+  - title: Hybrid continuum–discrete simulation of granular impact dynamics
+    venue: Acta Geotechnica, 2022
+    link: https://doi.org/10.1007/s11440-022-01598-2
+  - title: A barrier method for frictional contact on embedded interfaces
+    venue: Computer Methods in Applied Mechanics and Engineering, 2022
+    link: https://doi.org/10.1016/j.cma.2022.114820
+  illustration_alt: Rover on loose soil, with the pressure under its wheels spreading through the grains
+- id: energy-environment
+  title: Energy & Environment
+  keywords: Energy infrastructure · Underground storage & disposal · Climate adaptation
+  line: We study how solid deformation, fluid flow, heat flow, and chemical reactions interact in the ground, for sustainable energy, safe waste disposal, and climate adaptation.
+  text: 'Sustainable energy and environmental protection both depend on ground that remains stable for decades or far longer, even as the climate changes. We study how solid deformation, fluid flow, heat flow, and chemical reactions are coupled in soils and rocks across space and time. This understanding provides a basis for reliable energy infrastructure, for underground storage and disposal that protects the surrounding environment, and for adaptation to climate change.'
+  illustration: /assets/img/topics/energy.webp
+  main:
+    image: /assets/img/research/nam.jpg
+    caption: Solute spreading in a fracture under different temperatures and flow rates
+    source: Advances in Water Resources 2026
+    link: https://doi.org/10.1016/j.advwatres.2026.105441
+    whole: true
+  more:
+  - image: /assets/img/research/crack.jpg
+    caption: Cracks growing from rough rock joints
+    source: International Journal for Numerical and Analytical Methods in Geomechanics 2022
+    link: https://doi.org/10.1002/nag.3317
+  - image: /assets/img/research/opening.jpg
+    caption: Computed crack opening against the analytical solution
+    source: Computers and Geotechnics 2025
+    link: https://doi.org/10.1016/j.compgeo.2024.106890
+    whole: true
+  papers:
+  - title: Roles of temperature-dependent density and viscosity in non-isothermal fracture flow and transport
+    venue: Advances in Water Resources, 2026
+    link: https://doi.org/10.1016/j.advwatres.2026.105441
+  - title: Hyperspectral imaging with machine learning for non-destructive characterization of compacted bentonite
+    venue: Acta Geotechnica, 2026
+    link: https://doi.org/10.1007/s11440-026-03101-7
+  - title: 'Crack opening calculation in phase-field modeling of fluid-filled fracture: A robust and efficient strain-based method'
+    venue: Computers and Geotechnics, 2025
+    link: https://doi.org/10.1016/j.compgeo.2024.106890
+  - title: Pore-morphology-based estimation of the freezing characteristic curve of water-saturated porous media
+    venue: Water Resources Research, 2024
+    link: https://doi.org/10.1029/2024WR037035
+  - title: Phase-field modeling of rock fractures with roughness
+    venue: International Journal for Numerical and Analytical Methods in Geomechanics, 2022
+    link: https://doi.org/10.1002/nag.3317
+  - title: An anisotropic viscoplasticity model for shale based on layered microstructure homogenization
+    venue: International Journal for Numerical and Analytical Methods in Geomechanics, 2021
+    link: https://doi.org/10.1002/nag.3167
+  illustration_alt: Rock caverns storing energy below surface tanks, a deep repository, and snow over frozen ground

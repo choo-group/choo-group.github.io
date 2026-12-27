@@ -1,0 +1,7 @@
+- {name: Home, url: /}
+- {name: People, url: /people}
+- {name: Research, url: /research}
+- {name: Publications, url: /publications}
+- {name: Teaching, url: /teaching}
+- {name: News, url: /news}
+- {name: Contact, url: /contact}

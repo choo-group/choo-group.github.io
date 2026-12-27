@@ -1,0 +1,162 @@
+# Education, positions, awards and activities on the page of Jinhyun Choo.
+- section: Education
+  blocks:
+  - head: Ph.D. Stanford University
+    when: 2012–2016
+    items:
+    - text: Civil and Environmental Engineering (Geomechanics)
+    - text: Mechanical Engineering Minor
+    - text: 'Dissertation: *Hydromechanical modeling framework for multiscale porous materials*'
+  - head: M.S. Seoul National University (SNU)
+    when: 2007–2009
+    items:
+    - text: Civil and Environmental Engineering (Geotechnical Engineering)
+    - text: 'Thesis: *Effect of stress history on small-strain behavior of clay*'
+  - head: B.S. Seoul National University (SNU)
+    when: 2003–2007
+    items:
+    - text: Civil, Urban and Geosystems Engineering, Graduated with honors
+- section: Positions
+  blocks:
+  - head: Seoul National University (SNU)
+    items:
+    - text: Associate Professor, Department of Civil, Urban and Environmental Engineering
+      when: 2025–present
+    - text: Visiting Assistant Professor, Department of Civil and Environmental Engineering
+      when: 2021–2022
+  - head: Korea Advanced Institute of Science and Technology (KAIST)
+    items:
+    - text: Associate Professor, Department of Civil and Environmental Engineering
+      when: 2024–2025
+    - text: Assistant Professor, Department of Civil and Environmental Engineering
+      when: 2022–2024
+  - head: The University of Hong Kong (HKU)
+    items:
+    - text: Honorary Assistant Professor, Department of Civil Engineering
+      when: 2022–2025
+    - text: Assistant Professor, Department of Civil Engineering
+      when: 2018–2022
+  - head: Columbia University
+    items:
+    - text: Postdoctoral Research Scientist, Department of Civil Engineering and Engineering Mechanics
+      when: 2016–2017
+  - head: Korea Institute of Construction Technology (KICT)
+    items:
+    - text: Research Specialist, Geotechnical Engineering Research Division
+      when: 2009–2012
+  - head: Dasan Engineering Co., Ltd.
+    items:
+    - text: Engineer, U.S. Army Garrison Camp Humphreys Design–Build Project
+      when: '2009'
+- section: Honors & Awards
+  blocks:
+  - items:
+    - text: Minister's Award, Ministry of Land, Infrastructure and Transport of Korea (국토교통부 장관 표창)
+      when: '2026'
+    - text: KSCM Young Investigator Award (한국전산역학회 젊은연구자상)
+      when: '2026'
+    - text: APACM Young Investigator Award (아시아태평양 전산역학회 젊은연구자상)
+      when: '2025'
+    - text: Young Korean Academy of Science and Technology (Y-KAST) Member (한국차세대과학기술한림원 선출)
+      when: '2025'
+    - text: KAIST College of Engineering Ph.D. Dissertation Award Winner’s Supervisor (KAIST 박사학위 우수논문상 지도)
+      when: '2025'
+    - text: KAIST Global Research Cooperation Award (KAIST 글로벌연구협력상)
+      when: '2024'
+    - text: Rising Star in Geotechnical Engineering, Frontiers in Built Environment
+      when: '2024'
+    - text: KAIST Prize for Excellence in Teaching (KAIST 우수강의상)
+      when: '2024'
+    - text: ASCE EMI 2023 Poromechanics Competition Winner’s Supervisor
+      when: '2023'
+    - text: ASCE EMI 2021 Computational Mechanics Competition Runner Up’s Supervisor
+      when: '2021'
+    - text: ASCE EMI 2021 Poromechanics Competition Winner’s Supervisor
+      when: '2021'
+    - text: Charles H. Leavell Fellowship, Stanford University
+      when: 2015–2016
+    - text: U.S. National Congress on Computational Mechanics Travel Award
+      when: '2015'
+    - text: Blume Earthquake Engineering Center Research Assistantship
+      when: 2012–2015
+    - text: Fulbright Scholarship
+      when: 2012–2014
+    - text: National Science & Technology Full Scholarship of Korea
+      when: 2003–2007
+- section: Professional Activities
+  blocks:
+  - group: Editorial Service
+    items:
+    - text: Associate Editor, *International Journal of Geo-Engineering*
+      when: 2023–present
+    - text: Associate Editor, *KSCE Journal of Civil Engineering*
+      when: 2019–present
+    - text: Editorial Board Member, *Acta Geotechnica*
+      when: 2024-present
+    - text: Editorial Board Member, *Advances in Engineering Software*
+      when: 2024-present
+    - text: Editorial Board Member, *Computers and Geotechnics*
+      when: 2024-present
+    - text: Editorial Board Member, *International Journal for Numerical and Analytical Methods in Geomechanics*
+      when: 2025-present
+    - text: Editorial Board Member, *Journal of Elasticity*
+      when: 2023-present
+    - text: Editorial Board Member, *Marine Geotechnics*
+      when: 2026-present
+  - group: Professional Service
+    items: []
+  - head: International
+    items:
+    - text: Computational Mechanics Committee, ASCE Engineering Mechanics Institute
+    - text: Poromechanics Committee, ASCE Engineering Mechanics Institute
+    - text: Computational Geotechnics Committee, ASCE Geo-Institute
+    - text: Soil Properties and Modeling Committee, ASCE Geo-Institute
+    - text: Numerical Methods Committee (TC103), ISSMGE
+    - text: Geo-Mechanics from Micro to Macro Committee (TC105), ISSMGE
+    - text: Energy Geotechnics Committee (TC308), ISSMGE
+    - text: Machine Learning and Big Data Committee (TC309), ISSMGE
+  - head: Korea
+    items:
+    - text: 대한토목학회 계산역학위원회 간사
+      when: 2025-
+    - text: 한국암반공학회 학술이사
+      when: 2025-
+    - text: 한국전산역학회 총무이사
+      when: 2026-
+    - text: 한국지반공학회 지반역학 및 불포화지반 위원회 위원장
+      when: 2022-2024
+  - group: Invited Talks (selected)
+    items:
+    - text: 'GAIA 2026: 2nd International Workshop of Geomechanics Alliance In Asia Keynote'
+      when: Mar 2026
+    - text: TU Dresden, Institute for Structural Analysis
+      when: Apr 2025
+    - text: 'CouFrac2024: 4th International Conference on Coupled Processes in Fractured Geological Media'
+      when: Nov 2024
+    - text: 'IWACOM-IV: 4th International Workshops on Advances in Computational Mechanics'
+      when: Sep 2024
+    - text: Okinawa Institute of Science and Technology, Mechanics and Materials Unit
+      when: Nov 2023
+    - text: Korean Geotechnical Society Conference Keynote
+      when: Sep 2023
+    - text: University of Minnesota, Department of Earth & Environmental Sciences & Department of Civil, Environmental, and Geo-Engineering
+      when: Jun 2023
+    - text: Northwestern University, Department of Civil and Environmental Engineering
+      when: Jun 2023
+    - text: Stanford University, Department of Civil and Environmental Engineering & Department of Mechanical Engineering
+      when: Jan 2022
+    - text: Seoul National University, Department of Civil and Environmental Engineering
+      when: Mar 2021
+    - text: Korea Association of Underground Safety
+      when: Sep 2019
+    - text: Geotechnical Engineering Office of the Hong Kong SAR Government
+      when: Jan 2019
+    - text: Hong Kong University of Science and Technology, Department of Civil and Environmental Engineering
+      when: Dec 2017
+    - text: Princeton University, Department of Civil and Environmental Engineering
+      when: Mar 2016
+    - text: Duke University, Department of Civil and Environmental Engineering
+      when: Jan 2016
+  - group: Journal Reviewer
+    items:
+    - text: Acta Geotechnica| Advances in Differential Equations| Advances in Engineering Software| Bulletin of Engineering Geology and the Environment| Canadian Geotechnical Journal| Computational Geosciences| Computational Mechanics| Computational Particle Mechanics| Computer Methods in Applied Mechanics and Engineering| Computers and Structures| Computers and Geotechnics| EGUsphere| Engineering Fracture Mechanics| Engineering Geology| Environmental Geotechnics| European Journal of Environmental and Civil Engineering| Finite Elements in Analysis and Design| Frontiers in Built Environment| Geomechanics and Engineering| Geophysics| Geosciences Journal| Géotechnique| Granular Matter| International Journal of Damage Mechanics| International Journal of Geoengineering Case Histories| International Journal for Numerical and Analytical Methods in Geomechanics| International Journal for Numerical Methods in Engineering| International Journal of Plasticity| International Journal of Rock Mechanics and Mining Sciences| Journal of Applied Mechanics| Journal of Computational Physics| Journal of Computing in Civil Engineering| Journal of Elasticity| Journal of Engineering Mechanics| Journal of Geotechnical and Geoenvironmental Engineering| Journal of Hydrology| Journal of Mechanical Science and Technology| Journal of Rock Mechanics and Geotechnical Engineering| Journal of the Mechanics and Physics of Solids| KSCE Journal of Civil Engineering| Landslides| Marine Georesources & Geotechnology| Rock Mechanics and Rock Engineering| Scientific Reports| Soils and Foundations| Transport in Porous Media| Tunnel and Underground Space| Vadose Zone Journal| Water Resources Research

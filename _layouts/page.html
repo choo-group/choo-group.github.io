@@ -1,0 +1,7 @@
+---
+layout: default
+---
+{% include head.html title=page.title %}
+<div class="body{% unless page.wide %} text{% endunless %}">
+{{ content }}
+</div>
