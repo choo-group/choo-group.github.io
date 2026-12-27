@@ -41,3 +41,14 @@ address_ko: 서울특별시 관악구 관악로 1, 서울대학교 35동 415호 
 contact_students: Our students combine theory, computation, and experiments. To ask about joining, send a CV, a transcript, and a few lines on the research topics that interest you.
 contact_partners: We work with public agencies, research institutes, and companies on problems ranging from the ground beneath Seoul to tires on snow and the disposal of spent nuclear fuel.
 map_alt: Map of the Gwanak campus of Seoul National University with Building 35 marked in its southern part
+# Introduction at the top of the Teaching page
+teach_lead: Our courses teach students to connect the fundamentals of mechanics and computation with engineering practice.
+teach_sub: Undergraduate courses cover engineering mathematics and geotechnical engineering. Graduate courses build on this foundation with advanced soil mechanics and computational geomechanics, introducing the theories and numerical methods used in current research.
+teach_parts:
+  - name: Mechanics
+    text: Stress and deformation
+  - name: Computation
+    text: Numerical methods
+  - name: Practice
+    text: Analysis and design
+teach_alt: "One excavation seen in three ways: a soil element beside the wall with the stresses acting on it, a finite element mesh showing the computed ground movement, and the excavation with its walls and struts next to buildings"

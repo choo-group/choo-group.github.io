@@ -200,3 +200,7 @@ video.ill { cursor: pointer; }
 @media (max-width: 1040px) { .hero { min-height: min(calc(100vh - 84px), 820px); } }
 /* Wide screens: text on the left over two thirds of the width; date and topic on the right, above the third photo of a row. */
 @media (min-width: 861px) { .post > p, .post > ul, .post > ol { max-width: calc((100% + var(--gap)) * 2 / 3 - var(--gap) - 32px); } .post > .date { position: absolute; left: calc(var(--pad) + (100% - 2 * var(--pad) + var(--gap)) * 2 / 3); max-width: none; margin: 0; line-height: 2.0267; } .post > .date + p:has(+ p > img) { min-height: 72px; } .date time, .date span { display: block; } .date span::before { content: none; } }
+/* Teaching: names under the three parts of its picture. */
+.sc.three figcaption { grid-template-columns: 27% 27.5% 45.5%; }
+@media (max-width: 560px) { .sc.three strong { font-size: 14.5px; } .sc.three figcaption { font-size: 13px; } }
+.ovw + .body { margin-top: clamp(56px, 5.6vw, 96px); }

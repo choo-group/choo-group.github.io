@@ -1,9 +1,9 @@
 # Each entry is one topic on the Research page. Reorder, rename, add or delete entries freely.
 - id: infrastructure-construction
   title: Infrastructure & Construction
-  keywords: Underground infrastructure · Smart construction · Digital twins
+  keywords: Geotechnical infrastructure · Smart construction · Digital twins
   line: We study how soil and rock behave around structures, for safer underground construction.
-  text: 'Safe underground construction depends on knowing how the surrounding ground will deform and fail. We investigate the mechanical behavior of soils and rocks around structures, from laboratory to field scale, and develop constitutive models that represent it. Calibrated against test data, these models provide a predictive core for digital twins of underground infrastructure.'
+  text: 'Safe construction depends on knowing how the ground will deform and fail. We investigate the mechanical behavior of soils and rocks around structures, from laboratory to field scale, and develop constitutive models that represent it. Calibrated against test data, these models provide a predictive core for digital twins of infrastructure.'
   illustration: /assets/img/topics/infrastructure.webp
   animation: /assets/video/infrastructure.mp4
   main:
@@ -44,9 +44,9 @@
 - id: hazards-resilience
   old_id: geohazards-resilience
   title: Hazards & Resilience
-  keywords: Geohazards · Disaster prediction · Resilient communities
+  keywords: Geohazards · Disaster prediction · Infrastructure resilience
   line: We study how the ground fails and flows, for greater resilience to landslides and other disasters.
-  text: 'Landslides, ground collapses, and earthquakes can strike with little warning, which makes it essential to understand how failure begins and develops. We study how slopes fail and turn into flows, how far landslides travel, and how faults rupture, drawing on the mechanics of large deformation and granular flow. This work supports better prediction of natural hazards and more resilient communities.'
+  text: 'Landslides, ground collapses, and earthquakes can strike with little warning, which makes it essential to understand how failure begins and develops. We study how slopes fail and turn into flows, how far landslides travel, and how faults rupture, drawing on the mechanics of large deformation and granular flow. This work supports better prediction of natural hazards and more resilient infrastructure.'
   illustration: /assets/img/topics/geohazards.webp
   animation: /assets/video/geohazards.mp4
   main:
@@ -88,7 +88,7 @@
   illustration_alt: Hillside slipping along a curved failure surface below a village and burying a road
 - id: mobility-robotics
   title: Mobility & Robotics
-  keywords: Terramechanics · Off-road mobility · Field robotics
+  keywords: Terramechanics · Construction automation · Field robotics
   line: We study how machines and terrain interact, for vehicles and robots that can handle difficult ground.
   text: 'The performance of off-road vehicles and construction machines is governed by their interaction with the terrain. We study how soil and snow deform and flow under wheels and other moving objects, combining constitutive modeling with large-deformation simulation. This work supports construction automation and the design of vehicles, machines, and robots that operate on difficult terrain.'
   illustration: /assets/img/topics/mobility.webp

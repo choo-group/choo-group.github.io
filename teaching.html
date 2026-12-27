@@ -1,11 +1,15 @@
 ---
-layout: page
+layout: default
 title: Teaching
 nav: /teaching
-wide: true
 permalink: /teaching.html
 ---
+{% assign t = site.data.text %}{% include head.html title=page.title joined=true %}
+<section class="ovw"><div class="in"><div class="ov"><div><p class="lead">{{ t.teach_lead }}</p><p>{{ t.teach_sub }}</p></div>
+<figure class="sc three"><img src="/assets/img/teaching/overview.webp" alt="{{ t.illustration }}: {{ t.teach_alt }}" width="2000" height="880"><figcaption>{% for s in t.teach_parts %}<span><strong>{{ s.name }}</strong>{{ s.text }}</span>{% endfor %}</figcaption></figure></div></div></section>
+<div class="body">
 {% for g in site.data.courses %}<section class="cg"><h2>{{ g.group }}</h2>
 {% if forloop.first %}<div class="cl">{% for c in g.courses %}<article><h3>{{ c.title }}</h3><p class="m">{% if c.level %}{{ c.level }}, {% endif %}{{ c.when }}</p><p>{{ c.text }}</p></article>{% endfor %}</div>
 {% else %}<ul class="ct">{% for c in g.courses %}<li><strong>{{ c.title }}</strong><span>{{ c.level }}</span><span>{{ c.when }}</span></li>{% endfor %}</ul>{% endif %}</section>
 {% endfor %}
+</div>
