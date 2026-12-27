@@ -93,7 +93,7 @@ h1, h2 { letter-spacing: -.01em; } :lang(ko) { word-break: keep-all; }
 @media (max-width: 480px) { .logo img { height: 34px; } }
 .more { font-weight: 500; text-underline-offset: 6px; }
 .hero { position: relative; display: grid; min-height: var(--first); overflow: hidden; background: var(--blue); color: #fff; padding: 0 var(--pad); }
-.hero video { position: absolute; top: 0; bottom: 0; right: calc(var(--pad) * .2); width: min(54%, 960px); height: calc(100% - 32px); margin: 16px 0; object-fit: contain; -webkit-mask: linear-gradient(90deg, transparent, #000 2.5%, #000 97.5%, transparent); mask: linear-gradient(90deg, transparent, #000 2.5%, #000 97.5%, transparent); }
+.hero video { position: absolute; top: 0; bottom: 0; right: calc(var(--pad) * .2); width: min(54%, 960px); height: calc(100% - 32px); margin: 16px 0; object-fit: contain; }
 .hero .in { position: relative; z-index: 1; pointer-events: none; display: flex; flex-direction: column; width: 100%; } .say { pointer-events: auto; max-width: 45%; margin: auto 0; padding: 64px 0; } .hero h1 { margin: 0; color: #fff; font-size: clamp(36px, 4.4vw, 72px); line-height: 1.08; } .say p { max-width: 560px; margin: 28px 0 0; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.7; text-wrap: balance; } .say p + p { margin-top: 36px; }
 .go { display: inline-block; padding: 13px 28px; font-size: 17px; font-weight: 600; color: var(--blue); background: var(--orange); border-radius: 4px; text-decoration: none; } .go:hover { color: var(--blue); background: #ffa94a; }
 .motion { position: absolute; z-index: 2; left: var(--pad); bottom: 20px; min-height: 44px; padding: 0 18px; font: inherit; font-size: 15px; color: var(--blue); background: #fff; border: 0; border-radius: 4px; } .motion:not(:focus-visible) { opacity: 0; pointer-events: none; }
@@ -130,6 +130,8 @@ html { scroll-padding-top: 120px; } @media (max-width: 1040px) { html { scroll-p
 @media (max-width: 640px) { .top .in { min-height: 64px; } .logo img { height: 34px; } html { scroll-padding-top: 80px; } }
 figure video.auto { cursor: pointer; } video:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .ad p { margin: 10px 0 0; } .ad p:first-child { margin-top: 0; } footer p a, footer p { line-height: 1.8; }
+/* The animations on navy: browsers convert the colors of a video and of the page differently, so a mask (the outline of everything that ever moves, with a soft edge; assets/img/masks/) shows the page itself around the drawing. A new video needs a new mask. */
+.hero video, .ap video { -webkit-mask: var(--mask) center / contain no-repeat; mask: var(--mask) center / contain no-repeat; } .hero video { --mask: url(../img/masks/ground.webp); } video[poster$="modeling.jpg"] { --mask: url(../img/masks/modeling.webp); } video[poster$="learning.jpg"] { --mask: url(../img/masks/learning.webp); } video[poster$="experiment.jpg"] { --mask: url(../img/masks/experiment.webp); }
 /* Research pictures: the animations have a white background, which multiply turns into the color of the section. */
 .ill, .pic img, .pic video { mix-blend-mode: multiply; }
 video.ill { cursor: pointer; }
@@ -226,19 +228,19 @@ p, li, figcaption, .pubs strong, .rel a, .card h3 { text-wrap: pretty; }
 
 /* Phones. Page titles 28 px, section titles 23 px, titles within a section 20 px, text 16 px; pictures and boxes are as wide as the text and start at its left edge, nothing is centered. Keep this block last. */
 @media (max-width: 640px) {
-:root { --pad: 22px; --sec: 64px; --ht: 6px; --hb: 22px; --h1: 28px; } .mb { margin-block: 10px; }
-.head { margin-bottom: 40px; } .ovw + .body, .ybar + .body { margin-top: 44px; } .head.joined, .head.art { margin-bottom: 0; } .head.art h1 { font-size: 25px; line-height: 1.25; } .head.photo.low img { aspect-ratio: 1.85; }
+:root { --pad: 22px; --sec: 64px; --ht: 14px; --hb: 28px; --h1: 28px; } .mb { margin-block: 10px; }
+.head { margin-bottom: 40px; } .ovw + .body { margin-top: 44px; } .ybar + .body { margin-top: 36px; } .head.joined, .head.art { margin-bottom: 0; } .head.art h1 { font-size: 25px; line-height: 1.25; } .head.photo.low img { aspect-ratio: 1.85; }
 .body h2, .band h2, .apr h2, .gf h2, .reach h2, .write h2, .body .cvs h2, .body .pi h2 { font-size: 23px; } .body h2 { margin: 64px 0 26px; } .body h2, .band .in > h2:not(.about h2), .row, .apr h2, .gf h2 { padding-bottom: 10px; } .body .pi h2, .body .cvs h2 { margin: 0; padding: 0; } .row { margin-bottom: 24px; }
 .txt h2, .ap h3, .py h3, .cl h3, .pg { font-size: 20px; } .txt p, .ov p { font-size: 16px; } .txt p { margin-top: 14px; } .txt .kw { margin-top: 18px; gap: 2px 22px; font-size: 15.5px; } .ov p { margin-top: 16px; } .ov p.lead { font-size: 21px; } .body, .txt p, .ap p, .ov p, .about p { line-height: 1.75; }
 /* Home */
 .say { padding: 36px 0 8px; } .hero { min-height: 0; } .hero h1 { font-size: min(7.2vw, 32px); white-space: nowrap; } .say p { margin-top: 16px; font-size: 16px; text-wrap: pretty; } .say p + p { margin-top: 24px; } .go { padding: 9px 22px; font-size: 16px; } .hero video { margin-bottom: 20px; }
 .about { row-gap: 24px; } .about p { margin-top: 18px; } .tiles { gap: 36px 20px; margin-top: 20px; } .tiles strong { margin-top: 12px; font-size: 17px; line-height: 1.3; } .tiles span { margin-top: 8px; line-height: 1.6; }
 /* Research, Teaching */
-.sub .in { gap: clamp(16px, 6vw, 26px); } .sub a { white-space: nowrap; font-size: min(4.4vw, 17px); } html:has(.sub) { scroll-padding-top: 122px; } .gf { scroll-margin-top: 24px; } .js .top nav.open { margin-bottom: 14px; padding: 8px 0 14px; border-top: 1px solid rgba(255, 255, 255, .2); border-bottom: 1px solid rgba(255, 255, 255, .2); }
+.head.flat:has(+ .sub) { padding-bottom: var(--hb); } .sub, .sub.stuck { --bar: 46px; background: #fff; box-shadow: inset 0 -1px 0 var(--line); } .sub .in { gap: clamp(18px, 6vw, 26px); } .sub a { white-space: nowrap; font-size: 15.5px; font-weight: 400; color: var(--soft); } .sub a:hover, .sub a[aria-current] { color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: 7px; } .sub a[aria-current] { font-weight: 500; } html:has(.sub) { scroll-padding-top: 134px; } .gf { scroll-margin-top: 24px; } .js .top nav.open { margin-bottom: 14px; padding: 8px 0 14px; border-top: 1px solid rgba(255, 255, 255, .2); border-bottom: 1px solid rgba(255, 255, 255, .2); }
 .ovw { padding-block: 36px; } .ov { gap: 26px; } .sc { margin-inline: 0; } .sc strong, .sc.three strong { font-size: 14px; white-space: nowrap; } .sc figcaption, .sc.three figcaption { font-size: 12.5px; }
 .apr { padding-block: 48px 56px; margin-bottom: 56px; } .ap { gap: 52px; } .ap video { max-width: none; } .apr .ap { margin-top: 16px; } .ap h4 { margin-top: 20px; }
 .area { padding-block: 48px 40px; } .gf + .area { padding-top: 20px; } .area .in { gap: 22px; } .ill { max-width: none; } .rel { margin-bottom: 0; } .cl { gap: 48px; } .cl p { margin-top: 12px; } .cl .m { margin-top: 6px; }
-.pubs li { padding-bottom: 28px; } .pubs li > strong:first-child { margin-bottom: 6px; font-size: 16.5px; } .py + .py { margin-top: 36px; }
+.find { margin-bottom: 10px; } .pubs li { padding-bottom: 28px; } .pubs li > strong:first-child { margin-bottom: 6px; font-size: 16.5px; } .py + .py { margin-top: 36px; }
 /* People: everything starts at the left edge; photos fill the width, or their column */
 .pi, .bio { gap: 20px; margin-bottom: 0; } .pi img, .bio img { display: block; width: 100%; max-width: none; aspect-ratio: 6 / 5; object-fit: cover; object-position: 50% 20%; } .pi .m { margin-top: 6px; } .pi p { margin-top: 16px; }
 .people { gap: 36px 16px; } .person img { margin-bottom: 12px; } .person h3 { font-size: 17px; line-height: 1.3; } .person .own { display: block; font-size: 15.5px; } .person p { margin-top: 6px; line-height: 1.5; } .person .links { margin-top: 2px; }
