@@ -154,7 +154,7 @@ figure video.auto { cursor: pointer; } video:focus-visible { outline: 3px solid 
 /* The navy block is equally tall on every page, with or without a photo: --ht above the title, --hb below it. */
 :root { --ht: clamp(14px, 1.25vw, 20px); --hb: clamp(26px, 2.6vw, 40px); --h1: clamp(32px, 3.35vw, 48px); --strip: calc(var(--ht) + 1.15 * var(--h1) + var(--hb));
 /* --first: height of everything between the menu bar and the bottom of the first screen. The opening of Home, title + photo, and title + introduction of Research all have it. */
---first: max(calc(var(--strip) + 30vw), min(calc(100vh - 104px), max(820px, 48vw))); } .head.flat { padding: var(--ht) var(--pad) var(--hb); }
+--first: max(calc(var(--strip) + 30vw), min(calc(100vh - 104px), max(820px, 54vw))); } .head.flat { padding: var(--ht) var(--pad) var(--hb); }
 .head.joined { margin-bottom: 0; }
 .head.photo.low img { aspect-ratio: 4; } @media (max-width: 700px) { .head.photo.low img { aspect-ratio: 2.2; } }
 /* Contact: email and address beside a campus map. The labels sit on the map in percent of its size. */
@@ -254,4 +254,5 @@ p, li, figcaption, .pubs strong, .rel a, .card h3 { text-wrap: pretty; }
 .reach { gap: 40px; } .reach h2 ~ h2 { margin-top: 36px; } .reach p, .write p { margin-top: 10px; } .write { gap: 40px; } .cvs { margin-top: 48px; padding: 24px 0 0; } .cvs .g { margin-top: 32px; } .cvs .r { gap: 0 16px; word-break: keep-all; }
 footer { padding-block: 40px; font-size: 15px; } footer p { text-wrap: balance; } footer .in { gap: 20px; } footer strong { font-size: 20px; } .social { gap: 0 18px; } .social a { font-size: 15px; } .social svg { width: 18px; height: 18px; }
 }
-@media (min-width: 861px) { .hero h1 { white-space: nowrap; font-size: min(4vw, 72px); } .hero h1 span { display: block; } .hero .auto { width: min(52%, 960px); } }
+@media (min-width: 861px) { .hero h1 { font-size: min(4vw, 72px); line-height: 1.02; letter-spacing: -.02em; white-space: nowrap; } .hero h1 span { display: block; } .hero .in { transform: translateY(-6%); } .say { max-width: none; } .say p { max-width: min(28em, 37vw); margin-top: 34px; font-size: clamp(17px, 1.32vw, 24px); } .say p + p { margin-top: 44px; } .hero .auto { right: max(.4vw, calc(var(--pad) - 250px)); width: min(53%, 1040px); height: calc(100% - 32px); margin: 28px 0 4px; } }
+@media (min-width: 2200px) { .hero h1 { font-size: 82px; } .hero .auto { width: 1200px; } }
