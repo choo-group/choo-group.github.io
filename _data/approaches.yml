@@ -16,7 +16,7 @@
     venue: Frontiers in Built Environment, 2024
     link: https://doi.org/10.3389/fbuil.2024.1378966
 - id: learning
-  title: Scientific Machine Learning & AI
+  title: Machine Learning & AI
   text: 'Most of the ground is out of sight, and measurements sample only a small part of it. We combine machine learning with physics-based simulation to infer its hidden properties through inverse analysis, quantify the remaining uncertainty, and inform engineering decisions. Our tools include differentiable simulators that learn from measurements, interpretable data-driven models, and AI agents that assist with calibration and analysis.'
   image: /assets/img/approaches/learning.jpg
   video: /assets/video/learning.mp4
