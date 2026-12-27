@@ -34,7 +34,7 @@ img.whole { object-fit: contain; }
 .card .t { display: block; margin-top: 8px; font: 600 19px/1.35 Jost, Paperlogy, Poppins, sans-serif; color: var(--blue); }
 .card:hover .t, .tiles a:hover span, .pn a:hover { text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: 4px; }
 .years { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 36px; } .years a { padding: 8px 0; }
-.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: clamp(48px, 5vw, 80px) clamp(36px, 6vw, 100px); }
+.people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(48px, 5vw, 80px) clamp(36px, 6vw, 100px); }
 .person img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 20%; background: var(--tint); margin-bottom: 22px; }
 .person h3 { margin: 0; font-size: 20px; line-height: 1.35; } .person p { margin: 12px 0 0; font-size: 16px; line-height: 1.7; color: var(--soft); }
 .links { display: flex; flex-wrap: wrap; gap: 2px 16px; }
@@ -62,7 +62,7 @@ figcaption { padding-top: 10px; font-size: 15px; line-height: 1.45; color: var(-
 @media (max-width: 960px) { .pp li { grid-template-columns: 110px 1fr; } .pp span { grid-column: 2; } } @media (max-width: 760px) { .pc { grid-template-columns: 1fr; gap: 20px; } .pc li { padding: 28px 24px 24px; } .pc img { width: 112px; top: 14px; right: 14px; } .pt { min-height: 90px; margin-right: 112px; } .pc h4 { font-size: 19px; } .pf { grid-template-columns: 1fr; padding-top: 20px; } .pp li { grid-template-columns: 1fr; } .pp span { grid-column: 1; } }
 summary { margin: 0; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.45; } summary { cursor: pointer; font-weight: 500; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-@media (max-width: 640px) { .people { grid-template-columns: 1fr 1fr; gap: 44px 22px; } .person h3 { font-size: 17px; } .person p { font-size: 15px; } }
+@media (max-width: 640px) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 22px; } .person h3 { font-size: 17px; } .person p { font-size: 15px; } }
 
 [hidden] { display: none !important; }
 @media (max-width: 640px) { .lead1, .cards { gap: 40px 20px; } .cards { grid-template-columns: 1fr 1fr; } .cards .t, .lead1 .card + .card .t { font-size: 15px; } }

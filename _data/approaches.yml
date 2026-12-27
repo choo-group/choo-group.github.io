@@ -12,9 +12,9 @@
   - title: 'Unstructured moving least squares material point methods: a stable kernel approach with continuous gradient reconstruction on general unstructured tessellations'
     venue: Computational Mechanics, 2025
     link: https://doi.org/10.1007/s00466-024-02524-x
-  - title: Phase-field modeling of geologic fractures
-    venue: Frontiers in Built Environment, 2024
-    link: https://doi.org/10.3389/fbuil.2024.1378966
+  - title: Double-phase-field formulation for mixed-mode fracture in rocks
+    venue: Computer Methods in Applied Mechanics and Engineering, 2021
+    link: https://doi.org/10.1016/j.cma.2020.113655
 - id: learning
   title: Machine Learning & AI
   text: 'Most of the ground is out of sight, and measurements sample only a small part of it. We combine machine learning with physics-based simulation to infer its hidden properties through inverse analysis, quantify the remaining uncertainty, and inform engineering decisions. Our tools include differentiable simulators that learn from measurements, interpretable data-driven models, and AI agents that assist with calibration and analysis.'
@@ -25,15 +25,9 @@
   - title: An agentic-AI calibrate–diagnose–suggest workflow for parameter identification in soil constitutive models
     venue: Computers and Geotechnics, 2027
     link: https://doi.org/10.1016/j.compgeo.2026.108851
-  - title: Automating structural reliability analysis with a multi-agent large language model framework
-    venue: arXiv, 2026
-    link: https://arxiv.org/abs/2607.16580
   - title: 'GeoWarp: An automatically differentiable and GPU-accelerated implicit MPM framework for geomechanics based on NVIDIA Warp'
     venue: Advances in Engineering Software, 2026
     link: https://doi.org/10.1016/j.advengsoft.2025.104072
-  - title: Deep operator network for surrogate modeling of poroelasticity with random permeability fields
-    venue: arXiv, 2025
-    link: https://arxiv.org/abs/2509.11966
   - title: Data-driven discovery of interpretable water retention model for deformable porous media
     venue: Acta Geotechnica, 2024
     link: https://doi.org/10.1007/s11440-024-02322-y
