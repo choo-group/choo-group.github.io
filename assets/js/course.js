@@ -1,5 +1,5 @@
-// Moving pictures of a course page. A part whose front matter has `motion:` gets a canvas in place of its still picture.
-// Every picture on the screen moves, each at its own pace; on phones only the one nearest the middle does. A click pauses.
+// Moving pictures of the course pages and of the cards on Teaching. A part or course with `motion:` gets a canvas in place of its still picture.
+// Every picture on the screen moves, each at its own pace; on phones only the one nearest the middle does. A click pauses on a course page.
 // Visitors who prefer reduced motion see the finished state, and a picture plays once when they click it.
 (() => {
   const W = 440, H = 260, NAVY = '#0f0f70', ORANGE = '#f78f1e', PALE = '#8b8bc4', GREY = '#9a9a8c', INK = '#22222e', TAU = 2 * Math.PI;
@@ -93,7 +93,7 @@
   if (window.courseScenes) Object.assign(scenes, window.courseScenes({ NAVY, ORANGE, PALE, GREY, INK, TAU, clamp, ease, line, dot, text, arrow, curve }));
 
   const figures = [];
-  for (const img of document.querySelectorAll('.parts img[data-motion]')) {
+  for (const img of document.querySelectorAll('img[data-motion]')) {
     const scene = scenes[img.dataset.motion]; if (!scene) continue;
     if (scene.start) scene.start();
     const canvas = document.createElement('canvas'), c = canvas.getContext('2d'), f = { canvas, scene, seen: 0, rest: 0, time: scene.length };
@@ -142,5 +142,5 @@
   const wake = () => { if (!frame && !paused && figures.some((f) => f.seen >= 0.3)) frame = requestAnimationFrame(tick); };
   const watch = new IntersectionObserver((list) => { for (const e of list) figures.find((f) => f.canvas === e.target).seen = e.intersectionRatio; if (!frame) last = performance.now(); wake(); }, { threshold: [0, 0.3, 0.6, 1] });
   first(); phone.addEventListener('change', () => { now = null; first(); });
-  for (const f of figures) { watch.observe(f.canvas); f.canvas.addEventListener('click', () => { paused = !paused; last = performance.now(); wake(); }); }
+  for (const f of figures) { watch.observe(f.canvas); if (f.canvas.closest('.parts')) f.canvas.addEventListener('click', () => { paused = !paused; last = performance.now(); wake(); }); }
 })();
