@@ -20,7 +20,7 @@ news_go: All News
 research: Research
 # Top of the Research page: why it matters, then what we do, then the labels under the picture.
 research_lead: Our research reveals how the ground deforms, flows, and fails across scales, and develops new ways to predict it.
-research_sub: The ground supports almost everything we build, yet it is among the hardest engineering materials to predict. Soils and rocks are porous, granular, and often fractured, and they respond to loads, fluids, and heat in complex, coupled ways. We study the mechanics and multiphysics behind this behavior, from microscopic processes to engineering systems. Building on this understanding, we develop new predictive methods that combine simulation, machine learning, and experiments.
+research_sub: The ground supports almost everything we build, yet it is among the hardest engineering materials to predict. Soils and rocks are porous, granular, and often fractured, and they respond to loads, fluids, and heat in complex, coupled ways. We study the mechanics and multiphysics behind this behavior, from microscopic processes to engineering systems. Building on this understanding, we develop new predictive methods combining physics-based simulation, machine learning, and experimental characterization.
 scales:
   - name: Microscale
     text: Grains and pore fluids
