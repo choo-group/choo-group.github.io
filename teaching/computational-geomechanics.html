@@ -48,20 +48,21 @@ parts:
 
 materials:
 - name: Lecture Notes
-  text: The course follows its own lecture notes, which present the mathematical formulations, numerical algorithms, worked examples, and verification procedures used in class and assignments.
+  text: The course follows its own lecture notes, which present the mathematical formulations, numerical algorithms, worked examples, and verification procedures used in class.
 - name: References
   text: R. I. Borja, <em>Plasticity&#58; Modeling &amp; Computation</em>, Springer.<br>T. J. R. Hughes, <em>The Finite Element Method&#58; Linear Static and Dynamic Finite Element Analysis</em>, Dover.<br>J. C. Simo and T. J. R. Hughes, <em>Computational Inelasticity</em>, Springer.<br>Optional, for further depth on finite element methods and computational plasticity.
 
 weights:
-- [Exams, 45, "Three written exams, one at the end of each part"]
-- [Programming Assignments, 55, "Including the final project"]
+- [Midterm 1, 30]
+- [Midterm 2, 30]
+- [Final Project, 30, "A finite element code for coupled poromechanics"]
+- [Attitude, 10]
 assessment_note: The schedule, topics, and assessment weights may be adjusted during the semester. Any changes will be announced in class.
 
 policies:
-- name: Programming Assignments
+- name: Final Project
   text:
-  - The assignments progressively extend an individual finite element code throughout the semester. Each one requires implementation, prediction, and verification against analytical or benchmark results.
-  - The final assignment is a project that combines the coupled displacement–pressure solver with an elastoplastic model. It includes an individual code defense.
+  - The final project is a working finite element code that combines the mixed formulation of Part 3 with a constitutive model of Part 2. The code is submitted with a report that verifies it against benchmark problems.
   - AI coding assistants may be used, but each student remains responsible for understanding and explaining the submitted code.
 - name: Grading
   text:
@@ -69,7 +70,6 @@ policies:
 - name: Exams
   text:
   - A missed exam receives a score of zero. No make-up exams are offered, without exception.
-  - The exams are completed by hand and assess the understanding of the mathematical formulations and numerical methods developed in class.
   - All exams are closed-book and closed-notes unless otherwise announced. Communication with other students and unauthorized materials, including phones and smart devices, are not permitted during exams.
 - name: Academic Integrity
   text:
