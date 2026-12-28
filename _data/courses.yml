@@ -34,8 +34,8 @@
     level: Graduate
     when: Fall
     image: /assets/img/teaching/computational-geomechanics.webp
-    motion: mesh
-    alt: Vertical stress under a strip load, computed on a mesh
+    motion: plastic
+    alt: A finite element mesh under compression, where plastic strain spreads, with the stress and strain of one element
     short: "Computational methods for the mechanics and multiphysics of geomaterials: constitutive modeling and poromechanics."
     text: 'This course introduces computational methods for analyzing the mechanics and multiphysics of granular and porous materials with particular focus on geomaterials. It is organized into two components: constitutive modeling and poromechanics. The constitutive modeling component covers elastoplastic models for geomaterials, including J2 plasticity, Mohr–Coulomb plasticity, and critical state plasticity, together with stress-point integration algorithms for incorporation into nonlinear finite element analysis. The poromechanics component introduces the governing equations for coupled fluid flow and solid deformation in porous media based on continuum mechanics and their numerical solution using mixed finite element methods.'
 - group: Past Courses
