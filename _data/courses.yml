@@ -26,7 +26,7 @@
     when: Spring
     image: /assets/img/teaching/advanced-soil-mechanics.webp
     motion: dilatancy
-    alt: Dense and loose grains under shear. The dense sample swells, the loose one shrinks, and both reach the same critical state.
+    alt: Dense and loose grains under shear. The dense sample swells and its stress passes a peak, the loose one shrinks and hardens, and both approach the same critical state.
     short: "Strength, deformation, and seepage of soils in three dimensions, with critical state soil mechanics as the framework."
     text: This course provides a graduate-level treatment of soil mechanics, focusing on strength, deformation, and seepage. It begins with three-dimensional stress and strain, highlighting stress invariants and stress paths widely used in soil mechanics. The course then discusses the strength and stiffness characteristics of soils and their dependence on soil state. Critical state soil mechanics is introduced as a modern framework for describing state-dependent soil behavior and as a foundation for advanced constitutive modeling. Finally, the course covers three-dimensional seepage through generalized forms of Darcy’s law and governing equations, as well as key aspects of unsaturated soil mechanics, including matric suction, water retention behavior, and relative permeability.
   - title: Computational Geomechanics
