@@ -1,0 +1,80 @@
+---
+layout: course
+title: Computational Geomechanics
+nav: /teaching
+permalink: /teaching/computational-geomechanics.html
+description: Graduate course at Seoul National University on finite element methods, computational plasticity and coupled poromechanics for geomaterials.
+
+# Change these every year. An empty line shows "To be announced"; "teaching_assistant: false" hides the assistant.
+semester: Fall 2026
+class_time: Tue &amp; Thu, 14:00–15:15
+classroom: Building 35, Room 432
+teaching_assistant: false
+prerequisite: Advanced Soil Mechanics
+
+intro: This course introduces computational methods for analyzing the mechanics and multiphysics of granular and porous materials, with a particular focus on geomaterials.
+text: The course first establishes the finite element framework needed for nonlinear solid mechanics and then develops two main components, constitutive modeling and poromechanics. The first covers plasticity models for geomaterials and their stress-point integration. The second develops finite element methods for fluid flow in porous media, coupled fluid flow and solid deformation, and unsaturated poromechanics.
+
+# Moving pictures (`motion:`) are drawn by assets/js/<scenes>.js.
+scenes: course-ground
+parts:
+- name: Fundamentals
+  image: /assets/img/courses/mesh.webp
+  motion: mesh
+  caption: Stress under a strip load, on finer and finer meshes
+  topics:
+  - "Overview of Computational Geomechanics"
+  - "Linear FEM in One Dimension"
+  - "Linear FEM in Multiple Dimensions"
+  - "Nonlinear FEM"
+- name: Plasticity Computation
+  image: /assets/img/courses/camclay.webp
+  motion: camclay
+  caption: An elastic prediction returns to the yield surface
+  topics:
+  - "One-Dimensional Elastoplasticity"
+  - "J2 Plasticity"
+  - "Two-Invariant Plasticity"
+  - "Three-Invariant Plasticity"
+  - "Plasticity with Nonlinear Elasticity"
+- name: FEM for Coupled Problems
+  image: /assets/img/courses/mandel.webp
+  motion: mandel
+  caption: Under load, the pore pressure first rises, then drains
+  topics:
+  - "FEM for Fluid Flow in Porous Media"
+  - "FEM for Coupled Poromechanics"
+  - "FEM for Unsaturated Poromechanics"
+
+materials:
+- name: Lecture Notes
+  text: The course follows its own lecture notes, which present the mathematical formulations, numerical algorithms, worked examples, and verification procedures used in class and assignments.
+- name: References
+  text: R. I. Borja, <em>Plasticity&#58; Modeling &amp; Computation</em>, Springer.<br>T. J. R. Hughes, <em>The Finite Element Method&#58; Linear Static and Dynamic Finite Element Analysis</em>, Dover.<br>J. C. Simo and T. J. R. Hughes, <em>Computational Inelasticity</em>, Springer.<br>Optional, for further depth on finite element methods and computational plasticity.
+
+weights:
+- [Exams, 45, "Three written exams, one at the end of each part"]
+- [Programming Assignments, 55, "Including the final project"]
+assessment_note: The schedule, topics, and assessment weights may be adjusted during the semester. Any changes will be announced in class.
+
+policies:
+- name: Programming Assignments
+  text:
+  - The assignments progressively extend an individual finite element code throughout the semester. Each one requires implementation, prediction, and verification against analytical or benchmark results.
+  - The final assignment is a project that combines the coupled displacement–pressure solver with an elastoplastic model. It includes an individual code defense.
+  - AI coding assistants may be used, but each student remains responsible for understanding and explaining the submitted code.
+- name: Grading
+  text:
+  - Final grades reflect both the level of mastery shown by the total score and the overall ranking in the class. There are no fixed score thresholds. Grade boundaries are drawn at clear gaps in the distribution of total scores.
+- name: Exams
+  text:
+  - A missed exam receives a score of zero. No make-up exams are offered, without exception.
+  - The exams are completed by hand and assess the understanding of the mathematical formulations and numerical methods developed in class.
+  - All exams are closed-book and closed-notes unless otherwise announced. Communication with other students and unauthorized materials, including phones and smart devices, are not permitted during exams.
+- name: Academic Integrity
+  text:
+  - Each student must submit their own work independently. Suspected violations are reported to the university in accordance with SNU’s academic integrity policy.
+- name: Accommodations
+  text:
+  - Students who need academic accommodations can receive support such as extended testing periods, alternate testing methods, and note-taking assistance. Please contact the instructor or the Support Center for Students with Disabilities (02-880-8787) as early as possible.
+---
