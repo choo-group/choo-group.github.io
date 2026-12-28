@@ -1,6 +1,5 @@
 // Moving pictures of a course page. A part whose front matter has `motion:` gets a canvas in place of its still picture.
-// Only one picture moves at a time; the others rest in their finished state. On wide screens they take turns from left to right.
-// Where they stand below each other, the one nearest the middle of the screen moves at once and repeats. A click pauses.
+// Every picture on the screen moves, each at its own pace; on phones only the one nearest the middle does. A click pauses.
 // Visitors who prefer reduced motion see the finished state, and a picture plays once when they click it.
 (() => {
   const W = 440, H = 260, NAVY = '#0f0f70', ORANGE = '#f78f1e', PALE = '#8b8bc4', GREY = '#9a9a8c', INK = '#22222e', TAU = 2 * Math.PI;
@@ -8,11 +7,12 @@
 
   // The damped vibration x'' + 0.2 x' + x = 0, x(0) = 1, x'(0) = 0, in closed form.
   const Z = 0.1, WD = Math.sqrt(1 - Z * Z), exact = (t) => Math.exp(-Z * t) * (Math.cos(WD * t) + Z / WD * Math.sin(WD * t));
-  // The same vibration computed with the fourth-order Runge–Kutta method and step h, up to t = 12.
-  const rk4 = (h) => {
-    const f = ([x, v]) => [v, -2 * Z * v - x], add = (y, k, s) => [y[0] + s * k[0], y[1] + s * k[1]], out = [[0, 1]];
-    let y = [1, 0];
-    for (let i = 1; i <= Math.round(12 / h); i++) {
+  // A damped pendulum let go from high up, θ'' + 0.2 θ' + sin θ = 0, θ(0) = 2.6, θ'(0) = 0. The equation is nonlinear and has no solution
+  // in closed form, so it is computed with the fourth-order Runge–Kutta method and step h, up to t = 14.
+  const pendulum = (h) => {
+    const f = ([x, v]) => [v, -0.2 * v - Math.sin(x)], add = (y, k, s) => [y[0] + s * k[0], y[1] + s * k[1]], out = [[0, 2.6]];
+    let y = [2.6, 0];
+    for (let i = 1; i <= Math.round(14 / h); i++) {
       const a = f(y), b = f(add(y, a, h / 2)), c = f(add(y, b, h / 2)), d = f(add(y, c, h));
       y = [0, 1].map((j) => y[j] + h / 6 * (a[j] + 2 * b[j] + 2 * c[j] + d[j]));
       out.push([i * h, y[0]]);
@@ -74,20 +74,18 @@
       label('1', 4, 379, 29, 'left'); label('2', 2, 200, 98, 'right');
       c.globalAlpha = 1;
     } },
-    // Part 3: the vibration of Part 1 computed step by step, first with a large step, then with a small one.
-    steps: { length: 7.4, coarse: rk4(1.5), fine: rk4(0.5), draw(c, s, k) {
-      const X = (t) => 30 + 32 * t, Y = (q) => 130 - 100 * q, small = s >= 3.3, pts = small ? this.fine : this.coarse, n = small ? clamp((s - 3.6) / 2.8) * (pts.length - 1) : clamp((s - 0.4) / 2.1) * (pts.length - 1);
-      line(c, [[30, 14], [30, 246]], GREY, 1); line(c, [[14, 130], [428, 130]], GREY, 1);
-      text(c, 'x', 20, 34, { size: 15 * k, italic: true, align: 'right' }); text(c, 't', 428, 136 + 12 * k, { size: 15 * k, italic: true, align: 'right' });
-      line(c, curve((t) => [X(t), Y(exact(t))], 0, 12, 0.05), NAVY);
-      const done = Math.floor(n + 1e-9), go = pts.slice(0, done + 1).map(([t, q]) => [X(t), Y(q)]);
-      if (done < pts.length - 1) { const [a, b] = [pts[done], pts[done + 1]], f = n - done; go.push([X(a[0] + f * (b[0] - a[0])), Y(a[1] + f * (b[1] - a[1]))]); }
-      line(c, go, ORANGE, 1.6); pts.slice(0, done + 1).forEach(([t, q]) => dot(c, X(t), Y(q)));
-      const z = 15 * k; c.font = `${z}px Poppins, Arial, sans-serif`;
-      const left = 428 - c.measureText('Numerical').width, row = (i) => 24 + i * 1.45 * z;
-      line(c, [[left - 34, row(0) - 5], [left - 10, row(0) - 5]], NAVY); text(c, 'Exact', left, row(0), { size: z });
-      line(c, [[left - 34, row(1) - 5], [left - 10, row(1) - 5]], ORANGE, 1.6); dot(c, left - 22, row(1) - 5); text(c, 'Numerical', left, row(1), { size: z });
-      text(c, small ? 'Step 0.5' : 'Step 1.5', left, row(2), { size: z });
+    // Part 3: a large swing, found one step at a time. There is no exact curve to compare with
+    pendulum: { length: 9, pts: pendulum(0.5), draw(c, s, k) {
+      const X = (t) => 212 + 14 * t, Y = (q) => 160 - 40 * q, px = 92, py = 118, L = 78, at = (q) => [px + L * Math.sin(q), py + L * Math.cos(q)];
+      const pts = this.pts, n = clamp((s - 0.5) / 8) * (pts.length - 1), done = Math.floor(n + 1e-9), next = pts[Math.min(done + 1, pts.length - 1)], q = pts[done][1] + (n - done) * (next[1] - pts[done][1]);
+      line(c, [[px, 14], [px, 214]], GREY, 1, [3, 4]);
+      line(c, [[px, py], at(2.6)], '#dcdcec', 2.5); dot(c, ...at(2.6), 13, '#dcdcec');
+      for (let i = Math.max(0, done - 5); i < done; i++) { c.globalAlpha = 0.12 + 0.1 * (i - done + 6); dot(c, ...at(pts[i][1]), 9, PALE); } c.globalAlpha = 1;
+      const [x, y] = at(q); line(c, [[px, py], [x, y]], NAVY, 2.5); dot(c, px, py, 4, NAVY); dot(c, x, y, 13, NAVY); dot(c, x, y);
+      line(c, [[212, 48], [212, 246]], GREY, 1); line(c, [[204, 160], [430, 160]], GREY, 1);
+      text(c, 'θ', 200, 64, { size: 15 * k, italic: true, align: 'right' }); text(c, 't', 430, 166 + 12 * k, { size: 15 * k, italic: true, align: 'right' });
+      text(c, 'θ″ + 0.2 θ′ + sin θ = 0', 430, 28, { size: 15 * k, italic: true, align: 'right' });
+      line(c, pts.slice(0, done + 1).map(([t, v]) => [X(t), Y(v)]), ORANGE, 1.6); pts.slice(0, done + 1).forEach(([t, v]) => dot(c, X(t), Y(v), 3.4));
     } },
   };
 
@@ -98,8 +96,8 @@
   for (const img of document.querySelectorAll('.parts img[data-motion]')) {
     const scene = scenes[img.dataset.motion]; if (!scene) continue;
     if (scene.start) scene.start();
-    const canvas = document.createElement('canvas'), c = canvas.getContext('2d'), f = { canvas, scene, seen: false, time: scene.length };
-    canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', img.closest('figure').querySelector('figcaption').textContent);
+    const canvas = document.createElement('canvas'), c = canvas.getContext('2d'), f = { canvas, scene, seen: 0, rest: 0, time: scene.length };
+    canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', img.alt || img.closest('figure').querySelector('figcaption').textContent);
     f.draw = () => {
       const box = getComputedStyle(canvas), width = canvas.clientWidth - 2 * parseFloat(box.paddingLeft); if (width <= 0) return;
       const px = Math.min(3, devicePixelRatio || 1), w = Math.round(width * px), h = Math.round(w * H / W);
@@ -123,29 +121,26 @@
     return;
   }
 
-  let now = null, rest = 0.6, last = 0, frame = 0, paused = false;
-  const stacked = matchMedia('(max-width: 1040px)'), off = (f) => { const b = f.canvas.getBoundingClientRect(); return Math.abs(b.top + b.height / 2 - innerHeight / 2); };
-  const middle = () => figures.filter((f) => f.seen).sort((a, b) => off(a) - off(b))[0] || null;
+  // Phones: the picture nearest the middle of the screen plays and repeats. Wider windows: every picture on screen plays at its own
+  // easy pace, starting a little after its neighbor, and rests in its final state before it repeats.
+  const phone = matchMedia('(max-width: 640px)'), HOLD = 3, PACE = 0.8, off = (f) => { const b = f.canvas.getBoundingClientRect(); return Math.abs(b.top + b.height / 2 - innerHeight / 2); };
+  const finish = (f) => { f.time = f.scene.length; f.draw(); }, middle = () => figures.filter((f) => f.seen >= 0.6).sort((a, b) => off(a) - off(b))[0] || null;
+  const play = (f, dt, pace, hold) => {
+    if (f.rest > 0) { if ((f.rest -= dt) <= 0) f.time = 0; return; }
+    f.time += dt * pace; if (f.time >= f.scene.length) { f.time = f.scene.length; f.rest = hold; } f.draw();
+  };
+  let now = null, last = 0, frame = 0, paused = false;
+  const first = () => figures.forEach((f, i) => { finish(f); f.rest = 0.4 + 0.7 * (i % 3); });
   const tick = (ms) => {
-    frame = 0;
-    if (stacked.matches) {   // hand over as soon as another picture reaches the middle
-      const f = middle();
-      if (f && f !== (now || f1)) { if (now) { now.time = now.scene.length; now.draw(); } now = f; now.time = 0; }
-    }
-    const dt = Math.min(0.05, (ms - last) / 1000); last = ms;
-    if (now && !now.seen) { now.time = now.scene.length; now.draw(); now = null; rest = 0.3; }
-    if (now) {
-      now.time += dt;
-      if (now.time >= now.scene.length) { now.time = now.scene.length; f1 = now; now = null; rest = stacked.matches ? 1.5 : figures.filter((f) => f.seen).length > 1 ? 1 : 2.5; }
-      (now || f1).draw();
-    } else if ((rest -= dt) <= 0) {
-      const next = figures.indexOf(f1) + 1, order = [...figures.slice(next), ...figures.slice(0, next)];
-      now = stacked.matches ? middle() : order.find((f) => f.seen) || null; if (now) now.time = 0;
-    }
+    frame = 0; const dt = Math.min(0.05, Math.max(0, ms - last) / 1000); last = ms;
+    if (phone.matches) {   // hand over as soon as another picture reaches the middle
+      const f = middle(); if (f !== now) { if (now) finish(now); now = f; if (f) { f.time = 0; f.rest = 0; } }
+      if (now) play(now, dt, 1, 1.5);
+    } else for (const f of figures) if (f.seen >= 0.3) play(f, dt, PACE, HOLD);
     wake();
   };
-  let f1 = null;
-  const wake = () => { if (!frame && !paused && figures.some((f) => f.seen)) frame = requestAnimationFrame(tick); };
-  const watch = new IntersectionObserver((list) => { for (const e of list) figures.find((f) => f.canvas === e.target).seen = e.intersectionRatio >= 0.6; last = performance.now(); wake(); }, { threshold: [0, 0.6, 1] });
+  const wake = () => { if (!frame && !paused && figures.some((f) => f.seen >= 0.3)) frame = requestAnimationFrame(tick); };
+  const watch = new IntersectionObserver((list) => { for (const e of list) figures.find((f) => f.canvas === e.target).seen = e.intersectionRatio; if (!frame) last = performance.now(); wake(); }, { threshold: [0, 0.3, 0.6, 1] });
+  first(); phone.addEventListener('change', () => { now = null; first(); });
   for (const f of figures) { watch.observe(f.canvas); f.canvas.addEventListener('click', () => { paused = !paused; last = performance.now(); wake(); }); }
 })();
