@@ -52,27 +52,23 @@
       line(c, [[m + 32, y], [X(t) - 5, y]], ORANGE, 1.2, [3, 4]); dot(c, m, y); dot(c, X(t), y, 5.5);
       text(c, 'x″ + 0.2 x′ + x = 0', 430, 48, { size: 16 * k, italic: true, align: 'right' });
     } },
-    // Part 2: the matrix A = [3 1; 1 3] acts on the plane. Vectors turn, its eigenvectors only stretch, by 4 and by 2.
-    eigen: { length: 5.6, draw(c, s, k) {
-      const e = ease((s - 0.7) / 3), cx = 270, cy = 130, S = 35, r = Math.SQRT1_2, M = [[1 + 2 * e, e], [e, 1 + 2 * e]];
-      const at = ([x, y]) => [cx + S * x, cy - S * y], to = ([x, y]) => at([M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y]), round = (f) => curve((a) => f([Math.cos(a), Math.sin(a)]), 0, TAU, TAU / 120);
-      line(c, [[cx, 8], [cx, 252]], GREY, 1); line(c, [[110, cy], [430, cy]], GREY, 1);
-      line(c, round(at), NAVY, 1.4, [4, 4]); line(c, round(to), NAVY);
-      for (const v of [[1, 0], [0, 1], [-1, 0], [0, -1]]) arrow(c, cx, cy, ...to(v), PALE, 2);
-      for (const v of [[r, r], [-r, r]]) arrow(c, cx, cy, ...to(v), ORANGE, 3.2);
+    // Part 2: the matrix A = [2 1; 1 2] maps the whole plane. The grid and its vectors move together; at the end the two directions that did not turn show in orange.
+    linear: { length: 6.2, draw(c, s, k) {
+      const e = ease((s - 0.7) / 3.2), cx = 300, cy = 130, S = 19.5, M = [[1 + e, e], [e, 1 + e]];
+      const at = ([x, y]) => [cx + S * x, cy - S * y], to = ([x, y]) => at([M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y]), box = [[-2, -2], [2, -2], [2, 2], [-2, 2], [-2, -2]];
+      line(c, [[cx, 6], [cx, 254]], GREY, 1); line(c, [[172, cy], [428, cy]], GREY, 1);
+      c.beginPath(); box.forEach((v, i) => (i ? c.lineTo(...to(v)) : c.moveTo(...to(v)))); c.fillStyle = 'rgba(139, 139, 196, .16)'; c.fill();
+      for (let i = -1.5; i < 2; i += 0.5) { line(c, [to([i, -2]), to([i, 2])], PALE, 1); line(c, [to([-2, i]), to([2, i])], PALE, 1); }
+      line(c, box.map(at), NAVY, 1.2, [4, 4]); line(c, box.map(to), NAVY, 2);
+      for (const v of [[2, 0], [0, 2], [-2, 0], [0, -2]]) arrow(c, cx, cy, ...to(v), NAVY, 2.2);
+      c.globalAlpha = ease((s - 4.2) / 0.8);
+      for (const v of [[2, 2], [-2, 2]]) arrow(c, cx, cy, ...to(v), ORANGE, 3.2);
+      c.globalAlpha = 1;
       // Matrix
       const z = 15 * k, x = 14, mid = 34 + 6 * k, w = text(c, 'A =', x, mid + 0.35 * z, { size: z, italic: true }), l = x + w + 8, n = 2.2 * z, h = 1.25 * z;
-      for (const [q, i, j] of [['3', 0, 0], ['1', 1, 0], ['1', 0, 1], ['3', 1, 1]]) text(c, q, l + n * (0.5 + 1.0 * i) * 0.9 + 2, mid + (j ? 0.95 : -0.25) * z, { size: z, align: 'center' });
+      for (const [q, i, j] of [['2', 0, 0], ['1', 1, 0], ['1', 0, 1], ['2', 1, 1]]) text(c, q, l + n * (0.5 + 1.0 * i) * 0.9 + 2, mid + (j ? 0.95 : -0.25) * z, { size: z, align: 'center' });
       const right = l + 1.8 * n + 4;
       line(c, [[l + 5, mid - h], [l, mid - h], [l, mid + h], [l + 5, mid + h]], INK, 1.3); line(c, [[right - 5, mid - h], [right, mid - h], [right, mid + h], [right - 5, mid + h]], INK, 1.3);
-      // Eigenvalues appear with the stretch
-      c.globalAlpha = ease((s - 3) / 0.7);
-      const label = (sub, val, px, py, align) => {
-        c.font = `${z}px Poppins, Arial, sans-serif`; const rest = ` = ${val}`, a = c.measureText('λ').width, b = 0.5 * z, left = align === 'right' ? px - a - b - c.measureText(rest).width : px;
-        text(c, 'λ', left, py, { size: z }); text(c, sub, left + a, py + 0.25 * z, { size: 0.7 * z }); text(c, rest, left + a + b, py, { size: z });
-      };
-      label('1', 4, 379, 29, 'left'); label('2', 2, 200, 98, 'right');
-      c.globalAlpha = 1;
     } },
     // Part 3: a large swing, found one step at a time. There is no exact curve to compare with
     pendulum: { length: 9, pts: pendulum(0.5), draw(c, s, k) {
