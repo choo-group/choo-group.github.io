@@ -258,10 +258,15 @@ window.courseScenes = ({ NAVY, ORANGE, PALE, GREY, INK, TAU, clamp, ease, line, 
 
   // Dilatancy: the same grains packed densely and loosely, sheared under a constant vertical stress (discrete element method, course-grains.js).
   // The dense sample contracts slightly and then swells, and its stress passes a peak; the loose one shrinks and hardens. Both approach the same state.
+  // The curves are idealized: smooth, with the start and the end of the computed samples, a peak of 0.72 and a critical ratio of 0.42. The stress ratio
+  // is the critical one plus the rate of dilation (Taylor), so that the peak lies where the sample swells fastest.
   const dilatancy = { length: 9, start() {
     const g = this.g = window.courseGrains, raw = (t) => Uint8Array.from(atob(t), (q) => q.charCodeAt(0)).buffer, area = (h) => (g.width * h - g.solid) / g.solid;
-    this.runs = g.runs.map((r) => ({ height: r.height, e: r.height.map(area), stress: r.stress, scale: r.scale, start: new Uint16Array(raw(r.start)), move: new Int8Array(raw(r.move)) }));
-    this.end = this.runs.reduce((v, r) => v + r.e.slice(-8).reduce((a, b) => a + b, 0) / 16, 0);
+    this.runs = g.runs.map((r) => ({ height: r.height, scale: r.scale, start: new Uint16Array(raw(r.start)), move: new Int8Array(raw(r.move)) }));
+    const M = 0.42, first = this.runs.map((r) => area(r.height[0])), end = this.end = this.runs.reduce((v, r) => v + r.height.slice(-8).reduce((a, h) => a + area(h), 0) / 16, 0), total = first.map((e) => (end - e) / (1 + e));
+    const a = 0.135, b = 0.055, C = (total[0] + M * b) / (a - b), D = C + M, c = -total[1] / M, x = (t) => 1 - Math.exp(-t), laws = [
+      (y) => [M + C * Math.exp(-y / a) - D * Math.exp(-y / b), first[0] + (1 + first[0]) * (C * a * x(y / a) - D * b * x(y / b))], (y) => [M * x(y / c), first[1] - (1 + first[1]) * M * c * x(y / c)]];
+    this.runs.forEach((r, n) => { const p = range(101).map((i) => laws[n](g.shear * i / 100)); r.stress = p.map((v) => v[0]); r.e = p.map((v) => v[1]); });
   }, draw(c, s, k) {
     const g = this.g, m = clamp((s - 0.7) / 7.6), S = 7.6, W = g.width, left = 10, at = (list) => { const v = m * (list.length - 1), i = Math.min(list.length - 2, Math.floor(v)); return list[i] + (list[i + 1] - list[i]) * (v - i); };
     const look = [[NAVY, '#cfcfe8', '#8b8bc4', NAVY], ['#c8690a', '#fbdcb3', '#f5a64c', '#b45f06']];
@@ -281,10 +286,11 @@ window.courseScenes = ({ NAVY, ORANGE, PALE, GREY, INK, TAU, clamp, ease, line, 
     });
     // Shear stress and void ratio against the same shear strain, each level with the lower plate beside it
     const X = (q) => 240 + 186 * q, T = (v) => 121.5 - 120 * v, Y = (e) => 255.5 - 400 * (e - 0.17), l = this.runs[0].e.length - 1;
-    for (const [y0, y1] of [[20, 121.5], [152, 255.5]]) line(c, [[X(0), y0], [X(0), y1], [430, y1]], GREY, 1);
-    line(c, [[X(0), Y(this.end)], [X(1), Y(this.end)]], GREY, 1, [4, 4]); text(c, 'Critical state', X(1), Y(this.end) - 14, { size: 13 * k, align: 'right' });
-    text(c, 'τ', 230, 31, { size: 15 * k, italic: true, align: 'right' }); text(c, 'e', 230, 163, { size: 15 * k, italic: true, align: 'right' });
-    for (const y of [114, 248]) text(c, 'γ', 434, y, { size: 15 * k, italic: true, align: 'right' });
+    for (const [y0, y1, q, label] of [[24, 121.5, T(0.42), 'Shear stress'], [156, 255.5, Y(this.end), 'Void ratio']]) {
+      line(c, [[X(0), y0], [X(0), y1], [430, y1]], GREY, 1); line(c, [[X(0), q], [X(1), q]], GREY, 1, [4, 4]);
+      text(c, label, X(0), y0 - 7, { size: 13 * k }); text(c, 'Shear strain', 430, y1 - 7, { size: 13 * k, align: 'right' });
+    }
+    text(c, 'Critical state', X(1), Y(this.end) - 13, { size: 13 * k, align: 'right' });
     for (const [key, V] of [['stress', T], ['e', Y]]) this.runs.forEach((r, n) => {
       const p = []; for (let i = 0; i <= Math.floor(m * l); i++) p.push([X(i / l), V(r[key][i])]); const q = [X(m), V(at(r[key]))]; line(c, [...p, q], look[n][0], 2.4); dot(c, ...q, 4.5, look[n][0]);
     });
