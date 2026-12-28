@@ -218,8 +218,8 @@ window.courseScenes = ({ NAVY, ORANGE, PALE, GREY, INK, TAU, clamp, ease, line, 
     if (m > 0) arrow(c, cx, top - 40, cx, top - 11, NAVY, 4);
     text(c, 'Plastic strain', 12, 20, { size: 14 * k, color: '#b45f06' });
     // Stress and strain of the marked element
-    const X = (e) => 238 + 182 * e / EP.e[n], Y = (q) => 228 - 0.58 * q, p = [X(mix(EP.e[i], EP.e[i + 1])), Y(mix(EP.q[i], EP.q[i + 1]))], path = [...range(i + 1).map((j) => [X(EP.e[j]), Y(EP.q[j])]), p], y = EP.first;
-    line(c, [[238, 44], [238, 228], [430, 228]], GREY, 1); text(c, 'Stress', 238, 34, { size: 14 * k }); text(c, 'Strain', 430, 233 + 13 * k, { size: 14 * k, align: 'right' });
+    const X = (e) => 238 + 182 * e / EP.e[n], Y = (q) => bottom - 0.63 * q, p = [X(mix(EP.e[i], EP.e[i + 1])), Y(mix(EP.q[i], EP.q[i + 1]))], path = [...range(i + 1).map((j) => [X(EP.e[j]), Y(EP.q[j])]), p], y = EP.first;
+    line(c, [[238, 44], [238, bottom], [430, bottom]], GREY, 1); text(c, 'Stress', 238, 34, { size: 14 * k }); text(c, 'Strain', 430, bottom - 8, { size: 14 * k, align: 'right' });
     const mark = [at(1, 1, 2, 3), at(1, 1, 3, 4)], from = [(mark[0][0] + mark[1][0]) / 2, (mark[0][1] + mark[1][1]) / 2]; line(c, [from, p], NAVY, 1.1, [3, 4]);
     cell(1, 1, 2, 3); c.strokeStyle = NAVY; c.lineWidth = 2.4; c.stroke();
     line(c, path.slice(0, y + 1), NAVY); if (path.length > y + 1) line(c, path.slice(y), ORANGE); path.slice(0, -1).forEach((q, j) => { if (j % 2 === 0) dot(c, ...q, 2.8, j > y ? ORANGE : NAVY); }); dot(c, ...p, 5.5, i >= y ? ORANGE : NAVY);
