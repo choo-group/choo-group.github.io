@@ -79,7 +79,7 @@ window.courseScenes = ({ NAVY, ORANGE, PALE, GREY, INK, TAU, clamp, ease, line, 
       this.runs.push({ Q, base, f, tau, w });
     }
   }, at(load) { return this.runs.find((r) => r.Q >= load) || this.runs[400]; }, draw(c, s, k) {
-    const top = this.runs[400].Q, load = top * ease((s - 0.1) / 5.2), r = this.at(load), Y = (i) => 62 + 160 * i / 80, sink = load > 0 ? 15 * r.w / this.runs[400].w : 0, x = 104, X = (q) => 246 + 122 * q / top;
+    const top = this.runs[400].Q, load = top * ease((s - 0.1) / 5.2), r = this.at(load), Y = (i) => 62 + 160 * i / 80, sink = load > 0 ? 15 * r.w / this.runs[400].w : 0, x = 104, X = (q) => 246 + 106 * q / top;
     c.fillStyle = SOIL; c.fillRect(14, 62, 196, 197); line(c, [[14, 62], [210, 62]], INK, 1.5);
     if (load > 0) {
       for (let i = 5; i < 80; i += 9) { const l = r.tau[i] * 0.62; if (l > 3) for (const g of [-1, 1]) arrow(c, x + g * 19, Y(i) + l / 2 + 5, x + g * 19, Y(i) - l / 2 - 6, ORANGE, 2); }
@@ -165,7 +165,7 @@ window.courseScenes = ({ NAVY, ORANGE, PALE, GREY, INK, TAU, clamp, ease, line, 
     }
     for (let j = 0; j < i; j++) line(c, arc(this.trials[j]), PALE, 1.3);
     line(c, arc(this.trials[i]), ORANGE, end ? 3 : 2); line(c, G, INK, 1.8);
-    text(c, `${end ? 'Lowest safety factor' : 'Safety factor'}`, 16, 34, { size: 15 * k }); text(c, this.trials[i].F.toFixed(2), 16, 34 + 25 * k, { size: 20 * k, color: end ? '#b45f06' : INK });
+    text(c, `${end ? 'Lowest factor of safety' : 'Factor of safety'}`, 16, 34, { size: 15 * k }); text(c, this.trials[i].F.toFixed(2), 16, 34 + 25 * k, { size: 20 * k, color: end ? '#b45f06' : INK });
   } };
 
   // A strip load on an elastic layer in plane strain (ν = 0.3), solved with four-node finite elements on three meshes.

@@ -21,7 +21,7 @@ parts:
 - name: Fundamentals
   image: /assets/img/courses/mesh.webp
   motion: mesh
-  caption: The computed stress converges as the mesh is refined
+  caption: The solution converges as the mesh is refined
   topics:
   - "Overview of Computational Geomechanics"
   - "Linear FEM in One Dimension"
@@ -30,7 +30,7 @@ parts:
 - name: Plasticity Computation
   image: /assets/img/courses/camclay.webp
   motion: camclay
-  caption: The yield surface grows with hardening, and the stress returns to it at every step
+  caption: Each step returns the stress to a yield surface that grows with hardening
   topics:
   - "One-Dimensional Elastoplasticity"
   - "J2 Plasticity"
@@ -40,7 +40,7 @@ parts:
 - name: FEM for Coupled Problems
   image: /assets/img/courses/mandel.webp
   motion: mandel
-  caption: Flow and deformation are coupled, so the pore pressure rises before it drains
+  caption: Coupling makes the pore pressure rise before it dissipates
   topics:
   - "FEM for Fluid Flow in Porous Media"
   - "FEM for Coupled Poromechanics"
