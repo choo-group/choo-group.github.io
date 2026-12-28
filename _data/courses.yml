@@ -40,9 +40,6 @@
     text: 'This course introduces computational methods for analyzing the mechanics and multiphysics of granular and porous materials with particular focus on geomaterials. It is organized into two components: constitutive modeling and poromechanics. The constitutive modeling component covers elastoplastic models for geomaterials, including J2 plasticity, Mohr–Coulomb plasticity, and critical state plasticity, together with stress-point integration algorithms for incorporation into nonlinear finite element analysis. The poromechanics component introduces the governing equations for coupled fluid flow and solid deformation in porous media based on continuum mechanics and their numerical solution using mixed finite element methods.'
 - group: Past Courses
   courses:
-  - title: Introduction to Computational Mechanics
-    level: Seoul National University
-    when: Summer 2021
   - title: Geomechanics Modeling and Simulation
     level: KAIST
     when: Spring 2022, Fall 2023
@@ -55,6 +52,9 @@
   - title: Numerical Methods for Civil and Environmental Engineers
     level: KAIST
     when: Fall 2022, Spring 2024, 2025
+  - title: Introduction to Computational Mechanics
+    level: Seoul National University
+    when: Summer 2021
   - title: Computational Geomechanics
     level: The University of Hong Kong
     when: Spring 2019–2021
