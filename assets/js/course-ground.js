@@ -196,11 +196,11 @@ window.courseScenes = ({ NAVY, ORANGE, PALE, GREY, INK, TAU, clamp, ease, line, 
     text(c, `${r.nx * r.ny} elements`, 424, 26, { size: 15 * k, align: 'right' });
   } };
 
-  // Modified Cam-Clay under compression and shear at a constant ratio, integrated implicitly in seven strain steps: M = 1.2, λ* = 0.12, κ* = 0.04,
-  // G = 1 MPa, strain steps of 0.9% in volume and 1.2% in shear, from an isotropic, normally consolidated state at 60 kPa. p follows the logarithmic elastic law.
-  const camclay = { length: 8.2, start() {
-    const M = 1.2, lam = 0.12, kap = 0.04, G = 1000, dv = 0.009, ds = 0.012; let p = 60, q = 0, pc = 60; this.M = M; this.steps = [];
-    for (let n = 0; n < 7; n++) {
+  // Modified Cam-Clay under compression and shear at a constant ratio, integrated implicitly in five strain steps: M = 1.2, λ* = 0.12, κ* = 0.04,
+  // G = 1 MPa, strain steps of 1.26% in volume and 1.68% in shear, from an isotropic, normally consolidated state at 60 kPa. p follows the logarithmic elastic law.
+  const camclay = { length: 9.6, start() {
+    const M = 1.2, lam = 0.12, kap = 0.04, G = 1000, dv = 0.0126, ds = 0.0168; let p = 60, q = 0, pc = 60; this.M = M; this.steps = [];
+    for (let n = 0; n < 5; n++) {
       const pt = p * Math.exp(dv / kap), qt = q + 3 * G * ds;
       const state = (dl) => {   // stress for a plastic multiplier dl, with the volumetric equation solved by bisection
         let lo = -0.05, hi = 0.05; const g = (v) => { const pn = pt * Math.exp(-v / kap), c = pc * Math.exp(v / (lam - kap)); return v - dl * (2 * pn - c); };
@@ -211,15 +211,18 @@ window.courseScenes = ({ NAVY, ORANGE, PALE, GREY, INK, TAU, clamp, ease, line, 
       const r = state(lo); this.steps.push({ from: [p, q], trial: [pt, qt], to: [r[0], r[1]], pc0: pc, pc: r[2] }); [p, q, pc] = r;
     }
   }, draw(c, s, k) {
-    const X = (p) => 34 + 1.72 * p, Y = (q) => 236 - 1.72 * q, n = clamp((s - 0.5) / 7) * 7, i = Math.min(6, Math.floor(n)), f = Math.min(1, n - i), a = this.steps[i], mix = (u, v, t) => u.map((x, j) => x + (v[j] - x) * t), P = ([p, q]) => [X(p), Y(q)];
-    const predict = ease(f / 0.35), back = ease((f - 0.45) / 0.4), pc = a.pc0 + (a.pc - a.pc0) * back, cap = (h) => curve((t) => [X(h / 2 * (1 - Math.cos(t))), Y(this.M * h / 2 * Math.sin(t))], 0, Math.PI, 0.05);
-    shape(c, cap(pc), '#dcdcec'); for (let j = 0; j <= i; j++) line(c, cap(this.steps[j].pc0), PALE, 1); line(c, cap(pc), NAVY);
+    // In each step the stress first moves elastically past the yield surface; then it comes back while the surface grows out to meet it
+    const X = (p) => 34 + 1.72 * p, Y = (q) => 236 - 1.72 * q, n = clamp((s - 0.5) / 8.5) * 5, i = Math.min(4, Math.floor(n)), f = Math.min(1, n - i), a = this.steps[i], mix = (u, v, t) => u.map((x, j) => x + (v[j] - x) * t), P = ([p, q]) => [X(p), Y(q)];
+    const predict = ease(f / 0.3), back = ease((f - 0.4) / 0.4), pc = a.pc0 + (a.pc - a.pc0) * back, cap = (h) => curve((t) => [X(h / 2 * (1 - Math.cos(t))), Y(this.M * h / 2 * Math.sin(t))], 0, Math.PI, 0.05);
+    if (back > 0) shape(c, cap(pc), f < 1 ? '#f8dcb4' : '#dcdcec'); if (f < 1) shape(c, cap(a.pc0), '#dcdcec');
+    for (let j = 0; j <= i; j++) line(c, cap(this.steps[j].pc0), PALE, 1); line(c, cap(pc), NAVY, 2.6);
     line(c, [[X(0), 12], [X(0), Y(0)], [430, Y(0)]], GREY, 1); line(c, [P([0, 0]), P([104, 104 * this.M])], GREY, 1.4, [5, 5]);
     text(c, 'q', 24, 24, { size: 15 * k, italic: true, align: 'right' }); text(c, 'p′', 430, 254, { size: 15 * k, italic: true, align: 'right' });
     text(c, 'Critical state', X(104) + 9, Y(104 * this.M) + 10, { size: 14 * k });
+    if (f > 0 && f < 1) { if (f < 0.4) text(c, 'Elastic predictor', 430, 176, { size: 14 * k, align: 'right' }); else text(c, 'Plastic corrector', 430, 176, { size: 14 * k, align: 'right', color: '#b45f06' }); }
     line(c, [P(this.steps[0].from), ...this.steps.slice(0, i).map((q) => P(q.to))], ORANGE, 2);
     const from = P(a.from), trial = P(mix(a.from, a.trial, predict)), to = P(mix(a.trial, a.to, back));
-    if (predict > 0.25) arrow(c, ...from, ...trial, GREY, 1.8); if (back > 0.3) arrow(c, ...P(a.trial), ...to, ORANGE, 2.6);
+    if (f < 1) { if (predict > 0.25) arrow(c, ...from, ...trial, INK, 1.8); if (back > 0.3) arrow(c, ...P(a.trial), ...to, ORANGE, 2.8); }
     this.steps.slice(0, i).forEach((q) => dot(c, ...P(q.to), 4)); dot(c, ...P(this.steps[0].from), 4); if (back >= 1) { line(c, [from, P(a.to)], ORANGE, 2); dot(c, ...P(a.to), 5); }
   } };
 
