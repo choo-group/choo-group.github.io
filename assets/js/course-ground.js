@@ -1,0 +1,236 @@
+// Moving pictures of the geotechnical courses, drawn by course.js. Everything shown is computed here from the
+// mechanics named above each scene; movements are enlarged so that they can be seen.
+window.courseScenes = ({ NAVY, ORANGE, PALE, GREY, INK, TAU, clamp, ease, line, dot, text, arrow, curve }) => {
+  const SOIL = '#e3dfc2', DARK = '#cfc9a4', PAPER = [244, 243, 227], BLUE = [15, 15, 112];
+  const tone = (v) => { v = clamp(v); return PAPER.map((p, i) => Math.round(p + (BLUE[i] - p) * v)); };   // paper to navy
+  const css = (v) => `rgb(${tone(v)})`;
+  const shape = (c, pts, color) => { c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(...p) : c.moveTo(...p))); c.closePath(); c.fillStyle = color; c.fill(); };
+  const range = (n) => Array.from({ length: n }, (_, i) => i);
+  // A symbol with a subscript, then the rest of the expression
+  const sub = (c, a, b, rest, x, y, z, color = INK) => {
+    const w = text(c, a, x, y, { size: z, italic: true, color }), v = text(c, b, x + w + 1, y + 0.25 * z, { size: 0.7 * z, color });
+    return w + v + 2 + text(c, rest, x + w + v + 2, y, { size: z, color });
+  };
+
+  // Cone resistance of a layered ground. Sand: Jamiolkowski et al. (2003), from relative density and mean effective stress.
+  // Clay: total overburden stress plus 14 times the undrained strength. The cone senses the ground within about 0.4 m.
+  const layers = [[0, 5, 'Sand', 0.45], [5, 12, 'Clay', 0.25], [12, 17, 'Sand', 0.7], [17, 20.5, 'Clay', 0.7]];
+  const cone = { length: 7, start() {
+    const raw = (z) => {
+      const total = 18 * z, eff = Math.max(4, total - 9.81 * Math.max(0, z - 1)), [, , kind, v] = layers.find((l) => z < l[1]) || layers[3];
+      if (kind === 'Clay') return (total + 14 * v * eff) / 1000;
+      return 2.494 * Math.pow(eff * 0.64 / 100, 0.46) * Math.exp(2.96 * v) * (1 + 0.05 * Math.sin(9 * z) + 0.04 * Math.sin(23 * z + 1));
+    };
+    this.q = curve((z) => { let a = 0, b = 0; for (let d = -1.2; d <= 1.2; d += 0.1) if (z + d >= 0) { const w = Math.exp(-Math.abs(d) / 0.4); a += w * raw(z + d); b += w; } return [z, a / b]; }, 0, 19, 0.1);
+  }, draw(c, s, k) {
+    const Y = (z) => 26 + 11 * z, n = Math.round(ease((s - 0.4) / 5.8) * (this.q.length - 1)), z = this.q[n][0], X = (q) => 246 + 8.6 * q, x = 112;
+    for (const [a, b, kind] of layers) { c.fillStyle = kind === 'Sand' ? SOIL : DARK; c.fillRect(14, Y(a), 196, Y(b) - Y(a)); text(c, kind, 26, Y((a + b) / 2) + 5, { size: 15 * k }); }
+    line(c, [[14, Y(0)], [210, Y(0)]], INK, 1.5);
+    c.fillStyle = NAVY; c.fillRect(x - 6, 4, 12, Math.max(0, Y(z) - 14)); shape(c, [[x - 6, Y(z) - 10.4], [x + 6, Y(z) - 10.4], [x, Y(z)]], ORANGE);
+    line(c, [[246, Y(0)], [246, Y(20.5)]], GREY, 1); line(c, [[246, Y(0)], [430, Y(0)]], GREY, 1);
+    text(c, 'Cone resistance', 430, 17, { size: 14 * k, align: 'right' });
+    for (const l of layers.slice(0, 3)) line(c, [[214, Y(l[1])], [430, Y(l[1])]], GREY, 0.8, [2, 4]);
+    line(c, this.q.slice(0, n + 1).map(([a, q]) => [X(q), Y(a)]), NAVY); dot(c, X(this.q[n][1]), Y(z), 5);
+  } };
+
+  // Undrained bearing failure of a strip footing: Prandtl's mechanism, an exact solution with q = (2 + π) su. The wedge under the
+  // footing moves down with it, the fans shear around the footing edges and the outer wedges move up at 45 degrees.
+  const footing = { length: 6.4, draw(c, s, k) {
+    const B = 116, cx = 220, y0 = 108, R = B * Math.SQRT1_2, load = ease((s - 0.4) / 2), d = 15 * ease((s - 2.6) / 3);
+    const at = (x, y) => {   // zone and displacement, x from the middle and y downwards
+      const g = Math.sign(x) || 1, a = Math.abs(x), r = a - B / 2, h = d * Math.SQRT1_2;
+      if (y < B / 2 - a) return [1, 0, d];
+      if (r > 0 && y < r) return y < B - r ? [2, g * h * Math.SQRT1_2, -h * Math.SQRT1_2] : [0, 0, 0];
+      const l = Math.hypot(r, y); return l < R && y > 0 ? [2, g * h * y / l, -h * r / l] : [0, 0, 0];
+    };
+    const outline = (sign) => [...range(25).map((i) => { const t = (0.75 - 0.5 * i / 24) * Math.PI; return [B / 2 + R * Math.cos(t), R * Math.sin(t)]; }), [1.5 * B, 0]].map(([x, y]) => [cx + sign * x, y0 + y]);
+    c.fillStyle = SOIL; c.fillRect(8, y0, 424, 146);
+    for (const g of [-1, 1]) shape(c, [...outline(g).map(([x, y]) => { const u = at(x - cx - g * 0.6, y - y0 - 0.6); return [x + u[1], y + u[2]]; }), [cx + g * (B / 2 + d / 2), y0 - d / 2], [cx + g * B / 2, y0 + d], [cx, y0 + d]], DARK);
+    const trace = (f, n) => { let run = [], zone = -1; for (let i = 0; i <= n; i++) { const [x, y] = f(i / n), [m, u, v] = at(x, y); if (m !== zone) { if (run.length > 1) line(c, run, GREY, 1); run = []; zone = m; } run.push([cx + x + u, y0 + y + v]); } if (run.length > 1) line(c, run, GREY, 1); };
+    for (let y = 14.5; y < 146; y += 14.5) trace((t) => [-212 + 424 * t, y], 420);
+    for (let x = -203; x < 212; x += 14.5) trace((t) => [x, 0.5 + 145 * t], 145);
+    trace((t) => [-212 + (212 - B / 2) * t, 0.5], 150); trace((t) => [B / 2 + (212 - B / 2) * t, 0.5], 150);
+    c.globalAlpha = ease((s - 2.2) / 0.6);
+    for (const g of [-1, 1]) { line(c, outline(g), ORANGE, 2); line(c, [[cx, y0 + B / 2], [cx + g * B / 2, y0 + d]], ORANGE, 2); }
+    c.globalAlpha = 1;
+    c.fillStyle = NAVY; c.fillRect(cx - B / 2, y0 + d - 20, B, 20);
+    if (load > 0.05) arrow(c, cx, y0 + d - 26 - 52 * load, cx, y0 + d - 24, NAVY, 4);
+    const z = 16 * k, q = (load * (2 + Math.PI)).toFixed(2), w = sub(c, 'q', '', ` = ${q} `, cx + 74, 40, z); sub(c, 's', 'u', '', cx + 74 + w, 40, z);
+  } };
+
+  // Load transfer of a pile in sand, integrated upwards from the base. L = 20 m, D = 0.6 m, concrete. The shaft friction 0.3 σ'v
+  // is reached at a slip of 5 mm, the base resistance of 4 MPa at a settlement of 10% of the diameter.
+  const pile = { length: 7, start() {
+    const n = 80, dz = 20 / n, per = Math.PI * 0.6, area = Math.PI * 0.09, EA = 3e7 * area; this.runs = [];
+    for (let i = 0; i <= 400; i++) {
+      const tip = 0.06 * Math.pow(i / 400, 3); let w = tip, Q = 4000 * area * tip / (0.02 + tip * 2 / 3); const base = Q, f = [Q], tau = [];
+      for (let j = n - 1; j >= 0; j--) { const t = 0.3 * 9 * (j + 0.5) * dz * Math.min(1, w / 0.005); Q += t * per * dz; w += Q * dz / EA; f.unshift(Q); tau.unshift(t); }
+      this.runs.push({ Q, base, f, tau });
+    }
+  }, at(load) { return this.runs.find((r) => r.Q >= load) || this.runs[400]; }, draw(c, s, k) {
+    const top = this.runs[400].Q, load = top * ease((s - 0.4) / 5.6), r = this.at(load), Y = (i) => 62 + 160 * i / 80, x = 104, X = (q) => 246 + 122 * q / top;
+    c.fillStyle = SOIL; c.fillRect(14, 62, 196, 190); line(c, [[14, 62], [210, 62]], INK, 1.5);
+    if (load > 0) {
+      for (let i = 5; i < 80; i += 9) { const l = r.tau[i] * 0.62; if (l > 3) for (const g of [-1, 1]) arrow(c, x + g * 19, Y(i) + l / 2 + 5, x + g * 19, Y(i) - l / 2 - 6, ORANGE, 2); }
+      const b = 26 * r.base / this.runs[400].base; if (b > 4) for (const q of [-8, 8]) arrow(c, x + q, 226 + b, x + q, 225, ORANGE, 2.4);
+      if (load > 0.04 * top) arrow(c, x, 40 - 32 * load / top, x, 44, NAVY, 4);
+    }
+    c.fillStyle = NAVY; c.fillRect(x - 11, 46, 22, 176);
+    text(c, 'Axial force', 430, 26, { size: 14 * k, align: 'right' });
+    line(c, [[246, 62], [246, 236]], GREY, 1); line(c, [[246, 62], [430, 62]], GREY, 1);
+    for (const q of [0.25, 0.5, 0.75]) if (load > q * top) line(c, this.at(q * top).f.map((v, i) => [X(v), Y(i)]), PALE, 1.4);
+    if (load > 0) {
+      const pts = r.f.map((v, i) => [X(v), Y(i)]); line(c, pts, NAVY); dot(c, ...pts[80], 5);
+      const share = Math.round(100 * r.base / r.Q); text(c, `Shaft ${100 - share}%`, 430, 206, { size: 15 * k, align: 'right' }); text(c, `Base ${share}%`, 430, 206 + 21 * k, { size: 15 * k, align: 'right' });
+    }
+  } };
+
+  // Consolidation of 8 m of soft clay under a fill, drained at the top. Left: vertical flow only (Terzaghi, cv = 2 m²/yr).
+  // Right: also radial flow to drains 1.5 m apart (Barron and Hansbo, equal strain, ch = 3 m²/yr), combined by Carrillo's rule.
+  const drains = { length: 7.4, start() { this.pic = document.createElement('canvas'); this.pic.width = 208; this.pic.height = 70; }, draw(c, s, k) {
+    const t = Math.pow(clamp((s - 0.7) / 5.9), 1.5), Hc = 8, re = 0.5 * 1.13 * 1.5, rw = 0.033, n = re / rw, F = n * n / (n * n - 1) * Math.log(n) - (3 * n * n - 1) / (4 * n * n);
+    const modes = range(60).map((m) => (m + 0.5) * Math.PI), Tv = 2 * t / Hc / Hc, er = Math.exp(-8 * 3 * t / (4 * re * re * F));
+    const Uz = 1 - modes.reduce((a, m) => a + 2 / m / m * Math.exp(-m * m * Tv), 0), U = [t ? Uz : 0, t ? 1 - (1 - Uz) * er : 0];
+    const vertical = (z) => (t ? modes.reduce((a, m) => a + 2 / m * Math.sin(m * z / Hc) * Math.exp(-m * m * Tv), 0) : 1);
+    const radial = (r) => (t ? Math.min(1, (re * re * Math.log(Math.max(r, rw) / rw) - (Math.max(r, rw) ** 2 - rw * rw) / 2) / (re * re * F) * er) : 1);
+    const g = this.pic.getContext('2d'), im = g.createImageData(208, 70), across = range(104).map((i) => radial(Math.abs(((i + 0.5) / 26 % 1) - 0.5) * 1.5 * re / 0.75));
+    for (let j = 0; j < 70; j++) { const v = vertical((j + 0.5) / 70 * Hc); for (let i = 0; i < 208; i++) im.data.set([...tone(0.85 * v * (i < 104 ? 1 : across[i - 104])), 255], 4 * (j * 208 + i)); }
+    g.putImageData(im, 0, 0);
+    for (const i of [0, 1]) {
+      const x = i ? 224 : 8, y = 92 + 30 * U[i];
+      c.drawImage(this.pic, 104 * i, 0, 104, 70, x, y, 208, 240 - y);
+      c.fillStyle = DARK; c.fillRect(x, y - 30, 208, 30); line(c, [[x, y], [x + 208, y]], INK, 1);
+      if (i) for (let q = 0; q < 4; q++) line(c, [[x + 26 + 52 * q, y], [x + 26 + 52 * q, 240]], ORANGE, 2.6);
+      line(c, [[x, 62], [x + 208, 62]], GREY, 1, [3, 4]);
+      text(c, `${i ? 'With' : 'No'} drains: ${Math.round(100 * U[i])}%`, x, 48, { size: 15 * k });
+    }
+    line(c, [[8, 240], [432, 240]], INK, 1.5);
+    text(c, `Settlement after ${Math.round(12 * t)} months`, 8, 22, { size: 15 * k });
+  } };
+
+  // Rankine's active state behind a smooth wall that turns about its base. φ = 30°: the pressure coefficient falls from K0 = 0.50 to
+  // Ka = 0.33, and the soil above a plane at 60° deforms uniformly (dilation angle 30°) while the rest stays still.
+  const wall = { length: 6.4, draw(c, s, k) {
+    const Hw = 160, x0 = 190, y0 = 222, m = clamp((s - 0.6) / 5) , move = 0.36 * ease(m), K = 1 / 3 + (0.5 - 1 / 3) * Math.max(0, 1 - ease(m) / 0.22) ** 2, C = 0.5, S = Math.sqrt(3) / 2;
+    const at = (x, h) => { const d = Math.max(0, h * C - x * S) * move; return [x0 + x - d * S, y0 - h + d * C]; };
+    c.fillStyle = SOIL; c.fillRect(8, y0, 424, 30);
+    shape(c, [at(0, 0), ...range(17).map((i) => at(0, i * 10)), ...range(25).map((i) => at(i * 10.1, Hw)), [432, y0]], SOIL);
+    shape(c, [at(0, 0), at(0, Hw), at(Hw / Math.sqrt(3), Hw)], DARK);
+    for (let h = 20; h < Hw; h += 20) line(c, curve((x) => at(x, h), 0, 242, 4), GREY, 1);
+    for (let x = 20; x < 242; x += 20) line(c, [at(x, 0), at(x, Math.min(Hw, x * S / C)), at(x, Hw)], GREY, 1);
+    line(c, curve((x) => at(x, Hw), 0, 242, 4), INK, 1.5); line(c, [[8, y0], [x0, y0]], INK, 1.5);
+    if (m > 0.1) { c.globalAlpha = ease((m - 0.1) / 0.15); line(c, [at(0, 0), at(Hw / Math.sqrt(3), Hw)], ORANGE, 2.4); c.globalAlpha = 1; }
+    const a = at(0, 0), b = at(0, Hw), l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [(b[1] - a[1]) / l * 16, -(b[0] - a[0]) / l * 16], top = [a[0] + (b[0] - a[0]) * 1.06, a[1] + (b[1] - a[1]) * 1.06];
+    shape(c, [a, top, [top[0] + n[0], top[1] + n[1]], [a[0] + n[0], a[1] + n[1]]], NAVY);
+    // Pressure on the wall, drawn in front of it
+    const px = 122, w = (q) => 180 * q;
+    shape(c, [[px, y0 - Hw], [px, y0], [px - w(K), y0]], '#c9c9e2'); line(c, [[px, y0 - Hw], [px - w(0.5), y0]], PALE, 1.4, [4, 4]); line(c, [[px, y0], [px, y0 - Hw], [px - w(K), y0]], NAVY, 2);
+    for (const h of [30, 60, 90, 120]) { const q = w(K) * (1 - h / Hw); arrow(c, px - q, y0 - h, px - 1, y0 - h, NAVY, 1.4); }
+    sub(c, 'K', '', ` = ${K.toFixed(2)}`, 14, 40, 16 * k);
+  } };
+
+  // Stability of a dry slope, 10 m high at 1 : 1.5, with c' = 6 kPa, φ' = 25° and 19 kN/m³: factor of safety by Bishop's simplified
+  // method with 40 slices, for circles through many entry and exit points. The picture shows some of them and the lowest.
+  const slope = { length: 7.6, start() {
+    const ground = (x) => (x < 0 ? 0 : x > 15 ? 10 : x / 1.5), all = []; this.ground = ground;
+    for (let a = -3; a <= 3; a += 0.5) for (let b = 15.5; b <= 27; b += 0.5) for (let g = 0.06; g <= 0.32; g += 0.02) {
+      const ya = ground(a), yb = ground(b), L = Math.hypot(b - a, yb - ya), h = g * L, R = (L * L / 4 + h * h) / 2 / h, u = [(b - a) / L, (yb - ya) / L];
+      const o = [(a + b) / 2 - u[1] * (R - h), (ya + yb) / 2 + u[0] * (R - h)], base = (x) => o[1] - Math.sqrt(R * R - (x - o[0]) ** 2), n = 40, dx = (b - a) / n; if (b > o[0] + 0.98 * R) continue;
+      let drive = 0, ok = true; const parts = range(n).map((i) => { const x = a + (i + 0.5) * dx, y = base(x), t = Math.asin((x - o[0]) / R), W = 19 * dx * (ground(x) - y); if (W < -1e-6) ok = false; drive += W * Math.sin(t); return [W, t]; });
+      if (!ok || drive <= 0) continue;
+      const tan = Math.tan(25 * Math.PI / 180); let F = 1.3; for (let i = 0; i < 30; i++) F = parts.reduce((q, [W, t]) => q + (6 * dx + W * tan) / (Math.cos(t) + Math.sin(t) * tan / F), 0) / drive;
+      all.push({ F, a, b, base });
+    }
+    all.sort((p, q) => p.F - q.F); this.best = all[0];
+    this.trials = [...[2.3, 2.1, 1.95, 1.8, 1.7, 1.6, 1.52, 1.45].map((f, i) => { const near = all.filter((q) => Math.abs(q.F - f) < 0.02); return near[Math.floor(near.length * ((i * 0.37 + 0.2) % 1))]; }).filter(Boolean), this.best];
+  }, draw(c, s, k) {
+    const X = (x) => 86 + 11 * x, Y = (y) => 200 - 11 * y, n = this.trials.length, i = Math.min(n - 1, Math.floor((s - 0.5) / 0.55)), end = s > 0.5 + 0.55 * (n - 1), arc = (q) => curve((x) => [X(x), Y(q.base(x))], q.a, q.b, 0.25);
+    const G = [[8, Y(0)], [X(0), Y(0)], [X(15), Y(10)], [432, Y(10)]]; shape(c, [...G, [432, 252], [8, 252]], SOIL);
+    if (s < 0.5) { line(c, G, INK, 1.8); return; }
+    if (end) {
+      const f = this.best, e = ease((s - 0.5 - 0.55 * (n - 1)) / 1), top = [f.a, 0, 15, f.b].filter((x) => x >= f.a).sort((p, q) => p - q).map((x) => [X(x), Y(this.ground(x))]);
+      c.globalAlpha = e; shape(c, [...arc(f), ...top.reverse()], DARK); for (let j = 1; j < 12; j++) { const x = f.a + (f.b - f.a) * j / 12; line(c, [[X(x), Y(this.ground(x))], [X(x), Y(f.base(x))]], GREY, 1); } c.globalAlpha = 1;
+    }
+    for (let j = 0; j < i; j++) line(c, arc(this.trials[j]), PALE, 1.3);
+    line(c, arc(this.trials[i]), ORANGE, end ? 3 : 2); line(c, G, INK, 1.8);
+    text(c, `${end ? 'Lowest safety factor' : 'Safety factor'}`, 16, 34, { size: 15 * k }); text(c, this.trials[i].F.toFixed(2), 16, 34 + 25 * k, { size: 20 * k, color: end ? '#b45f06' : INK });
+  } };
+
+  // A strip load on an elastic layer in plane strain (ν = 0.3), solved with four-node finite elements on three meshes.
+  // Each element is colored by the vertical stress at its middle, as a fraction of the load.
+  const solve = (nx, ny) => {
+    const h = 12 / nx, nu = 0.3, D = [[1 - nu, nu, 0], [nu, 1 - nu, 0], [0, 0, (1 - 2 * nu) / 2]].map((r) => r.map((v) => v / (1 + nu) / (1 - 2 * nu)));
+    const Bm = (r, t) => { const o = [[-1, -1], [1, -1], [1, 1], [-1, 1]], B = [[], [], []]; for (const [a, b] of o) { const x = a * (1 + b * t) / 2 / h, y = b * (1 + a * r) / 2 / h; B[0].push(x, 0); B[1].push(0, y); B[2].push(y, x); } return B; };
+    const Ke = range(8).map(() => new Array(8).fill(0)), q = 1 / Math.sqrt(3);
+    for (const r of [-q, q]) for (const t of [-q, q]) { const B = Bm(r, t); for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) Ke[i][j] += B[a][i] * D[a][b] * B[b][j] * h * h / 4; }
+    const id = (i, j) => i * (ny + 1) + j, N = 2 * (nx + 1) * (ny + 1), w = 2 * (ny + 3), K = range(N).map(() => new Float64Array(w)), f = new Float64Array(N);   // j counts upwards
+    const nodes = (i, j) => [id(i, j), id(i + 1, j), id(i + 1, j + 1), id(i, j + 1)].flatMap((n) => [2 * n, 2 * n + 1]);
+    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const e = nodes(i, j); for (let a = 0; a < 8; a++) for (let b = 0; b < 8; b++) if (e[b] <= e[a]) K[e[a]][e[a] - e[b]] += Ke[a][b]; }
+    for (let i = 0; i < nx; i++) { const x = (i + 0.5) * h; if (x > 5 && x < 7) { f[2 * id(i, ny) + 1] -= h / 2; f[2 * id(i + 1, ny) + 1] -= h / 2; } }
+    for (let i = 0; i <= nx; i++) for (let j = 0; j <= ny; j++) { if (i === 0 || i === nx || j === 0) K[2 * id(i, j)][0] += 1e9; if (j === 0) K[2 * id(i, j) + 1][0] += 1e9; }
+    for (let i = 0; i < N; i++) for (let d = Math.min(i, w - 1); d >= 0; d--) { const j = i - d; let v = K[i][d]; for (let m = Math.max(0, i - w + 1, j - w + 1); m < j; m++) v -= K[i][i - m] * K[j][j - m]; K[i][d] = d ? v / K[j][0] : Math.sqrt(v); }
+    for (let i = 0; i < N; i++) { for (let m = Math.max(0, i - w + 1); m < i; m++) f[i] -= K[i][i - m] * f[m]; f[i] /= K[i][0]; }
+    for (let i = N - 1; i >= 0; i--) { for (let m = i + 1; m < Math.min(N, i + w); m++) f[i] -= K[m][m - i] * f[m]; f[i] /= K[i][0]; }
+    const B = Bm(0, 0), stress = range(nx * ny).map((n) => { const e = nodes(Math.floor(n / ny), n % ny); let v = 0; for (let a = 0; a < 3; a++) for (let b = 0; b < 8; b++) v -= D[1][a] * B[a][b] * f[e[b]]; return v; });
+    return { nx, ny, h, u: f, id, stress };
+  };
+  const mesh = { length: 7.8, start() { this.runs = [[12, 6], [24, 12], [48, 24]].map(([a, b]) => solve(a, b)); }, draw(c, s, k) {
+    const i = s < 2.4 ? 0 : s < 4.8 ? 1 : 2, r = this.runs[i], e = ease((s - 2.4 * i - 0.4) / 1.3), S = 34, amp = 11 * e, P = (a, b) => { const n = r.id(a, b); return [16 + S * (a * r.h) + amp * r.u[2 * n], 248 - S * b * r.h - amp * r.u[2 * n + 1]]; };
+    for (let a = 0; a < r.nx; a++) for (let b = 0; b < r.ny; b++) {
+      c.beginPath(); [P(a, b), P(a + 1, b), P(a + 1, b + 1), P(a, b + 1)].forEach((p, j) => (j ? c.lineTo(...p) : c.moveTo(...p))); c.closePath();
+      c.fillStyle = css(0.04 + 0.86 * e * r.stress[a * r.ny + b]); c.fill(); c.strokeStyle = GREY; c.lineWidth = i > 1 ? 0.45 : 0.8; c.stroke();
+    }
+    if (e > 0.08) for (let q = 0; q < 5; q++) { const a = r.nx * 5 / 12 + q * r.nx / 24, lo = P(Math.floor(a), r.ny), hi = P(Math.ceil(a), r.ny), y = lo[1] + (hi[1] - lo[1]) * (a - Math.floor(a)); arrow(c, lo[0] + (hi[0] - lo[0]) * (a - Math.floor(a)), y - 2 - 28 * e, lo[0] + (hi[0] - lo[0]) * (a - Math.floor(a)), y - 1, ORANGE, 2); }
+    text(c, `${r.nx * r.ny} elements`, 424, 26, { size: 15 * k, align: 'right' });
+  } };
+
+  // Modified Cam-Clay under compression and shear at a constant ratio, integrated implicitly in seven strain steps: M = 1.2, λ* = 0.12, κ* = 0.04,
+  // G = 1 MPa, strain steps of 0.9% in volume and 1.2% in shear, from an isotropic, normally consolidated state at 60 kPa. p follows the logarithmic elastic law.
+  const camclay = { length: 8.2, start() {
+    const M = 1.2, lam = 0.12, kap = 0.04, G = 1000, dv = 0.009, ds = 0.012; let p = 60, q = 0, pc = 60; this.M = M; this.steps = [];
+    for (let n = 0; n < 7; n++) {
+      const pt = p * Math.exp(dv / kap), qt = q + 3 * G * ds;
+      const state = (dl) => {   // stress for a plastic multiplier dl, with the volumetric equation solved by bisection
+        let lo = -0.05, hi = 0.05; const g = (v) => { const pn = pt * Math.exp(-v / kap), c = pc * Math.exp(v / (lam - kap)); return v - dl * (2 * pn - c); };
+        for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (g(m) > 0) hi = m; else lo = m; }
+        const pn = pt * Math.exp(-lo / kap), c = pc * Math.exp(lo / (lam - kap)), qn = qt / (1 + 6 * G * dl / M / M); return [pn, qn, c, qn * qn / M / M + pn * (pn - c)];
+      };
+      let lo = 0, hi = 0.01; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (state(m)[3] > 0) lo = m; else hi = m; }
+      const r = state(lo); this.steps.push({ from: [p, q], trial: [pt, qt], to: [r[0], r[1]], pc0: pc, pc: r[2] }); [p, q, pc] = r;
+    }
+  }, draw(c, s, k) {
+    const X = (p) => 34 + 1.72 * p, Y = (q) => 236 - 1.72 * q, n = clamp((s - 0.5) / 7) * 7, i = Math.min(6, Math.floor(n)), f = Math.min(1, n - i), a = this.steps[i], mix = (u, v, t) => u.map((x, j) => x + (v[j] - x) * t), P = ([p, q]) => [X(p), Y(q)];
+    const predict = ease(f / 0.35), back = ease((f - 0.45) / 0.4), pc = a.pc0 + (a.pc - a.pc0) * back, cap = (h) => curve((t) => [X(h / 2 * (1 - Math.cos(t))), Y(this.M * h / 2 * Math.sin(t))], 0, Math.PI, 0.05);
+    shape(c, cap(pc), '#dcdcec'); for (let j = 0; j <= i; j++) line(c, cap(this.steps[j].pc0), PALE, 1); line(c, cap(pc), NAVY);
+    line(c, [[X(0), 12], [X(0), Y(0)], [430, Y(0)]], GREY, 1); line(c, [P([0, 0]), P([104, 104 * this.M])], GREY, 1.4, [5, 5]);
+    text(c, 'q', 24, 24, { size: 15 * k, italic: true, align: 'right' }); text(c, 'p′', 430, 254, { size: 15 * k, italic: true, align: 'right' });
+    text(c, 'Critical state', X(104) + 9, Y(104 * this.M) + 10, { size: 14 * k });
+    line(c, [P(this.steps[0].from), ...this.steps.slice(0, i).map((q) => P(q.to))], ORANGE, 2);
+    const from = P(a.from), trial = P(mix(a.from, a.trial, predict)), to = P(mix(a.trial, a.to, back));
+    if (predict > 0.25) arrow(c, ...from, ...trial, GREY, 1.8); if (back > 0.3) arrow(c, ...P(a.trial), ...to, ORANGE, 2.6);
+    this.steps.slice(0, i).forEach((q) => dot(c, ...P(q.to), 4)); dot(c, ...P(this.steps[0].from), 4); if (back >= 1) { line(c, [from, P(a.to)], ORANGE, 2); dot(c, ...P(a.to), 5); }
+  } };
+
+  // Mandel's problem: a saturated elastic block between rigid plates under a constant force, draining at its sides.
+  // Closed-form solution with ν = 0.2 and incompressible water and grains (νu = 0.5). Pressure as a fraction of its initial value.
+  const mandel = { length: 8, nu: 0.2, start() {
+    const g = (b) => Math.sin(b) - (1 - this.nu) / (0.5 - this.nu) * b * Math.cos(b);
+    this.b = range(200).map((n) => { let lo = n * Math.PI + 1e-6, hi = (n + 0.5) * Math.PI; const up = g(hi) > 0; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if ((g(m) > 0) === up) hi = m; else lo = m; } return lo; });
+  }, sum(T, f) { let v = 0; for (const b of this.b) { const e = Math.exp(-b * b * T); if (e < 1e-9) break; v += f(b, Math.sin(b), Math.cos(b)) / (b - Math.sin(b) * Math.cos(b)) * e; } return v; },
+  p(x, T) { return 2 * this.sum(T, (b, s, k) => s * (Math.cos(b * x) - k)); }, draw(c, s, k) {
+    const lo = -3, hi = 0.6, m = clamp((s - 0.6) / 6.4), T = 10 ** (lo + (hi - lo) * m), cx = 118, cy = 130, A = 74, B = 78, F = 0.2 * ease(s / 0.5);
+    // Displacements at the edges for 2G = 1: half width grows, half height shrinks, then the block narrows again as it drains
+    const S = this.sum(T, (b, q, r) => q * r), wide = A * (1 + F * (this.nu + 2 * (this.sum(T, (b, q, r) => q * r) - 0.5 * S))), high = B * (1 - F * (1 - this.nu - S));
+    const n = 48; for (let i = 0; i < n; i++) { const x = (i + 0.5) / n; c.fillStyle = css(0.07 + 0.66 * F / 0.2 * this.p(x, T)); for (const g of [-1, 1]) c.fillRect(cx + g * wide * x - wide / n / 2 - 0.4, cy - high, wide / n + 0.8, 2 * high); }
+    line(c, [[cx - A, cy - B], [cx + A, cy - B], [cx + A, cy + B], [cx - A, cy + B], [cx - A, cy - B]], GREY, 1, [3, 4]);
+    c.fillStyle = NAVY; c.fillRect(cx - 88, cy - high - 9, 176, 9); c.fillRect(cx - 88, cy + high, 176, 9);
+    if (F > 0.05) { arrow(c, cx, cy - high - 41, cx, cy - high - 11, ORANGE, 3.4); arrow(c, cx, cy + high + 41, cx, cy + high + 11, ORANGE, 3.4); }
+    const out = m > 0 ? Math.min(20, 3 * this.sum(T, (b, q) => b * q * q)) : 0; if (out > 1.5) for (const y of [-42, 0, 42]) for (const g of [-1, 1]) arrow(c, cx + g * (wide + 4), cy + y, cx + g * (wide + 13 + out), cy + y, PALE, 1.8);
+    const X = (q) => 256 + 172 * q, Y = (v) => 222 - 128 * v;
+    line(c, [[256, 40], [256, 222], [430, 222]], GREY, 1); line(c, [[256, Y(1)], [430, Y(1)]], GREY, 1, [3, 4]);
+    text(c, 'Pressure at center', 430, 26, { size: 14 * k, align: 'right' }); text(c, 'log t', 430, 244, { size: 14 * k, italic: true, align: 'right' });
+    const pt = (q) => [X(q), Y(this.p(0, 10 ** (lo + (hi - lo) * q)))]; if (m > 0) line(c, curve(pt, 0, m, 0.01), NAVY); if (s > 0.5) dot(c, ...pt(m), 5.5);
+  } };
+
+  return { cone, footing, pile, drains, wall, slope, mesh, camclay, mandel };
+};

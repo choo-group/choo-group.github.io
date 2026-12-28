@@ -2,6 +2,7 @@
 - group: Courses at Seoul National University
   courses:
   - title: Computational Geomechanics
+    page: /teaching/computational-geomechanics
     level: Graduate
     when: Autumns from 2026
     text: 'This course introduces computational methods for analyzing the mechanics and multiphysics of granular and porous materials with particular focus on geomaterials. It is organized into two components: constitutive modeling and poromechanics. The constitutive modeling component covers elastoplastic models for geomaterials, including J2 plasticity, Mohr–Coulomb plasticity, and critical state plasticity, together with stress-point integration algorithms for incorporation into nonlinear finite element analysis. The poromechanics component introduces the governing equations for coupled fluid flow and solid deformation in porous media based on continuum mechanics and their numerical solution using mixed finite element methods.'
@@ -10,6 +11,7 @@
     when: Springs from 2026
     text: This course provides a graduate-level treatment of soil mechanics, focusing on strength, deformation, and seepage. It begins with three-dimensional stress and strain, highlighting stress invariants and stress paths widely used in soil mechanics. The course then discusses the strength and stiffness characteristics of soils and their dependence on soil state. Critical state soil mechanics is introduced as a modern framework for describing state-dependent soil behavior and as a foundation for advanced constitutive modeling. Finally, the course covers three-dimensional seepage through generalized forms of Darcy’s law and governing equations, as well as key aspects of unsaturated soil mechanics, including matric suction, water retention behavior, and relative permeability.
   - title: Geotechnical Engineering
+    page: /teaching/geotechnical-engineering
     level: Undergraduate
     when: Autumns from 2026
     text: This course covers the analysis and design of geotechnical systems, building on the fundamental principles of soil mechanics. Topics include site investigation, shallow and deep foundations, ground improvement, earth retaining systems, and slope stability. Emphasis is placed on understanding how subsurface conditions influence geotechnical behavior and guide the selection and evaluation of engineering solutions, fostering the engineering judgment essential for effective geotechnical practice.

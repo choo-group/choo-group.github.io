@@ -90,9 +90,13 @@
     } },
   };
 
+  // Scenes of other courses, from the file named by `scenes:` in the course's front matter
+  if (window.courseScenes) Object.assign(scenes, window.courseScenes({ NAVY, ORANGE, PALE, GREY, INK, TAU, clamp, ease, line, dot, text, arrow, curve }));
+
   const figures = [];
   for (const img of document.querySelectorAll('.parts img[data-motion]')) {
     const scene = scenes[img.dataset.motion]; if (!scene) continue;
+    if (scene.start) scene.start();
     const canvas = document.createElement('canvas'), c = canvas.getContext('2d'), f = { canvas, scene, seen: false, time: scene.length };
     canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', img.closest('figure').querySelector('figcaption').textContent);
     f.draw = () => {
