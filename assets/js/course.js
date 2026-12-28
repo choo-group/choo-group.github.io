@@ -97,7 +97,7 @@
     const scene = scenes[img.dataset.motion]; if (!scene) continue;
     if (scene.start) scene.start();
     const canvas = document.createElement('canvas'), c = canvas.getContext('2d'), f = { canvas, scene, seen: 0, rest: 0, time: scene.length };
-    canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', img.alt || img.closest('figure').querySelector('figcaption').textContent);
+    canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', img.alt);
     f.draw = () => {
       const box = getComputedStyle(canvas), width = canvas.clientWidth - 2 * parseFloat(box.paddingLeft); if (width <= 0) return;
       const px = Math.min(3, devicePixelRatio || 1), w = Math.round(width * px), h = Math.round(w * H / W);
