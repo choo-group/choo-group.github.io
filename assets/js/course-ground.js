@@ -138,7 +138,7 @@ window.courseScenes = ({ NAVY, ORANGE, PALE, GREY, INK, TAU, clamp, ease, line, 
     c.globalAlpha = 0.8; shape(c, [on(0, 0), on(1, 0), on(0, w(K))], '#c9c9e2'); c.globalAlpha = 1;
     line(c, [on(1, 0), on(0, w(0.5))], PALE, 1.4, [4, 4]); line(c, [on(1, 0), on(0, w(K))], NAVY, 2);
     for (const t of [0.05, 0.22, 0.39, 0.56, 0.73]) arrow(c, ...on(t, w(K) * (1 - t)), ...on(t, 0.5), NAVY, 1.6);
-    sub(c, 'K', '', ` = ${K.toFixed(2)}`, 14, 40, 16 * k);
+    text(c, active >= 1 ? 'Active earth pressure' : 'Earth pressure', 14, 30, { size: 15 * k }); sub(c, 'K', '', ` = ${K.toFixed(2)}`, 14, 30 + 21 * k, 15 * k);
   } };
 
   // Stability of a dry slope, 10 m high at 1 : 1.5, with c' = 6 kPa, φ' = 25° and 19 kN/m³: factor of safety by Bishop's simplified
@@ -193,7 +193,7 @@ window.courseScenes = ({ NAVY, ORANGE, PALE, GREY, INK, TAU, clamp, ease, line, 
       c.fillStyle = css(0.04 + 0.86 * e * r.stress[a * r.ny + b]); c.fill(); c.strokeStyle = GREY; c.lineWidth = i > 1 ? 0.45 : 0.8; c.stroke();
     }
     if (e > 0.08) for (let q = 0; q < 5; q++) { const a = r.nx * 5 / 12 + q * r.nx / 24, lo = P(Math.floor(a), r.ny), hi = P(Math.ceil(a), r.ny), y = lo[1] + (hi[1] - lo[1]) * (a - Math.floor(a)); arrow(c, lo[0] + (hi[0] - lo[0]) * (a - Math.floor(a)), y - 2 - 28 * e, lo[0] + (hi[0] - lo[0]) * (a - Math.floor(a)), y - 1, ORANGE, 2); }
-    text(c, `${r.nx * r.ny} elements`, 424, 26, { size: 15 * k, align: 'right' });
+    text(c, 'Vertical stress', 16, 26, { size: 15 * k }); text(c, `${r.nx * r.ny} elements`, 424, 26, { size: 15 * k, align: 'right' });
   } };
 
   // Modified Cam-Clay under compression and shear at a constant ratio, integrated implicitly in five strain steps: M = 1.2, λ* = 0.12, κ* = 0.04,
@@ -218,7 +218,7 @@ window.courseScenes = ({ NAVY, ORANGE, PALE, GREY, INK, TAU, clamp, ease, line, 
     for (let j = 0; j <= i; j++) line(c, cap(this.steps[j].pc0), PALE, 1); line(c, cap(pc), NAVY, 2.6);
     line(c, [[X(0), 12], [X(0), Y(0)], [430, Y(0)]], GREY, 1); line(c, [P([0, 0]), P([104, 104 * this.M])], GREY, 1.4, [5, 5]);
     text(c, 'q', 24, 24, { size: 15 * k, italic: true, align: 'right' }); text(c, 'p′', 430, 254, { size: 15 * k, italic: true, align: 'right' });
-    text(c, 'Critical state', X(104) + 9, Y(104 * this.M) + 10, { size: 14 * k });
+    text(c, 'Yield surface', X(pc) + 8, 228, { size: 14 * k, color: NAVY }); text(c, 'Critical state', X(104) + 9, Y(104 * this.M) + 10, { size: 14 * k });
     if (f > 0 && f < 1) { if (f < 0.4) text(c, 'Elastic predictor', 430, 176, { size: 14 * k, align: 'right' }); else text(c, 'Plastic corrector', 430, 176, { size: 14 * k, align: 'right', color: '#b45f06' }); }
     line(c, [P(this.steps[0].from), ...this.steps.slice(0, i).map((q) => P(q.to))], ORANGE, 2);
     const from = P(a.from), trial = P(mix(a.from, a.trial, predict)), to = P(mix(a.trial, a.to, back));

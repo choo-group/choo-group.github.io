@@ -21,7 +21,8 @@ parts:
 - name: Fundamentals
   image: /assets/img/courses/mesh.webp
   motion: mesh
-  caption: The solution converges as the mesh is refined
+  caption: Finite elements turn a continuum problem into one a computer can solve
+  alt: Vertical stress under a strip load, computed on three finer and finer meshes
   topics:
   - "Overview of Computational Geomechanics"
   - "Linear FEM in One Dimension"
@@ -30,7 +31,8 @@ parts:
 - name: Plasticity Computation
   image: /assets/img/courses/camclay.webp
   motion: camclay
-  caption: Each step returns the stress to a yield surface that grows with hardening
+  caption: Plasticity algorithms track how soils yield and harden under load
+  alt: In each step the stress moves elastically past the yield surface and returns to it as the surface grows
   topics:
   - "One-Dimensional Elastoplasticity"
   - "J2 Plasticity"
@@ -40,7 +42,8 @@ parts:
 - name: FEM for Coupled Problems
   image: /assets/img/courses/mandel.webp
   motion: mandel
-  caption: Coupling makes the pore pressure rise before it dissipates
+  caption: Coupled formulations capture how fluid flow and deformation interact
+  alt: A saturated block is squeezed between two plates; the pore pressure at its center first rises, then dissipates
   topics:
   - "FEM for Fluid Flow in Porous Media"
   - "FEM for Coupled Poromechanics"
