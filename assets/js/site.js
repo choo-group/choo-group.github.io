@@ -113,7 +113,7 @@ function initPage(root) {
     a.onmouseenter = a.onfocus = go; a.onmouseleave = a.onblur = stop;
   }
   mail(root);
-  if (!still) appear(root);
+  if (!still) { appear(root); for (const b of root.querySelectorAll('.build')) build(b); }
   // Lists of papers under the research topics start folded on phones.
   if (matchMedia('(max-width: 860px)').matches) for (const d of root.querySelectorAll('details.rel')) d.open = false;
 
@@ -173,6 +173,47 @@ function appear(root) {
   }, { rootMargin: '0px 0px -8% 0px' });
   for (const e of root.querySelectorAll(parts.join(', '))) watch.observe(e);
   addEventListener('beforeprint', () => { for (const move of waiting.values()) move.cancel(); });
+}
+// A picture whose parts appear one after another: thin lines reach out from the part before, and the next part grows with them.
+// The finished picture rests for eight seconds, the later parts fade, and it starts again. It moves only while it is on the screen.
+// data-step: 1 or 2. data-zoom="x y s": the part starts moved by x y (picture = 1000 wide) at the size s. data-spread="x% y%": it spreads from this point.
+function build(box) {
+  const parts = [...box.querySelectorAll('[data-step]')], begin = [.7, 2.6], grow = 1.4, rest = 8, fade = .8, all = begin[1] + grow + rest + fade;
+  const ease = (x) => { x = Math.min(1, Math.max(0, x)); return x < .5 ? 4 * x * x * x : 1 - (2 - 2 * x) ** 3 / 2; };
+  let time = 0, last = 0, frame = 0, was = '';
+  const draw = () => {
+    const step = begin.map((b) => (time - b) / grow), out = 1 - ease((time - all + fade) / fade);
+    const now = step.map((x) => Math.min(1, Math.max(0, x))).join() + out;
+    if (now === was) return;
+    was = now; box.classList.add('on');
+    const unit = box.clientWidth / 1000;
+    for (const p of parts) {
+      const x = step[p.dataset.step - 1], e = ease(x);
+      p.style.opacity = x <= 0 ? 0 : out * (p.localName === 'line' ? 1 : Math.min(1, p.dataset.zoom ? x * 6 : p.dataset.spread ? 1 : x * 8));
+      if (p.localName === 'line') {
+        const [a, b] = p.dataset.from.split(' ').map(Number), k = p.parentNode.parentNode.querySelector('[data-spread]') ? ease(x * 1.8) : e;
+        p.end ||= [p.x2.baseVal.value, p.y2.baseVal.value];
+        p.setAttribute('x2', a + (p.end[0] - a) * k); p.setAttribute('y2', b + (p.end[1] - b) * k);
+      } else if (p.dataset.zoom) {
+        const [a, b, s] = p.dataset.zoom.split(' ').map(Number);
+        p.style.transform = e < 1 ? `translate(${a * unit * (1 - e)}px, ${b * unit * (1 - e)}px) scale(${s + (1 - s) * e})` : '';
+      } else if (p.dataset.spread) {
+        const r = 135 * ease(x * 1.8 - .8);
+        p.style.webkitMaskImage = p.style.maskImage = r < 135 ? `radial-gradient(circle farthest-corner at ${p.dataset.spread}, #000 ${r - 25}%, transparent ${r}%)` : '';
+      }
+    }
+  };
+  const run = (now) => {
+    if (!box.isConnected) return;
+    time += Math.min(.05, (now - last) / 1000); last = now;
+    if (time > all) time = 0;
+    draw(); frame = requestAnimationFrame(run);
+  };
+  const start = () => new IntersectionObserver(([e]) => {
+    cancelAnimationFrame(frame);
+    if (e.isIntersecting) { last = performance.now(); frame = requestAnimationFrame(run); }
+  }, { threshold: .3 }).observe(box);
+  Promise.allSettled([...box.querySelectorAll('img')].map((i) => i.decode())).then(start);
 }
 // Email addresses are written with [at] in the pages, to keep them from address collectors, and become links here.
 function mail(root) {
