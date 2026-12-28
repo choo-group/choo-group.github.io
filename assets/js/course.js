@@ -1,6 +1,7 @@
 // Moving pictures of a course page. A part whose front matter has `motion:` gets a canvas in place of its still picture.
-// Only one picture moves at a time, from left to right; the others rest in their finished state. A click pauses.
-// Visitors who prefer reduced motion see the finished state.
+// Only one picture moves at a time; the others rest in their finished state. On wide screens they take turns from left to right.
+// Where they stand below each other, the one nearest the middle of the screen moves at once and repeats. A click pauses.
+// Visitors who prefer reduced motion see the finished state, and a picture plays once when they click it.
 (() => {
   const W = 440, H = 260, NAVY = '#0f0f70', ORANGE = '#f78f1e', PALE = '#8b8bc4', GREY = '#9a9a8c', INK = '#22222e', TAU = 2 * Math.PI;
   const clamp = (v) => Math.min(1, Math.max(0, v)), ease = (v) => { v = clamp(v); return v * v * (3 - 2 * v); };
@@ -112,20 +113,34 @@
   const all = () => figures.forEach((f) => f.draw());
   Promise.all(['15px Poppins', 'italic 15px Poppins'].map((f) => document.fonts.load(f))).then(all);
   addEventListener('resize', all);
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const f of figures) f.canvas.addEventListener('click', () => {
+      if (f.time < f.scene.length) return;
+      let last = performance.now(); f.time = 0;
+      const step = (ms) => { f.time = Math.min(f.scene.length, f.time + Math.min(0.05, Math.max(0, ms - last) / 1000)); last = ms; f.draw(); if (f.time < f.scene.length) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+    return;
+  }
 
   let now = null, rest = 0.6, last = 0, frame = 0, paused = false;
+  const stacked = matchMedia('(max-width: 1040px)'), off = (f) => { const b = f.canvas.getBoundingClientRect(); return Math.abs(b.top + b.height / 2 - innerHeight / 2); };
+  const middle = () => figures.filter((f) => f.seen).sort((a, b) => off(a) - off(b))[0] || null;
   const tick = (ms) => {
     frame = 0;
+    if (stacked.matches) {   // hand over as soon as another picture reaches the middle
+      const f = middle();
+      if (f && f !== (now || f1)) { if (now) { now.time = now.scene.length; now.draw(); } now = f; now.time = 0; }
+    }
     const dt = Math.min(0.05, (ms - last) / 1000); last = ms;
     if (now && !now.seen) { now.time = now.scene.length; now.draw(); now = null; rest = 0.3; }
     if (now) {
       now.time += dt;
-      if (now.time >= now.scene.length) { now.time = now.scene.length; f1 = now; now = null; rest = figures.filter((f) => f.seen).length > 1 ? 1 : 2.5; }
+      if (now.time >= now.scene.length) { now.time = now.scene.length; f1 = now; now = null; rest = stacked.matches ? 1.5 : figures.filter((f) => f.seen).length > 1 ? 1 : 2.5; }
       (now || f1).draw();
     } else if ((rest -= dt) <= 0) {
       const next = figures.indexOf(f1) + 1, order = [...figures.slice(next), ...figures.slice(0, next)];
-      now = order.find((f) => f.seen) || null; if (now) now.time = 0;
+      now = stacked.matches ? middle() : order.find((f) => f.seen) || null; if (now) now.time = 0;
     }
     wake();
   };
