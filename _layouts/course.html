@@ -8,12 +8,11 @@ layout: default
 <div><dt>Classroom</dt><dd>{{ page.classroom | default: tba }}</dd></div>
 <div><dt>Instructor</dt><dd><a href="/jinhyun-choo">Jinhyun Choo</a><br><a class="em" data-u="jinhyun.choo" data-d="snu.ac.kr">jinhyun.choo [at] snu.ac.kr</a><br>Room 415, Building 35</dd></div>
 <div><dt>Assistant</dt><dd>{{ page.teaching_assistant | default: tba }}{% if page.assistant_email %}{% assign m = page.assistant_email | split: " [at] " %}<br><a class="em" data-u="{{ m[0] }}" data-d="{{ m[1] }}">{{ page.assistant_email }}</a>{% endif %}</dd></div>
-{% if page.open_to %}<div><dt>Open to</dt><dd>{{ page.open_to }}</dd></div>{% endif %}</dl>
-{% if page.notes_url %}<p class="notes"><a href="{{ page.notes_url }}" class="go">Lecture Notes</a><span>{{ page.notes_hint }}</span></p>{% endif %}</div></div></div></section>
+{% if page.open_to %}<div><dt>Open to</dt><dd>{{ page.open_to }}</dd></div>{% endif %}</dl></div></div></div></section>
 <div class="body course">
 <section><h2>Course Outline</h2><div class="parts">{% assign n = 0 %}{% for p in page.parts %}<article>{% if p.image %}<figure><img src="{{ p.image }}" alt="" width="440" height="260"{% if p.motion %} data-motion="{{ p.motion }}"{% endif %}><figcaption>{{ p.caption }}</figcaption></figure>{% endif %}<h3><span>Part {{ forloop.index }}</span>{{ p.name }}</h3>
-<ol start="{{ n | plus: 1 }}">{% for t in p.topics %}{% assign link = page.notes_links[n] %}{% assign n = n | plus: 1 %}{% if link == nil and page.notes_url and page.notes_file %}{% assign file = page.notes_file | replace: '#', n | url_encode %}{% if page.notes_url contains '?' %}{% assign sep = '&amp;' %}{% else %}{% assign sep = '?' %}{% endif %}{% capture link %}{{ page.notes_url }}{{ sep }}preview={{ file }}{% endcapture %}{% endif %}<li>{% if link %}<a href="{{ link }}" class="more" aria-label="Lecture notes: {{ t | escape }}">Notes</a>{% endif %}{{ t }}</li>{% endfor %}</ol></article>
-{% endfor %}</div></section>
+<ol start="{{ n | plus: 1 }}">{% for t in p.topics %}{% assign n = n | plus: 1 %}<li>{% if page.notes %}<a href="{{ page.notes | replace: '#', n }}" class="more" aria-label="Lecture notes: {{ t | escape }}">Notes</a>{% endif %}{{ t }}</li>{% endfor %}</ol></article>
+{% endfor %}</div>{% if page.notes and page.notes_hint %}<p class="hint">{{ page.notes_hint }}</p>{% endif %}</section>
 <section><h2>Course Materials</h2><div class="rows">{% for m in page.materials %}<div><h3>{{ m.name }}</h3><div><p>{{ m.text }}</p></div></div>{% endfor %}</div></section>
 <section><h2>Assessment</h2><ul class="weights">{% for w in page.weights %}<li><strong>{{ w[0] }}</strong><span class="bar" aria-hidden="true"><i style="width: {{ w[1] | times: 100 | divided_by: 30 }}%"></i></span><b>{{ w[1] }}%</b><span>{{ w[2] }}</span></li>{% endfor %}</ul>{% if page.assessment_note %}<p class="hint">{{ page.assessment_note }}</p>{% endif %}</section>
 <section><h2>Course Policies</h2>{{ draft }}<div class="rows">{% for m in page.policies %}<div><h3>{{ m.name }}</h3><div>{% for t in m.text %}<p>{{ t }}</p>{% endfor %}</div></div>{% endfor %}</div></section>
