@@ -198,10 +198,10 @@ figure video.auto { cursor: pointer; } video:focus-visible { outline: 3px solid 
 @media (max-width: 380px) { .tiles strong { hyphens: auto; } .tiles { gap: 36px 18px; } .tiles strong { font-size: 16px; } }
 /* Research: links to the three parts, on the line of the page title; while scrolling, a slim bar under the main menu */
 .sub { --bar: 52px; position: sticky; top: 104px; z-index: 4; height: var(--bar); margin: calc(-1 * var(--hb) - .575 * var(--h1) - .5 * var(--bar)) 0 calc(var(--hb) + .575 * var(--h1) - .5 * var(--bar)); padding: 0 var(--pad); pointer-events: none; transition: background .2s; } .sub .in { display: flex; justify-content: flex-end; align-items: center; gap: clamp(18px, 1.75vw, 30px); height: 100%; }
-.sub a { pointer-events: auto; padding: 11px 0; color: #fff; font: 400 16px/1.6 Jost, Poppins, sans-serif; text-decoration: none; } .sub a:hover, .sub a[aria-current] { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.sub a { pointer-events: auto; padding: 11px 0; color: #fff; font: 400 16px/26px Jost, Poppins, sans-serif; text-decoration: none; } .sub a:hover, .sub a[aria-current] { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 3px; text-underline-offset: 8px; }
 .sub.stuck { pointer-events: auto; background: var(--blue); box-shadow: 0 1px 0 rgba(255, 255, 255, .16); } html:has(.sub) { scroll-padding-top: 156px; }
 /* The links stand on the same baseline as the page title (.3475 em = Jost, middle of the line to baseline). */
-@media (min-width: 701px) { .sub:not(.stuck):not(.ybar) .in { transform: translateY(calc(.3475 * (var(--h1) - 16px))); } } @media (min-width: 1101px) { .ybar:not(.stuck) .in { transform: translateY(calc(.3475 * (var(--h1) - 16px))); } }
+@media (min-width: 701px) { .sub:not(.stuck):not(.ybar) .in { transform: translateY(calc(.3475 * (var(--h1) - 16px) + .6px)); } } @media (min-width: 1101px) { .ybar:not(.stuck) .in { transform: translateY(calc(.3475 * (var(--h1) - 16px) + .6px)); } }
 @media (max-width: 1040px) { .sub { top: 84px; } html:has(.sub) { scroll-padding-top: 136px; } } @media (max-width: 700px) { .sub { --bar: 46px; margin: 0; background: var(--blue); pointer-events: auto; } .sub .in { justify-content: flex-start; gap: 26px; } .head.flat:has(+ .sub) { padding-bottom: 4px; } }
 @media (max-width: 640px) { .sub { top: 64px; } html:has(.sub) { scroll-padding-top: 110px; } }
 .gf { scroll-margin-top: 48px; }
