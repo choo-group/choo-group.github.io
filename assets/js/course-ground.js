@@ -28,7 +28,7 @@ window.courseScenes = ({ NAVY, ORANGE, PALE, GREY, INK, TAU, clamp, ease, line, 
     line(c, [[14, Y(0)], [210, Y(0)]], INK, 1.5);
     c.fillStyle = NAVY; c.fillRect(x - 6, 4, 12, Math.max(0, Y(z) - 14)); shape(c, [[x - 6, Y(z) - 10.4], [x + 6, Y(z) - 10.4], [x, Y(z)]], ORANGE);
     line(c, [[246, Y(0)], [246, Y(20.5)]], GREY, 1); line(c, [[246, Y(0)], [430, Y(0)]], GREY, 1);
-    text(c, 'Cone resistance', 430, 17, { size: 14 * k, align: 'right' });
+    text(c, 'Cone resistance', 430, 18, { size: 14 * k, align: 'right' });
     for (const l of layers.slice(0, 3)) line(c, [[214, Y(l[1])], [430, Y(l[1])]], GREY, 0.8, [2, 4]);
     line(c, this.q.slice(0, n + 1).map(([a, q]) => [X(q), Y(a)]), NAVY); dot(c, X(this.q[n][1]), Y(z), 5);
   } };
@@ -87,7 +87,7 @@ window.courseScenes = ({ NAVY, ORANGE, PALE, GREY, INK, TAU, clamp, ease, line, 
       if (load > 0.04 * top) arrow(c, x, 24 + sink - 22 * load / top, x, 28 + sink, NAVY, 4);
     }
     c.fillStyle = NAVY; c.fillRect(x - 11, 30 + sink, 22, 192);
-    text(c, 'Axial force', 430, 26, { size: 14 * k, align: 'right' });
+    text(c, 'Axial force', 430, 54, { size: 14 * k, align: 'right' });
     line(c, [[246, 62], [246, 236]], GREY, 1); line(c, [[246, 62], [430, 62]], GREY, 1);
     for (const q of [0.25, 0.5, 0.75]) if (load > q * top) line(c, this.at(q * top).f.map((v, i) => [X(v), Y(i)]), PALE, 1.4);
     if (load > 0) {
@@ -240,7 +240,7 @@ window.courseScenes = ({ NAVY, ORANGE, PALE, GREY, INK, TAU, clamp, ease, line, 
     const out = m > 0 ? Math.min(20, 3 * this.sum(T, (b, q) => b * q * q)) : 0; if (out > 1.5) for (const y of [-42, 0, 42]) for (const g of [-1, 1]) arrow(c, cx + g * (wide + 4), cy + y, cx + g * (wide + 13 + out), cy + y, PALE, 1.8);
     const X = (q) => 256 + 172 * q, Y = (v) => 222 - 128 * v;
     line(c, [[256, 40], [256, 222], [430, 222]], GREY, 1); line(c, [[256, Y(1)], [430, Y(1)]], GREY, 1, [3, 4]);
-    text(c, 'Pressure at center', 430, 26, { size: 14 * k, align: 'right' }); text(c, 'log t', 430, 244, { size: 14 * k, italic: true, align: 'right' });
+    text(c, 'Pressure at center', 252, 32, { size: 14 * k }); text(c, 'log t', 430, 222 + 7 + 11 * k, { size: 14 * k, italic: true, align: 'right' });
     const pt = (q) => [X(q), Y(this.p(0, 10 ** (lo + (hi - lo) * q)))]; if (m > 0) line(c, curve(pt, 0, m, 0.01), NAVY); if (s > 0.5) dot(c, ...pt(m), 5.5);
   } };
 
