@@ -47,15 +47,20 @@ window.courseScenes = ({ NAVY, ORANGE, PALE, GREY, INK, TAU, clamp, ease, line, 
     const mix = (v) => v[n - 1] + f * (v[n] - v[n - 1]), w = mix(FEM.w), q = mix(FEM.q), amount = this.modes.map((_, r) => 0.2 * B * mix(FEM.a.map((v) => v[r]))), P = 31 * 22;
     const u = new Float64Array(2 * P); this.modes.forEach((m, r) => { for (let i = 0; i < 2 * P; i++) u[i] += amount[r] * m[i]; });
     const at = (g, i, j) => [cx + g * (i * h + u[i * 22 + j]), y0 + j * h + u[P + i * 22 + j]], base = [227, 223, 194], hot = [247, 143, 30];
+    // Shear strain in each square, then its average at the corners
+    const strain = range(30 * 21).map((m) => { const i = Math.floor(m / 21), o = i * 22 + m % 21, e = (a, b) => (u[a] - u[b]) / h, v = Math.hypot(e(o + 22, o) - e(P + o + 1, P + o), e(o + 1, o) + e(P + o + 22, P + o)); return 0.8 * clamp((v - 0.04) / 0.5); });
+    const corner = range(P).map((m) => { const i = Math.floor(m / 22), j = m % 22; let t = 0, n = 0; for (const a of [i - 1, i]) for (const b of [j - 1, j]) if (a >= 0 && a < 30 && b >= 0 && b < 21) { t += strain[a * 21 + b]; n++; } return t / n; }), node = (i, j) => corner[i * 22 + j];
     c.save(); c.beginPath(); c.rect(8, 0, 424, 252); c.clip();
+    for (const g of [-1, 1]) shape(c, [...range(31).map((i) => at(g, i, 0)), [cx + g * 230, 260], [cx - g, 260], [cx - g, at(g, 0, 0)[1]]], SOIL);
     for (const g of [-1, 1]) {
-      shape(c, [...range(31).map((i) => at(g, i, 0)), [cx + g * 230, 260], [cx, 260]], SOIL);
       for (let i = 0; i < 30; i++) for (let j = 0; j < 21; j++) {
-        const o = i * 22 + j, e = (a, b) => (u[a] - u[b]) / h, ex = e(o + 22, o), ey = e(P + o + 1, P + o), v = Math.hypot(ex - ey, e(o + 1, o) + e(P + o + 22, P + o)), t = 0.8 * clamp((v - 0.04) / 0.5);
-        if (t > 0.01) { const color = `rgb(${base.map((b, m) => Math.round(b + (hot[m] - b) * t))})`; shape(c, [at(g, i, j), at(g, i + 1, j), at(g, i + 1, j + 1), at(g, i, j + 1)], color); c.strokeStyle = color; c.lineWidth = 0.7; c.stroke(); }
+        const t = [node(i, j), node(i + 1, j), node(i, j + 1), node(i + 1, j + 1)]; if (Math.max(...t) < 0.01) continue;
+        const p = [at(g, i, j), at(g, i + 1, j), at(g, i, j + 1), at(g, i + 1, j + 1)], mid = (x, y) => [0, 1].map((m) => (1 - y) * ((1 - x) * p[0][m] + x * p[1][m]) + y * ((1 - x) * p[2][m] + x * p[3][m]));
+        for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) {   // each square in nine parts, so that the color changes smoothly
+          const x = (a + 0.5) / 3, y = (b + 0.5) / 3, v = (1 - y) * ((1 - x) * t[0] + x * t[1]) + y * ((1 - x) * t[2] + x * t[3]), color = `rgb(${base.map((q, m) => Math.round(q + (hot[m] - q) * v))})`;
+          shape(c, [mid(a / 3, b / 3), mid((a + 1) / 3, b / 3), mid((a + 1) / 3, (b + 1) / 3), mid(a / 3, (b + 1) / 3)], color); c.strokeStyle = color; c.lineWidth = 0.7; c.stroke();
+        }
       }
-      for (let j = 2; j < 22; j += 2) line(c, range(31).map((i) => at(g, i, j)), GREY, 0.9);
-      for (let i = g > 0 ? 0 : 2; i < 31; i += 2) line(c, range(22).map((j) => at(g, i, j)), GREY, 0.9);
       line(c, range(23).map((i) => at(g, i + 8, 0)), INK, 1.5);
     }
     c.restore();
@@ -125,10 +130,8 @@ window.courseScenes = ({ NAVY, ORANGE, PALE, GREY, INK, TAU, clamp, ease, line, 
     const Hw = 160, x0 = 190, y0 = 222, m = clamp((s - 0.6) / 5) , move = 0.36 * ease(m), K = 1 / 3 + (0.5 - 1 / 3) * Math.max(0, 1 - ease(m) / 0.22) ** 2, C = 0.5, S = Math.sqrt(3) / 2;
     const at = (x, h) => { const d = Math.max(0, h * C - x * S) * move; return [x0 + x - d * S, y0 - h + d * C]; };
     c.fillStyle = SOIL; c.fillRect(8, y0, 424, 30);
-    shape(c, [at(0, 0), ...range(17).map((i) => at(0, i * 10)), ...range(25).map((i) => at(i * 10.1, Hw)), [432, y0]], SOIL);
+    shape(c, [at(0, 0), ...range(17).map((i) => at(0, i * 10)), ...range(25).map((i) => at(i * 10.1, Hw)), [432, y0 + 1], [x0, y0 + 1]], SOIL);
     const active = ease((ease(m) - 0.16) / 0.12); c.globalAlpha = active; shape(c, [at(0, 0), at(0, Hw), at(Hw / Math.sqrt(3), Hw)], DARK); c.globalAlpha = 1;   // the failure plane forms once K reaches Ka
-    for (let h = 20; h < Hw; h += 20) line(c, curve((x) => at(x, h), 0, 242, 4), GREY, 1);
-    for (let x = 20; x < 242; x += 20) line(c, [at(x, 0), at(x, Math.min(Hw, x * S / C)), at(x, Hw)], GREY, 1);
     line(c, curve((x) => at(x, Hw), 0, 242, 4), INK, 1.5); line(c, [[8, y0], [x0, y0]], INK, 1.5);
     if (active > 0) { c.globalAlpha = active; line(c, [at(0, 0), at(Hw / Math.sqrt(3), Hw)], ORANGE, 2.4); c.globalAlpha = 1; }
     const a = at(0, 0), b = at(0, Hw), l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [(b[1] - a[1]) / l * 16, -(b[0] - a[0]) / l * 16], top = [a[0] + (b[0] - a[0]) * 1.06, a[1] + (b[1] - a[1]) * 1.06];
