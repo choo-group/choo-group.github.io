@@ -10,7 +10,7 @@
 | 연구 분야(Research Areas)와 접근법 | `_data/research.yml`, `_data/approaches.yml` (소개 그림은 `assets/img/topics/`와 `assets/img/approaches/`) |
 | 연구 과제와 지원 기관 | `_data/projects.yml` |
 | 강의 | `_data/courses.yml` |
-| 과목별 페이지 | `courses/` 안의 과목 파일. 맨 위에서 학기, 시간, 강의실, 조교, 강의노트 폴더 링크(`notes_url`)를 고칩니다. 새 과목은 파일을 복사해 고치고 `_data/courses.yml`에 `page:` 줄을 넣습니다. 공개된 파일이므로 폴더 비밀번호나 강의노트를 넣지 않습니다 |
+| 과목별 페이지 | `teaching/` 안의 과목 파일. 맨 위에서 학기, 시간, 강의실, 조교, 강의노트 폴더 링크(`notes_url`)를 고칩니다. 새 과목은 파일을 복사해 고치고 `_data/courses.yml`에 `page:` 줄을 넣습니다. 공개된 파일이므로 폴더 비밀번호나 강의노트를 넣지 않습니다 |
 | 교수 소개 글 | `jinhyun-choo.md` |
 | 교수 학력, 경력, 수상 | `_data/cv.yml` |
 | 연락처, 학생과 협력 안내 | `contact.html` |
