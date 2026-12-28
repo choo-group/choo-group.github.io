@@ -159,7 +159,7 @@ figure video.auto { cursor: pointer; } video:focus-visible { outline: 3px solid 
 .head.photo.low img { aspect-ratio: 4; } @media (max-width: 700px) { .head.photo.low img { aspect-ratio: 2.2; } }
 /* Contact: email and address beside a campus map. The labels sit on the map in percent of its size. */
 .reach { display: grid; grid-template-columns: 1fr 1fr; gap: 48px clamp(40px, 6vw, 110px); align-items: center; } .reach h2, .write h2 { font-size: 24px; } .reach h2 ~ h2 { margin-top: clamp(44px, 4.6vw, 72px); } .reach p { margin: 16px 0 0; } .reach .kr { margin-top: 10px; font-size: 16px; color: var(--soft); }
-.reach .mail { margin-top: 14px; font-size: clamp(18px, 1.4vw, 20px); font-weight: 500; } .mail a { color: var(--blue); text-underline-offset: 5px; } .mail a:hover { text-decoration-color: var(--orange); }
+.reach .mail { margin-top: 14px; font-size: 16px; font-weight: 500; } .mail a { color: var(--blue); text-underline-offset: 5px; } .mail a:hover { text-decoration-color: var(--orange); }
 .map { position: relative; margin: 0; } .map img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: fill; border: 0; box-shadow: none; border-radius: 6px; } .map span { position: absolute; transform: translate(-50%, -50%); font: 500 15px/1.2 Jost, Poppins, sans-serif; color: var(--blue); white-space: nowrap; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 5px #fff; }
 .map .dot::before { content: ""; position: absolute; left: -15px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--blue); } .map .dot { transform: translate(15px, -50%); }
 .map .here { transform: translate(18px, -50%); padding: 8px 14px; font-size: 17px; font-weight: 600; color: #fff; background: var(--blue); border-radius: 4px; text-shadow: none; }
@@ -200,6 +200,8 @@ figure video.auto { cursor: pointer; } video:focus-visible { outline: 3px solid 
 .sub { --bar: 52px; position: sticky; top: 104px; z-index: 4; height: var(--bar); margin: calc(-1 * var(--hb) - .575 * var(--h1) - .5 * var(--bar)) 0 calc(var(--hb) + .575 * var(--h1) - .5 * var(--bar)); padding: 0 var(--pad); pointer-events: none; transition: background .2s; } .sub .in { display: flex; justify-content: flex-end; align-items: center; gap: clamp(18px, 1.75vw, 30px); height: 100%; }
 .sub a { pointer-events: auto; padding: 11px 0; color: #fff; font: 400 15px/1.6 Jost, Poppins, sans-serif; text-decoration: none; } .sub a:hover, .sub a[aria-current] { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 3px; text-underline-offset: 8px; }
 .sub.stuck { pointer-events: auto; background: var(--blue); box-shadow: 0 1px 0 rgba(255, 255, 255, .16); } html:has(.sub) { scroll-padding-top: 156px; }
+/* The links stand on the same baseline as the page title (.3475 em = Jost, middle of the line to baseline). */
+@media (min-width: 701px) { .sub:not(.stuck):not(.ybar) .in { transform: translateY(calc(.3475 * (var(--h1) - 15px))); } } @media (min-width: 1101px) { .ybar:not(.stuck) .in { transform: translateY(calc(.3475 * (var(--h1) - 15px))); } }
 @media (max-width: 1040px) { .sub { top: 84px; } html:has(.sub) { scroll-padding-top: 136px; } } @media (max-width: 700px) { .sub { --bar: 46px; margin: 0; background: var(--blue); pointer-events: auto; } .sub .in { justify-content: flex-start; gap: 26px; } .head.flat:has(+ .sub) { padding-bottom: 4px; } }
 @media (max-width: 640px) { .sub { top: 64px; } html:has(.sub) { scroll-padding-top: 110px; } }
 .gf { scroll-margin-top: 48px; }
