@@ -257,16 +257,16 @@ window.courseScenes = ({ NAVY, ORANGE, PALE, GREY, INK, TAU, clamp, ease, line, 
   } };
 
   // Dilatancy: the same grains packed densely and loosely, sheared under a constant vertical stress (discrete element method, course-grains.js).
-  // The dense sample contracts slightly and then swells, the loose one shrinks, and both approach the same void ratio.
+  // The dense sample contracts slightly and then swells, and its stress passes a peak; the loose one shrinks and hardens. Both approach the same state.
   const dilatancy = { length: 9, start() {
     const g = this.g = window.courseGrains, raw = (t) => Uint8Array.from(atob(t), (q) => q.charCodeAt(0)).buffer, area = (h) => (g.width * h - g.solid) / g.solid;
-    this.runs = g.runs.map((r) => ({ height: r.height, e: r.height.map(area), scale: r.scale, start: new Uint16Array(raw(r.start)), move: new Int8Array(raw(r.move)) }));
+    this.runs = g.runs.map((r) => ({ height: r.height, e: r.height.map(area), stress: r.stress, scale: r.scale, start: new Uint16Array(raw(r.start)), move: new Int8Array(raw(r.move)) }));
     this.end = this.runs.reduce((v, r) => v + r.e.slice(-8).reduce((a, b) => a + b, 0) / 16, 0);
   }, draw(c, s, k) {
-    const g = this.g, m = clamp((s - 0.7) / 7.6), S = 8.8, W = g.width, base = 150, at = (list) => { const v = m * (list.length - 1), i = Math.min(list.length - 2, Math.floor(v)); return list[i] + (list[i + 1] - list[i]) * (v - i); };
-    const X = (q) => 34 + 390 * q, Y = (e) => 240 - 300 * (e - 0.17), look = [[NAVY, '#cfcfe8', '#8b8bc4'], ['#c8690a', '#fbdcb3', '#f5a64c']];
+    const g = this.g, m = clamp((s - 0.7) / 7.6), S = 7.6, W = g.width, left = 10, at = (list) => { const v = m * (list.length - 1), i = Math.min(list.length - 2, Math.floor(v)); return list[i] + (list[i + 1] - list[i]) * (v - i); };
+    const look = [[NAVY, '#cfcfe8', '#8b8bc4', NAVY], ['#c8690a', '#fbdcb3', '#f5a64c', '#b45f06']];
     this.runs.forEach((r, n) => {
-      const h = at(r.height), left = 8 + 226 * n, tilt = g.shear * m * r.height[0] * S, v = m * g.frames, i = Math.min(g.frames - 1, Math.floor(v)), f = v - i, N = g.radius.length, top = base - h * S, [dark, pale, band] = look[n];
+      const h = at(r.height), base = n ? 252 : 118, tilt = g.shear * m * r.height[0] * S, v = m * g.frames, i = Math.min(g.frames - 1, Math.floor(v)), f = v - i, N = g.radius.length, top = base - h * S, [dark, pale, band, ink] = look[n];
       c.save(); c.beginPath(); c.moveTo(left, base); c.lineTo(left + W * S, base); c.lineTo(left + W * S + tilt, top); c.lineTo(left + tilt, top); c.closePath(); c.clip();
       for (let j = 0; j < N; j++) {
         const part = (o) => { const p = r.move[2 * (i * N + j) + o]; return r.scale * (p + (r.move[2 * ((i + 1) * N + j) + o] - p) * f); }, x0 = r.start[2 * j] / 1000, y = r.start[2 * j + 1] / 1000 * h / r.height[0] + part(1), x = x0 + part(0), R = g.radius[j] * S;
@@ -276,13 +276,18 @@ window.courseScenes = ({ NAVY, ORANGE, PALE, GREY, INK, TAU, clamp, ease, line, 
       c.fillStyle = dark; for (let j = 0; j < W; j++) for (const [x, y] of [[left, base], [left + tilt, top]]) { c.beginPath(); c.arc(x + (j + 0.5) * S, y, 0.5 * S, 0, TAU); c.fill(); }   // grains glued to the plates
       c.restore();
       c.fillStyle = dark; c.fillRect(left, base, W * S, 4); c.fillRect(left + tilt, top - 4, W * S, 4);
-      line(c, [[left, base - r.height[0] * S - 2], [left + W * S + 52, base - r.height[0] * S - 2]], GREY, 1, [3, 4]);
-      text(c, n ? 'Loose' : 'Dense', left, 22, { size: 15 * k, color: n ? '#b45f06' : NAVY });
+      line(c, [[left, base - r.height[0] * S - 2], [left + W * S + 45, base - r.height[0] * S - 2]], GREY, 1, [3, 4]);
+      text(c, n ? 'Loose' : 'Dense', left, n ? 144 : 17, { size: 14 * k, color: ink });
     });
-    // Void ratio against shear strain
-    line(c, [[X(0), 170], [X(0), 246], [430, 246]], GREY, 1); line(c, [[X(0), Y(this.end)], [X(1), Y(this.end)]], GREY, 1, [4, 4]);
-    text(c, 'e', 24, 182, { size: 15 * k, italic: true, align: 'right' }); text(c, 'γ', 438, 240, { size: 15 * k, italic: true, align: 'right' }); text(c, 'Critical state', X(1), Y(this.end) - 12, { size: 14 * k, align: 'right' });
-    this.runs.forEach((r, n) => { const l = r.e.length - 1, p = []; for (let i = 0; i <= Math.floor(m * l); i++) p.push([X(i / l), Y(r.e[i])]); p.push([X(m), Y(at(r.e))]); line(c, p, look[n][0], 2.4); dot(c, X(m), Y(at(r.e)), 4.5, look[n][0]); });
+    // Shear stress and void ratio against the same shear strain, each level with the lower plate beside it
+    const X = (q) => 240 + 186 * q, T = (v) => 121.5 - 120 * v, Y = (e) => 255.5 - 400 * (e - 0.17), l = this.runs[0].e.length - 1;
+    for (const [y0, y1] of [[20, 121.5], [152, 255.5]]) line(c, [[X(0), y0], [X(0), y1], [430, y1]], GREY, 1);
+    line(c, [[X(0), Y(this.end)], [X(1), Y(this.end)]], GREY, 1, [4, 4]); text(c, 'Critical state', X(1), Y(this.end) - 14, { size: 13 * k, align: 'right' });
+    text(c, 'τ', 230, 31, { size: 15 * k, italic: true, align: 'right' }); text(c, 'e', 230, 163, { size: 15 * k, italic: true, align: 'right' });
+    for (const y of [114, 248]) text(c, 'γ', 434, y, { size: 15 * k, italic: true, align: 'right' });
+    for (const [key, V] of [['stress', T], ['e', Y]]) this.runs.forEach((r, n) => {
+      const p = []; for (let i = 0; i <= Math.floor(m * l); i++) p.push([X(i / l), V(r[key][i])]); const q = [X(m), V(at(r[key]))]; line(c, [...p, q], look[n][0], 2.4); dot(c, ...q, 4.5, look[n][0]);
+    });
   } };
 
   // Mandel's problem: a saturated elastic block between rigid plates under a constant force, draining at its sides.
