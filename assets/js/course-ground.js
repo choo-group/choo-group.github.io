@@ -35,8 +35,8 @@ window.courseScenes = ({ NAVY, ORANGE, PALE, GREY, INK, TAU, clamp, ease, line, 
 
   // Undrained bearing failure of a strip footing: Prandtl's mechanism, an exact solution with q = (2 + π) su. The wedge under the
   // footing moves down with it, the fans shear around the footing edges and the outer wedges move up at 45 degrees.
-  const footing = { length: 6.4, draw(c, s, k) {
-    const B = 116, cx = 220, y0 = 108, R = B * Math.SQRT1_2, load = ease((s - 0.4) / 2), d = 15 * ease((s - 2.6) / 3);
+  const footing = { length: 6, draw(c, s, k) {
+    const B = 116, cx = 220, y0 = 108, R = B * Math.SQRT1_2, load = ease((s - 0.1) / 1.3), d = 17 * ease((s - 1.3) / 3.4);
     const at = (x, y) => {   // zone and displacement, x from the middle and y downwards
       const g = Math.sign(x) || 1, a = Math.abs(x), r = a - B / 2, h = d * Math.SQRT1_2;
       if (y < B / 2 - a) return [1, 0, d];
@@ -50,7 +50,7 @@ window.courseScenes = ({ NAVY, ORANGE, PALE, GREY, INK, TAU, clamp, ease, line, 
     for (let y = 14.5; y < 146; y += 14.5) trace((t) => [-212 + 424 * t, y], 420);
     for (let x = -203; x < 212; x += 14.5) trace((t) => [x, 0.5 + 145 * t], 145);
     trace((t) => [-212 + (212 - B / 2) * t, 0.5], 150); trace((t) => [B / 2 + (212 - B / 2) * t, 0.5], 150);
-    c.globalAlpha = ease((s - 2.2) / 0.6);
+    c.globalAlpha = ease((s - 1.1) / 0.5);
     for (const g of [-1, 1]) { line(c, outline(g), ORANGE, 2); line(c, [[cx, y0 + B / 2], [cx + g * B / 2, y0 + d]], ORANGE, 2); }
     c.globalAlpha = 1;
     c.fillStyle = NAVY; c.fillRect(cx - B / 2, y0 + d - 20, B, 20);
@@ -60,22 +60,22 @@ window.courseScenes = ({ NAVY, ORANGE, PALE, GREY, INK, TAU, clamp, ease, line, 
 
   // Load transfer of a pile in sand, integrated upwards from the base. L = 20 m, D = 0.6 m, concrete. The shaft friction 0.3 σ'v
   // is reached at a slip of 5 mm, the base resistance of 4 MPa at a settlement of 10% of the diameter.
-  const pile = { length: 7, start() {
+  const pile = { length: 6.4, start() {
     const n = 80, dz = 20 / n, per = Math.PI * 0.6, area = Math.PI * 0.09, EA = 3e7 * area; this.runs = [];
     for (let i = 0; i <= 400; i++) {
       const tip = 0.06 * Math.pow(i / 400, 3); let w = tip, Q = 4000 * area * tip / (0.02 + tip * 2 / 3); const base = Q, f = [Q], tau = [];
       for (let j = n - 1; j >= 0; j--) { const t = 0.3 * 9 * (j + 0.5) * dz * Math.min(1, w / 0.005); Q += t * per * dz; w += Q * dz / EA; f.unshift(Q); tau.unshift(t); }
-      this.runs.push({ Q, base, f, tau });
+      this.runs.push({ Q, base, f, tau, w });
     }
   }, at(load) { return this.runs.find((r) => r.Q >= load) || this.runs[400]; }, draw(c, s, k) {
-    const top = this.runs[400].Q, load = top * ease((s - 0.4) / 5.6), r = this.at(load), Y = (i) => 62 + 160 * i / 80, x = 104, X = (q) => 246 + 122 * q / top;
-    c.fillStyle = SOIL; c.fillRect(14, 62, 196, 190); line(c, [[14, 62], [210, 62]], INK, 1.5);
+    const top = this.runs[400].Q, load = top * ease((s - 0.1) / 5.2), r = this.at(load), Y = (i) => 62 + 160 * i / 80, sink = load > 0 ? 15 * r.w / this.runs[400].w : 0, x = 104, X = (q) => 246 + 122 * q / top;
+    c.fillStyle = SOIL; c.fillRect(14, 62, 196, 197); line(c, [[14, 62], [210, 62]], INK, 1.5);
     if (load > 0) {
       for (let i = 5; i < 80; i += 9) { const l = r.tau[i] * 0.62; if (l > 3) for (const g of [-1, 1]) arrow(c, x + g * 19, Y(i) + l / 2 + 5, x + g * 19, Y(i) - l / 2 - 6, ORANGE, 2); }
-      const b = 26 * r.base / this.runs[400].base; if (b > 4) for (const q of [-8, 8]) arrow(c, x + q, 226 + b, x + q, 225, ORANGE, 2.4);
-      if (load > 0.04 * top) arrow(c, x, 40 - 32 * load / top, x, 44, NAVY, 4);
+      const b = 13 * r.base / this.runs[400].base; if (b > 2) for (const q of [-8, 8]) arrow(c, x + q, 226 + sink + b, x + q, 225 + sink, ORANGE, 2.4);
+      if (load > 0.04 * top) arrow(c, x, 24 + sink - 22 * load / top, x, 28 + sink, NAVY, 4);
     }
-    c.fillStyle = NAVY; c.fillRect(x - 11, 46, 22, 176);
+    c.fillStyle = NAVY; c.fillRect(x - 11, 30 + sink, 22, 192);
     text(c, 'Axial force', 430, 26, { size: 14 * k, align: 'right' });
     line(c, [[246, 62], [246, 236]], GREY, 1); line(c, [[246, 62], [430, 62]], GREY, 1);
     for (const q of [0.25, 0.5, 0.75]) if (load > q * top) line(c, this.at(q * top).f.map((v, i) => [X(v), Y(i)]), PALE, 1.4);
