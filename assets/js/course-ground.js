@@ -290,7 +290,7 @@ window.courseScenes = ({ NAVY, ORANGE, PALE, GREY, INK, TAU, clamp, ease, line, 
       line(c, [[X(0), y0], [X(0), y1], [430, y1]], GREY, 1); line(c, [[X(0), q], [X(1), q]], GREY, 1, [4, 4]);
       text(c, label, X(0), y0 - 7, { size: 13 * k }); text(c, 'Shear strain', 430, y1 - 7, { size: 13 * k, align: 'right' });
     }
-    text(c, 'Critical state', X(1), Y(this.end) - 10.5, { size: 11.5 * k, align: 'right', color: '#66665a' });
+    for (const y of [T(0.42) + 10 + 8 * k, Y(this.end) - 10.5]) text(c, 'Critical state', X(1), y, { size: 11.5 * k, align: 'right', color: '#66665a' });
     for (const [key, V] of [['stress', T], ['e', Y]]) this.runs.forEach((r, n) => {
       const p = []; for (let i = 0; i <= Math.floor(m * l); i++) p.push([X(i / l), V(r[key][i])]); const q = [X(m), V(at(r[key]))]; line(c, [...p, q], look[n][0], 2.4); dot(c, ...q, 4.5, look[n][0]);
     });
