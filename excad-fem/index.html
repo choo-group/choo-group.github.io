@@ -1,42 +1,65 @@
 ---
 # 검증 예시를 더하려면 결과 파일을 이 폴더에 넣고 cases에 한 묶음을 더합니다.
-# link가 없는 사례는 링크 대신 "준비 중"으로 나옵니다. image는 assets/img/excad-fem/에 둡니다.
+# 글, 그래프, 표의 숫자는 EXCAD의 site/index.html과 같습니다. 그래프는 _includes/excad/, 그림은 assets/img/excad-fem/에 둡니다.
 # 검색과 사이트맵에서 빠지고 메뉴에도 없습니다.
 layout: default
 lang: ko
-title: EXCAD FEM 검증 예시
-description: 개발 중인 굴착 해석 프로그램 EXCAD FEM의 검증 예시
+title: EXCAD FEM 검증 보고서
+description: 개발 중인 굴착 해석 프로그램 EXCAD FEM의 검증 보고서
 permalink: /excad-fem/
 sitemap: false
 noindex: true
-warning: 개발 중인 프로그램의 검증&nbsp;예시이며 설계에 쓰지 않습니다.
-intro: 문헌에 실린 굴착 사례를 문헌의 지반 물성을 그대로 적용해 해석하고, 다른 해석 결과나 실측과 비교한 것입니다. 결과를 맞추려고 물성을 조정하지 않았고, 맞지 않는 부분도 그대로 제시합니다. 사례를 열면 굴착 단계를 따라 벽체 변위, 휨모멘트, 배면 침하가 어떻게 달라지는지 볼 수 있습니다.
+lead: 개발 중인 프로그램의 검증 예시이며 설계에 쓰지 않습니다.
+photo: /assets/img/excad-fem/hero.webp
+photo_small: /assets/img/excad-fem/hero-1000.webp
+photo_w: 2000
+photo_h: 960
+photo_alt: TNEC 굴착의 입체 해석 화면. 슬래브와 버팀보로 지지한 지하연속벽과 지층
+photo_y: 40%
 cases:
   - name: 타이베이 TNEC 굴착
     link: /excad-fem/tnec_ou1998.html
-    text: 연약 점토 지반에서 지하연속벽과 슬래브로 깊이 19.7 m를 굴착한 톱다운 현장입니다. 같은 물성을 PLAXIS로 해석한 논문의 결과, 경사계와 지표 침하 실측과 비교합니다. 벽체 최대 변위와 침하는 비슷하고 벽체 선단(wall toe) 변위는 계산이 더 큽니다. 선단 변위에 가장 민감한 입력도 함께 설명합니다. 현장을 입체로 돌려 볼 수도 있습니다.
-    source: Ou, Liao &amp; Lin (1998), J. Geotech. Geoenviron. Eng. 124(9); Li, Abdi, Teng &amp; Ou (2023), J. GeoEngineering 18(3)
-    image: /assets/img/excad-fem/tnec_ou1998.webp
-    image_w: 1404
-    image_h: 568
-    alt: 최종 굴착 단계의 수평변위 분포. 굴착 바닥 부근의 벽체에서 변위가 가장 크다.
-    caption: 최종 굴착 단계의 수평변위 (mm, 굴착측 +)
+    text: 연약 점토 지반에서 지하연속벽과 지하층 슬래브로 깊이 19.7 m를 굴착한 톱다운 현장이다. 벽체 최대 수평변위와 지표 침하는 실측과 유사하였으나, 굴착면 아래 벽체 하부의 변위는 실측보다 크게 산정되었다.
+    scale: 절점 8,673개, 해석 시간 약 59초
+    source: Ou 등(1998), Li 등(2023)
+    image: /assets/img/excad-fem/tnec.webp
+    alt: TNEC 굴착 내부의 입체 화면
+    chart: tnec
+    caption: 최종 굴착 시 벽체 수평변위
+    compare: 실측
+    rows:
+      - ["벽체 최대 수평변위 (mm)", "110", "110", "106"]
+      - ["지표 최대 침하 (mm)", "73", "71", "78"]
   - name: 시카고 SQBRC 굴착
     link: /excad-fem/sqbrc_kim_finno2019.html
-    text: 널말뚝에 버팀보 1단과 앵커 2단을 쓴 깊이 13.1 m 현장입니다. 같은 조건을 PLAXIS로 해석한 논문의 결과, 경사계 실측과 비교합니다. 앵커 긴장력은 논문에 없어 가정했고, 그 가정에 따라 결과가 달라지는 범위를 함께 제시합니다. 현장을 입체로 돌려 볼 수도 있습니다.
-    source: Kim &amp; Finno (2019), J. Geotech. Geoenviron. Eng. 145(9); (2020), Comput. Geotech. 122
-    image: /assets/img/excad-fem/sqbrc_kim_finno2019.webp
-    image_w: 1404
-    image_h: 428
-    alt: 최종 굴착 단계의 수평변위 분포. 굴착 바닥 부근의 벽체에서 변위가 가장 크다.
-    caption: 최종 굴착 단계의 수평변위 (mm, 굴착측 +)
+    text: 널말뚝을 앵커 2단과 버팀보 1단으로 지지하여 깊이 13.1 m를 굴착한 현장이다. 벽체 변위는 PLAXIS 해석값과 약 10% 이내로 일치하였으나 실측보다 작았다. 문헌에 없는 앵커 긴장력이 결과를 크게 좌우하였다.
+    scale: 절점 5,333개, 해석 시간 약 13초
+    source: Kim과 Finno(2019, 2020)
+    image: /assets/img/excad-fem/sqbrc.webp
+    alt: 시카고 SQBRC 굴착의 입체 화면
+    chart: sqbrc
+    caption: 최종 굴착 시 벽체 수평변위
+    compare: 실측
+    rows:
+      - ["벽체 최대 수평변위 (mm)", "27", "28", "34"]
+      - ["벽체에서 6 m 지점의 침하 (mm)", "15", "-", "24~37"]
+  - name: Schweiger 굴착 벤치마크
+    link: /excad-fem/schweiger1998.html
+    text: 같은 조건을 여러 참가팀이 해석한 가상의 굴착 문제이다. EXCAD FEM으로 산정한 지표 변위는 대부분의 구간에서 참가팀 결과의 범위에 들었다. 실제 현장이 아니므로 실측과의 비교는 없다.
+    scale: 절점 4,603개, 해석 시간 약 3초
+    source: Schweiger(1998), Potts와 Zdravković(2001)
+    chart: schweiger
+    caption: 최종 굴착 시 지표 연직변위
+    compare: 참가팀 범위
 ---
-{% include head.html title=page.title joined=true %}
-<section class="ovw course fem"><div class="in"><div class="ov"><p class="lead">{{ page.warning }}</p><p>{{ page.intro }}</p></div></div></section>
+{% include head.html title=page.title %}
 <div class="body fem">
-{% for c in page.cases %}<section class="case{% unless c.image %} plain{% endunless %}"><div><p class="m">사례 {{ forloop.index }}</p><h2>{{ c.name }}</h2><p>{{ c.text }}</p><p class="m">출처: {{ c.source }}</p>
-<p>{% if c.link %}<a class="go" href="{{ c.link }}">해석 결과 보기</a>{% else %}<span class="wait">준비 중</span>{% endif %}</p></div>
-{% if c.image %}<figure><a href="{{ c.link }}" tabindex="-1" aria-hidden="true"><img src="{{ c.image }}" alt="{{ c.alt | escape }}" width="{{ c.image_w }}" height="{{ c.image_h }}"></a><figcaption>{{ c.caption }}</figcaption></figure>{% endif %}</section>
-{% endfor %}
-<p><a href="/excad-fem/schweiger1998.html">프로그램 간 비교</a>: 가상의 굴착 문제를 해석한 12팀의 결과 범위와 비교 (Schweiger 1998)</p>
-</div>
+<h2>검증 사례</h2>
+<div class="fi"><p>문헌에 보고된 굴착 사례를 해석하고, 그 결과를 다른 해석값 및 실측값과 비교하였다.</p><p>지반 물성은 문헌에 제시된 값을 적용하였으며, 문헌에 없는 조건은 가정하여 각 보고서에 정리하였다. 보고서에는 굴착 단계별 벽체 변위와 휨모멘트, 배면 지표 침하, 실측과 차이가 나는 부분을 함께 수록하였다.</p></div>
+{% for c in page.cases %}<section class="case{% unless c.image %} two{% endunless %}">
+{% if c.image %}<a class="pic" href="{{ c.link }}" tabindex="-1" aria-hidden="true"><img src="{{ c.image }}" alt="{{ c.alt | escape }}" width="1000" height="625" loading="lazy"></a>{% endif %}
+<div class="tx"><h3><a href="{{ c.link }}">{{ c.name }}</a></h3><p>{{ c.text }}</p>{% unless c.rows %}<p class="m">{{ c.scale }}</p><p><a class="go" href="{{ c.link }}">보고서 보기</a></p><p class="m">출처: {{ c.source }}</p>{% endunless %}</div>
+<figure>{% include excad/{{ c.chart }}.svg %}<figcaption>{{ c.caption }} <span><i class="ln"></i>EXCAD FEM</span> <span><i class="{% if c.rows %}mk{% else %}bd{% endif %}"></i>{{ c.compare }}</span></figcaption></figure>
+{% if c.rows %}<div class="nu"><table><tr><td></td><th>EXCAD FEM</th><th>PLAXIS</th><th>실측</th></tr>{% for r in c.rows %}<tr><th>{{ r[0] }}</th><td>{{ r[1] }}</td><td>{{ r[2] }}</td><td>{{ r[3] }}</td></tr>{% endfor %}</table><p class="m">{{ c.scale }}</p><p><a class="go" href="{{ c.link }}">보고서 보기</a></p><p class="m">출처: {{ c.source }}</p></div>{% endif %}
+</section>
+{% endfor %}</div>
