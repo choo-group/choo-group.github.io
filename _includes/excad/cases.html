@@ -1,0 +1,7 @@
+{% for c in include.list %}<section class="case{% unless c.image %} two{% endunless %}">
+{% if c.image %}<a class="pic" href="{{ c.link }}" tabindex="-1" aria-hidden="true"><img src="{{ c.image }}" alt="{{ c.alt | escape }}" width="1000" height="625" loading="lazy"></a>{% endif %}
+<div class="tx"><h3><a href="{{ c.link }}">{{ c.name }}</a></h3><p>{{ c.text }}</p>{% unless c.image %}{% include excad/more.html %}{% endunless %}</div>
+<figure>{% include excad/{{ c.chart }}.svg %}<figcaption>{{ c.caption }}{% for k in c.keys %} <span><i class="{{ k[0] }}"></i>{{ k[1] }}</span>{% endfor %}</figcaption></figure>
+{% if c.image %}<div class="nu">{% include excad/more.html %}</div>{% endif %}
+</section>
+{% endfor %}
