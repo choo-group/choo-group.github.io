@@ -175,14 +175,15 @@ function appear(root) {
   addEventListener('beforeprint', () => { for (const move of waiting.values()) move.cancel(); });
 }
 // A picture whose parts appear one after another: thin lines reach out from the part before, and the next part grows with them.
-// The names below appear with their parts. The finished picture rests for eight seconds, the later parts fade, and it starts again. It moves only while it is on the screen.
+// The names below appear with their parts. It plays once, when it is first on the screen, and stays finished.
+// Pointing at it with a mouse or tapping it fades the later parts and plays it again.
 // data-step: 1 or 2. data-zoom="x y s": the part starts moved by x y (picture = 1000 wide) at the size s. data-spread="x% y%": it spreads from this point.
 function build(box) {
-  const parts = [...box.parentNode.querySelectorAll('[data-step]')], begin = [.7, 2.6], grow = 1.4, rest = 8, fade = .8, all = begin[1] + grow + rest + fade;
+  const parts = [...box.parentNode.querySelectorAll('[data-step]')], begin = [.7, 2.6], grow = 1.4, fade = .5, done = begin[1] + grow;
   const ease = (x) => { x = Math.min(1, Math.max(0, x)); return x < .5 ? 4 * x * x * x : 1 - (2 - 2 * x) ** 3 / 2; };
-  let time = 0, last = 0, frame = 0, was = '';
+  let time = 0, last = 0, frame = 0, seen = false, was = '';
   const draw = () => {
-    const step = begin.map((b) => (time - b) / grow), out = 1 - ease((time - all + fade) / fade);
+    const step = begin.map((b) => (time - b) / grow), out = 1 - ease((time - done) / fade);
     const now = step.map((x) => Math.min(1, Math.max(0, x))).join() + out;
     if (now === was) return;
     was = now; box.classList.add('on');
@@ -205,14 +206,20 @@ function build(box) {
   };
   const run = (now) => {
     if (!box.isConnected) return;
+    const before = time;
     time += Math.min(.05, (now - last) / 1000); last = now;
-    if (time > all) time = 0;
+    if (before < done && time >= done) { time = done; draw(); frame = 0; return; }
+    if (time >= done + fade) time = begin[0] / 2;
     draw(); frame = requestAnimationFrame(run);
   };
   const start = () => new IntersectionObserver(([e]) => {
     cancelAnimationFrame(frame);
-    if (e.isIntersecting) { last = performance.now(); frame = requestAnimationFrame(run); }
+    frame = 0; seen = e.isIntersecting;
+    if (seen && time !== done) { last = performance.now(); frame = requestAnimationFrame(run); }
   }, { threshold: .3 }).observe(box);
+  const again = () => { if (seen && !frame && time === done) { last = performance.now(); frame = requestAnimationFrame(run); } };
+  box.parentNode.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') again(); });
+  box.parentNode.addEventListener('click', again);
   Promise.allSettled([...box.querySelectorAll('img')].map((i) => i.decode())).then(start);
 }
 // Email addresses are written with [at] in the pages, to keep them from address collectors, and become links here.
