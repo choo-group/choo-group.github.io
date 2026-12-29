@@ -119,8 +119,8 @@ h1, h2 { letter-spacing: -.01em; } :lang(ko) { word-break: keep-all; }
 .sc { margin: 0; } .sc img { display: block; width: 100%; height: auto; aspect-ratio: auto; box-shadow: none; background: none; } .sc figcaption { display: grid; grid-template-columns: 27.5% 31% 41.5%; padding: 0; margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--soft); text-align: center; } .sc strong { display: block; margin-bottom: 2px; font: 600 clamp(16px, 1.25vw, 18px)/1.4 Jost, Poppins, sans-serif; color: var(--blue); }
 /* A picture whose parts appear one after another (build() in site.js). Without the script it simply stands complete. */
 .build { position: relative; aspect-ratio: 1000 / 440; } .sc .build img { position: absolute; } .build svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .build line { stroke: #6560b6; stroke-width: 2.1; stroke-linecap: round; } .build circle { fill: none; stroke: #f7962f; stroke-width: 3.6; }
-@media screen and (prefers-reduced-motion: no-preference) { .js .build:not(.on) [data-step] { opacity: 0; } }
-@media print { .build [data-step] { opacity: 1 !important; transform: none !important; -webkit-mask-image: none !important; mask-image: none !important; } }
+@media screen and (prefers-reduced-motion: no-preference) { .js .build:not(.on) [data-step], .js .build:not(.on) + figcaption [data-step] { opacity: 0; } }
+@media print { .sc [data-step] { opacity: 1 !important; transform: none !important; -webkit-mask-image: none !important; mask-image: none !important; } }
 @media (max-width: 960px) { .ov { grid-template-columns: 1fr; } .sc { margin-inline: -12px; } }
 @media (min-width: 961px) and (max-width: 1699px) { .sc figcaption { font-size: clamp(13px, .97vw, 14px); white-space: nowrap; } } @media (min-width: 961px) and (max-width: 1240px) { .sc figcaption { white-space: normal; } .sc figcaption span { padding: 0 4px; } } 
 .head p { text-wrap: pretty; }

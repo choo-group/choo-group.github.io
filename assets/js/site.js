@@ -175,10 +175,10 @@ function appear(root) {
   addEventListener('beforeprint', () => { for (const move of waiting.values()) move.cancel(); });
 }
 // A picture whose parts appear one after another: thin lines reach out from the part before, and the next part grows with them.
-// The finished picture rests for eight seconds, the later parts fade, and it starts again. It moves only while it is on the screen.
+// The names below appear with their parts. The finished picture rests for eight seconds, the later parts fade, and it starts again. It moves only while it is on the screen.
 // data-step: 1 or 2. data-zoom="x y s": the part starts moved by x y (picture = 1000 wide) at the size s. data-spread="x% y%": it spreads from this point.
 function build(box) {
-  const parts = [...box.querySelectorAll('[data-step]')], begin = [.7, 2.6], grow = 1.4, rest = 8, fade = .8, all = begin[1] + grow + rest + fade;
+  const parts = [...box.parentNode.querySelectorAll('[data-step]')], begin = [.7, 2.6], grow = 1.4, rest = 8, fade = .8, all = begin[1] + grow + rest + fade;
   const ease = (x) => { x = Math.min(1, Math.max(0, x)); return x < .5 ? 4 * x * x * x : 1 - (2 - 2 * x) ** 3 / 2; };
   let time = 0, last = 0, frame = 0, was = '';
   const draw = () => {
@@ -189,7 +189,7 @@ function build(box) {
     const unit = box.clientWidth / 1000;
     for (const p of parts) {
       const x = step[p.dataset.step - 1], e = ease(x);
-      p.style.opacity = x <= 0 ? 0 : out * (p.localName === 'line' ? 1 : Math.min(1, p.dataset.zoom ? x * 6 : p.dataset.spread ? 1 : x * 8));
+      p.style.opacity = x <= 0 ? 0 : out * (p.localName === 'line' ? 1 : Math.min(1, p.dataset.zoom ? x * 6 : p.dataset.spread ? 1 : p.localName === 'span' ? ease(x * 1.6 - .6) : x * 8));
       if (p.localName === 'line') {
         const [a, b] = p.dataset.from.split(' ').map(Number), k = p.parentNode.parentNode.querySelector('[data-spread]') ? ease(x * 1.8) : e;
         p.end ||= [p.x2.baseVal.value, p.y2.baseVal.value];
