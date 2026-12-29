@@ -11,7 +11,7 @@
 | 연구 과제와 지원 기관 | `_data/projects.yml` |
 | 강의 | `_data/courses.yml` |
 | 과목별 페이지 | `teaching/` 안의 과목 파일. 맨 위에서 학기, 시간, 강의실, 조교, 강의노트 주소(`notes`, `#` 자리에 토픽 번호)를 고칩니다. 강의노트는 `assets/notes/` 안의 과목 폴더에 둡니다. 강의노트를 올리지 않는 과목은 `notes` 줄을 넣지 않습니다. 파트 그림은 `motion`에 적은 이름으로 `assets/js/course.js`와, `scenes`에 적은 파일(`assets/js/course-ground.js`)이 그립니다. 새 과목은 파일을 복사해 고치고 `_data/courses.yml`에 `page:` 줄을 넣습니다. 공개 저장소이므로 강의노트는 반드시 과목 암호를 건 PDF만 올리고, 암호나 암호 없는 파일은 넣지 않습니다 |
-| EXCAD FEM 검증 예시(`/excad-fem/`, 메뉴와 검색에 없음) | `excad-fem/index.html` 맨 위의 `cases`. 결과 파일은 같은 폴더에, 질문은 `_includes/excad-questions.html`에 둡니다 |
+| EXCAD FEM 검증 예시(`/excad-fem/`, 메뉴와 검색에 없음) | `excad-fem/index.html` 맨 위의 `cases`. 결과 파일은 같은 폴더에 둡니다 |
 | 교수 소개 글 | `jinhyun-choo.md` |
 | 교수 학력, 경력, 수상 | `_data/cv.yml` |
 | 연락처, 학생과 협력 안내 | `contact.html` |
