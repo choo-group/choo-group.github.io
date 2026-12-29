@@ -59,6 +59,12 @@ function initPage(root) {
   const seen = new Set(), held = new Set();
   // iPhones in Low Power Mode refuse to start a video by themselves. A moving picture (assets/img/moving/, same name) then takes its place; until it has loaded, the first touch starts the videos.
   const stand = new Map(), refused = new Set();
+  // data-from (seconds): where the story of a looped video begins. It starts there each time the video comes into view; without motion, data-still, the last scene, is shown.
+  const rewind = (v) => { if (v.dataset.from && v.readyState) v.currentTime = v.dataset.from; };
+  for (const v of videos) if (v.dataset.from) {
+    if (still) v.poster = v.dataset.still;
+    else if (v.readyState) rewind(v); else v.addEventListener('loadedmetadata', () => rewind(v), { once: true });
+  }
   const play = (v) => {
     if (stand.get(v)?.isConnected) return;
     v.play().then(() => refused.delete(v), (e) => {
@@ -73,19 +79,27 @@ function initPage(root) {
   };
   const touch = (e) => { if (!root.isConnected || e.target.closest?.('.auto')) return; for (const v of refused) if (on && seen.has(v) && !held.has(v)) play(v); };
   for (const t of ['touchend', 'click']) document.addEventListener(t, touch, { capture: true, passive: true });
+  const due = new Map();
   const apply = () => {
     for (const v of videos) { v.muted = true; if (!on || !seen.has(v) || held.has(v)) { v.pause(); continue; }
+      if (due.has(v)) continue;
       // Pictures side by side start one after another on wide screens.
       const wait = innerWidth > 960 && !v.dataset.started ? Number(v.dataset.wait || 0) : 0;
       v.dataset.started = 1;
-      if (wait) setTimeout(() => { if (on && seen.has(v) && !held.has(v)) play(v); }, wait); else play(v);
+      if (wait) due.set(v, setTimeout(() => { due.delete(v); if (on && seen.has(v) && !held.has(v)) play(v); }, wait)); else play(v);
     }
     if (motion) motion.textContent = on ? motion.dataset.pause : motion.dataset.play;
   };
   const watch = new IntersectionObserver((list) => {
-    for (const e of list) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); }
+    for (const e of list) {
+      const v = e.target, part = e.intersectionRatio;
+      if (!v.dataset.from) { if (part >= .25) seen.add(v); else seen.delete(v); continue; }
+      // The pictures on Research start once half of them shows (or they fill much of the window), and stop and go back to the beginning when they have left it.
+      if (part >= .5 || e.intersectionRect.height > innerHeight * .4) seen.add(v);
+      else if (part < .05 && seen.delete(v)) { clearTimeout(due.get(v)); due.delete(v); delete v.dataset.started; v.pause(); if (!held.has(v)) rewind(v); }
+    }
     apply();
-  }, { threshold: 0.25 });
+  }, { threshold: [0, .05, .15, .25, .33, .42, .5] });
   videos.forEach((v) => watch.observe(v));
   // The home video stops and restarts on a click or tap; the button appears only for keyboard users.
   if (motion) { motion.onclick = () => { on = !on; apply(); }; for (const v of videos) v.onclick = () => { on = v.paused; apply(); }; }

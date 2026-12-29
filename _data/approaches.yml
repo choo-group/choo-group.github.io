@@ -4,6 +4,7 @@
   text: 'When the ground fails, it can deform severely, fracture, and flow, often while interacting with fluids and heat. Standard analysis methods rarely capture this behavior in full. We focus on these demanding problems, developing constitutive models and numerical methods for high-fidelity simulation. High-performance computing makes the simulations practical at realistic scales.'
   image: /assets/img/approaches/modeling.jpg
   video: /assets/video/modeling.mp4
+  from: 9.375
   image_alt: 'Two simulations in turn: a debris flow running down a valley and spreading into a fan, and a crack growing through a block of rock under load'
   papers:
   - title: 'GeoWarp: An automatically differentiable and GPU-accelerated implicit MPM framework for geomechanics based on NVIDIA Warp'
@@ -20,6 +21,7 @@
   text: 'Most of the ground is out of sight, and measurements sample only a small part of it. We combine machine learning with physics-based simulation to infer its hidden properties through inverse analysis, quantify the remaining uncertainty, and inform engineering decisions. Our tools include differentiable simulators that learn from measurements, interpretable data-driven models, and AI agents that assist with calibration and analysis.'
   image: /assets/img/approaches/learning.jpg
   video: /assets/video/learning.mp4
+  from: 1.525
   image_alt: 'Borehole measurements feed a neural network, and the hidden layers of the ground come into focus as it learns'
   papers:
   - title: An agentic-AI calibrate–diagnose–suggest workflow for parameter identification in soil constitutive models
@@ -36,6 +38,7 @@
   text: 'Reliable models need reliable data. We test soils and rocks in the laboratory, using imaging and sensing to observe how they deform and change. In the field, monitoring shows how the ground responds to real construction. These data reveal the mechanisms that models must represent, and provide the basis for calibration, validation, and inverse analysis.'
   image: /assets/img/approaches/experiment.jpg
   video: /assets/video/experiment.mp4
+  from: 2.225
   image_alt: 'A sand specimen in a triaxial cell shortens and shears along a band while its response curve is drawn'
   papers:
   - title: 'Influence of drainage direction on creep behavior of soft ground: An experimental investigation'

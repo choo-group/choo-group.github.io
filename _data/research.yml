@@ -6,6 +6,7 @@
   text: 'Safe construction depends on knowing how the ground will deform and fail. We investigate the mechanical behavior of soils and rocks around structures, from laboratory to field scale, and develop constitutive models that represent it. Calibrated against test data, these models provide a predictive core for digital twins of infrastructure.'
   illustration: /assets/img/topics/infrastructure.webp
   animation: /assets/video/infrastructure.mp4
+  from: 2.125
   main:
     image: /assets/img/research/triaxial.jpg
     caption: Cracks linking two flaws inside a rock under true triaxial compression
@@ -49,6 +50,7 @@
   text: 'Geohazards such as landslides, earthquakes, floods, and ground collapses can strike with little warning, which makes it essential to understand how failure begins and develops. We study how the ground and earth structures lose stability, from slope failure and fault rupture to the erosion of dams, drawing on the mechanics of failure, large deformation, and coupled flow. This work supports better prediction of natural hazards and more resilient infrastructure.'
   illustration: /assets/img/topics/geohazards.webp
   animation: /assets/video/geohazards.mp4
+  from: 1.475
   main:
     image: /assets/img/research/landslide-hd.jpg
     caption: Simulated landslides running down a mountain and spreading at its foot
@@ -93,6 +95,7 @@
   text: 'The performance of off-road vehicles and construction machines is governed by their interaction with the terrain. We study how soil and snow deform and flow under wheels and other moving objects, combining constitutive modeling with large-deformation simulation. This work supports construction automation and the design of vehicles, machines, and robots that operate on difficult terrain.'
   illustration: /assets/img/topics/mobility.webp
   animation: /assets/video/mobility.mp4
+  from: 2.725
   main:
     image: /assets/img/research/wheel.jpg
     caption: Wheel rolling over soft soil
@@ -129,6 +132,7 @@
   text: 'Sustainable energy and environmental protection both depend on ground that remains stable for decades or far longer, even as the climate changes. We study how solid deformation, fluid flow, heat flow, and chemical reactions are coupled in soils and rocks across space and time. This understanding provides a basis for reliable energy infrastructure, for underground storage and disposal that protects the surrounding environment, and for adaptation to climate change.'
   illustration: /assets/img/topics/energy.webp
   animation: /assets/video/energy.mp4
+  from: 2.675
   main:
     image: /assets/img/research/nam.jpg
     caption: Solute spreading in a fracture under different temperatures and flow rates
