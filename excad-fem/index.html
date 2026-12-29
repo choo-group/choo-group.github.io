@@ -1,7 +1,7 @@
 ---
 # 검증 예시를 더하려면 결과 파일을 이 폴더에 넣고 cases에 한 묶음을 더합니다.
 # link가 없는 사례는 링크 대신 "준비 중"으로 나옵니다. image는 assets/img/excad-fem/에 둡니다.
-# 검색과 사이트맵에서 빠지고 메뉴에도 없습니다. 질문은 _includes/excad-questions.html에 있습니다.
+# 검색과 사이트맵에서 빠지고 메뉴에도 없습니다.
 layout: default
 lang: ko
 title: EXCAD FEM 검증 예시
@@ -38,6 +38,5 @@ cases:
 <p>{% if c.link %}<a class="go" href="{{ c.link }}">해석 결과 보기</a>{% else %}<span class="wait">준비 중</span>{% endif %}</p></div>
 {% if c.image %}<figure><a href="{{ c.link }}" tabindex="-1" aria-hidden="true"><img src="{{ c.image }}" alt="{{ c.alt | escape }}" width="{{ c.image_w }}" height="{{ c.image_h }}"></a><figcaption>{{ c.caption }}</figcaption></figure>{% endif %}</section>
 {% endfor %}
-{% include excad-questions.html %}
 <p><a href="/excad-fem/schweiger1998.html">프로그램 간 비교</a>: 가상의 굴착 문제를 해석한 12팀의 결과 범위와 비교 (Schweiger 1998)</p>
 </div>
