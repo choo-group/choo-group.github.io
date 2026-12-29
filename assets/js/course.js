@@ -79,14 +79,19 @@
       };
       [1, 2].forEach((i) => put(x(`${i}`), 90 + sum[i - 1] - half - 5 - width(x(`${i}`)), base - story * i + 5));
       const terms = ['m', [[x('1', '″')], [x('2', '″')]], '+', 'k', [['2', '−1'], ['−1', '1']], [[x('1')], [x('2')]], '=', [['0'], ['0']]], mid = 31, gap = 0.75 * z, pad = 0.42 * z;
-      const columns = (m) => m[0].map((_, j) => Math.max(...m.map((row) => width(row[j])))), size = (m) => (Array.isArray(m) ? columns(m).reduce((a, b) => a + b) + gap * (m[0].length - 1) + 2 * pad : wide(m) + (m === '+' || m === '=' ? 0.7 * z : 0));
+      // Digits line up in each column; a minus sign hangs to the left of its digit, in a space that the whole column keeps free
+      const signed = (q) => typeof q === 'string' && q[0] === '−', digit = (q) => (signed(q) ? q.slice(1) : q), room = (m, j) => (m.some((row) => signed(row[j])) ? wide('−') : 0);
+      const columns = (m) => m[0].map((_, j) => room(m, j) + Math.max(...m.map((row) => width(digit(row[j]))))), size = (m) => (Array.isArray(m) ? columns(m).reduce((a, b) => a + b) + gap * (m[0].length - 1) + 2 * pad : wide(m) + (m === '+' || m === '=' ? 0.7 * z : 0));
       let left = 430 - terms.reduce((a, m) => a + size(m) + 0.34 * z, -0.34 * z);
       for (const m of terms) {
         const w = size(m);
         if (!Array.isArray(m)) text(c, m, left + w / 2, mid + 0.35 * z, { size: z, italic: m === 'm' || m === 'k', align: 'center' });
         else {
           let at = left + pad; const h = 1.42 * z;
-          columns(m).forEach((cw, j) => { m.forEach((row, i) => put(row[j], at + (cw - width(row[j])) / 2, mid + (i ? 1.08 : -0.34) * z, row[j] === '−1' ? '#b45f06' : INK)); at += cw + gap; });
+          columns(m).forEach((cw, j) => { m.forEach((row, i) => {
+            const free = room(m, j), q = digit(row[j]), px = at + free + (cw - free - width(q)) / 2, py = mid + (i ? 1.08 : -0.34) * z, color = signed(row[j]) ? '#b45f06' : INK;
+            put(q, px, py, color); if (signed(row[j])) put('−', px - wide('−'), py, color);
+          }); at += cw + gap; });
           for (const [e, d] of [[left, 4], [left + w, -4]]) line(c, [[e + d, mid - h], [e, mid - h], [e, mid + h], [e + d, mid + h]], INK, 1.2);
         }
         left += w + 0.34 * z;
