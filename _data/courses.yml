@@ -22,6 +22,7 @@
     short: "Analysis and design of geotechnical systems: foundations, ground improvement, earth retaining systems, and slopes."
     text: This course covers the analysis and design of geotechnical systems, building on the fundamental principles of soil mechanics. Topics include site investigation, shallow and deep foundations, ground improvement, earth retaining systems, and slope stability. Emphasis is placed on understanding how subsurface conditions influence geotechnical behavior and guide the selection and evaluation of engineering solutions, fostering the engineering judgment essential for effective geotechnical practice.
   - title: Advanced Soil Mechanics
+    page: /teaching/advanced-soil-mechanics
     level: Graduate
     when: Spring
     image: /assets/img/teaching/advanced-soil-mechanics.webp
