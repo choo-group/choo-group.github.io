@@ -1,7 +1,7 @@
 ---
 # 사례를 더하려면 결과 파일을 이 폴더에 넣고 cases에 한 묶음을 더합니다.
 # 글, 그래프, 표의 숫자는 EXCAD의 site/index.html과 같습니다. 그래프는 _includes/excad/, 그림은 assets/img/excad-fem/에 둡니다.
-# stages: 맨 위 그림의 단계별 값(굴착 깊이 m, 벽체 최대 변위 mm, 지표 최대 침하 mm). 그림은 stage0.webp부터 차례로 둡니다.
+# stages: 맨 위 그림의 단계별 값(굴착 깊이 m, 벽체 최대 변위 mm, 지표 최대 침하 mm). 그림은 berlin0.webp부터 차례로 둡니다.
 # 검색과 사이트맵에서 빠지고 메뉴에도 없습니다.
 layout: default
 lang: ko
@@ -12,8 +12,22 @@ icon_dir: /excad-fem
 permalink: /excad-fem/
 sitemap: false
 noindex: true
-stages: [["0", 0, 0], ["2.8", 18, 5], ["4.9", 21, 10], ["8.6", 45, 27], ["11.8", 63, 39], ["15.2", 83, 52], ["17.3", 95, 61], ["19.7", 104, 70]]
+stages: [["0", 0, 0], ["4.8", 8, 6], ["9.3", 9, 7], ["14.4", 19, 11], ["16.8", 21, 14]]
 cases:
+  - name: 베를린 모래 굴착
+    link: /excad-fem/berlin_ak16.html
+    text: 모래 지반에서 지하연속벽을 앵커 3단으로 지지하여 깊이 16.8 m를 굴착한 현장이다. HSsmall 모델의 벽체 최대 수평변위는 실측과 0.3 mm 차이로 유사하였고, 깊이 3 m 아래의 변위는 실측과 2 mm 이내의 차이를 보였다. PLAXIS 해석값보다는 1.8 mm 작았으며, 차이는 벽체 상부에서 컸다.
+    scale: 절점 4,285개, 해석 시간 약 237초
+    source: Benz(2007), Schweiger(2002)
+    image: /assets/img/excad-fem/berlin.webp
+    alt: 베를린 굴착의 입체 화면
+    chart: berlin
+    caption: 최종 굴착 시 벽체 수평변위, 벽체 선단 기준
+    keys: [["ln", "EXCAD FEM"], ["mk", "실측"]]
+    cols: ["EXCAD FEM", "PLAXIS", "실측"]
+    rows:
+      - ["벽체 최대 수평변위, 선단 기준 (mm)", "21", "23", "21"]
+      - ["지표 최대 침하 (mm)", "14", "15", "-"]
   - name: 타이베이 TNEC 굴착
     link: /excad-fem/tnec_ou1998.html
     text: 연약 점토 지반에서 지하연속벽과 지하층 슬래브로 깊이 19.7 m를 굴착한 톱다운 현장이다. 벽체 최대 수평변위와 지표 침하는 실측과 유사하였으나, 굴착면 아래 벽체 하부의 변위는 실측보다 크게 산정되었다.
@@ -65,10 +79,10 @@ plan:
 ---
 {% assign last = page.stages | size | minus: 1 %}
 <nav class="sub solid" aria-label="이 페이지의 메뉴"><div class="in"><a href="#cases" data-part="cases">검증 사례</a><a href="#plan" data-part="plan">개발 방향</a><a href="/excad-fem/b1_beam_fem.html">설계 예제</a></div></nav>
-<div class="stg" id="stg"><div class="op"><div class="fr">{% for s in page.stages %}<img src="/assets/img/excad-fem/stage{{ forloop.index0 }}.webp" srcset="/assets/img/excad-fem/stage{{ forloop.index0 }}-1000.webp 1000w, /assets/img/excad-fem/stage{{ forloop.index0 }}.webp 2000w" sizes="100vw" width="2000" height="960" alt="{% if forloop.last %}TNEC 굴착의 입체 해석 화면. 슬래브와 버팀보로 지지한 지하연속벽과 지층{% endif %}"{% if forloop.last %} class="on"{% endif %}>{% endfor %}</div>
+<div class="stg" id="stg"><div class="op"><div class="fr">{% for s in page.stages %}<img src="/assets/img/excad-fem/berlin{{ forloop.index0 }}.webp" srcset="/assets/img/excad-fem/berlin{{ forloop.index0 }}-1000.webp 1000w, /assets/img/excad-fem/berlin{{ forloop.index0 }}.webp 2000w" sizes="100vw" width="2000" height="960" alt="{% if forloop.last %}베를린 굴착의 입체 해석 화면. 앵커 3단으로 지지한 지하연속벽과 모래 지반{% endif %}"{% if forloop.last %} class="on"{% endif %}>{% endfor %}</div>
 <div class="ti"><h1>EXCAD<br>FEM</h1><p class="d">흙막이 굴착의 단계별 거동을 해석하는 유한요소해석 프로그램</p><p>문헌에 보고된 굴착 사례로 검증하며 개발하고 있다.</p><p><a class="go or" href="#cases">검증 사례 보기</a></p></div></div>
-<div class="sb"><div><p>타이베이 TNEC 굴착의 해석 결과. 2차원 해석 결과를 벽체 방향으로 늘려 표현하였으며, 변형은 20배로 확대하였다.</p><div class="stp" role="group" aria-label="굴착 단계 선택"><button class="pl" type="button">재생</button>{% for s in page.stages %}<button type="button" data-v="{{ s | join: '|' }}" aria-label="{% if forloop.first %}굴착 전{% else %}{{ forloop.index0 }}단계{% endif %}" aria-pressed="{{ forloop.last }}">{{ forloop.index0 }}</button>{% endfor %}</div></div>
-<dl><div><dt>굴착 깊이</dt><dd><span>{{ page.stages[last][0] }}</span> <small>m</small></dd></div><div><dt>벽체 최대 변위</dt><dd><span>{{ page.stages[last][1] }}</span> <small>mm</small></dd></div><div><dt>지표 최대 침하</dt><dd><span>{{ page.stages[last][2] }}</span> <small>mm</small></dd></div></dl></div></div>
+<div class="sb"><div><p>베를린 모래 굴착의 해석 결과. 2차원 해석 결과를 벽체 방향으로 늘려 표현하였으며, 변형은 100배로 확대하였다.</p><div class="stp" role="group" aria-label="굴착 단계 선택"><button class="pl" type="button">재생</button>{% for s in page.stages %}<button type="button" data-v="{{ s | join: '|' }}" aria-label="{% if forloop.first %}굴착 전{% else %}{{ forloop.index0 }}단계{% endif %}" aria-pressed="{{ forloop.last }}">{{ forloop.index0 }}</button>{% endfor %}</div></div>
+<dl><div><dt>굴착 깊이</dt><dd><span>{{ page.stages[last][0] }}</span> <small>m</small></dd></div><div><dt>벽체 최대 변위 (선단 기준)</dt><dd><span>{{ page.stages[last][1] }}</span> <small>mm</small></dd></div><div><dt>지표 최대 침하</dt><dd><span>{{ page.stages[last][2] }}</span> <small>mm</small></dd></div></dl></div></div>
 <div class="body fem">
 <h2 id="cases">검증 사례</h2>
 <div class="fi"><p>문헌의 지반 물성과 시공 단계를 적용하여 해석하고, 다른 프로그램의 해석값 및 현장 계측값과 비교하였다. 실측에 맞추기 위하여 물성을 조정하지 않았으며, 문헌에 없는 입력은 가정한 값을 각 보고서의 표에 정리하였다.</p></div>
