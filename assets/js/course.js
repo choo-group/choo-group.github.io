@@ -52,15 +52,15 @@
       line(c, [[m + 32, y], [X(t) - 5, y]], ORANGE, 1.2, [3, 4]); dot(c, m, y); dot(c, X(t), y, 5.5);
       text(c, 'x″ + 0.2 x′ + x = 0', 430, 48, { size: 16 * k, italic: true, align: 'right' });
     } },
-    // Part 2: a two-story building let go from a bent position, M x″ + K x = 0 with M = I and K = [2 -1; -1 1] (equal floor masses and story
-    // stiffnesses). The eigenvalue problem K v = ω² v gives two modes; the motion of the building is their sum at every moment.
+    // Part 2: a two-story building let go from a bent position, m x″ + k [2 -1; -1 1] x = 0, where x₁ is the lower floor and x₂ the upper one
+    // (equal floor masses and story stiffnesses; m = k = 1). The eigenvalue problem K v = ω² v gives two modes; the motion of the building is their sum at every moment.
     building: { length: 9.5, start() {
       const [a, b, d] = [2, -1, 1], mean = (a + d) / 2, r = Math.hypot((a - d) / 2, b);
       this.modes = [mean - r, mean + r].map((w2) => { const v = [-b, a - w2], n = Math.hypot(...v); return { w: Math.sqrt(w2), v: v.map((x) => x / n) }; });
       const x0 = [32.5, 21.5]; for (const m of this.modes) m.q = x0[0] * m.v[0] + x0[1] * m.v[1];
     }, draw(c, s, k) {
       const t = 6 * Math.PI / this.modes[0].w * clamp((s - 0.5) / 8.5), parts = this.modes.map((m) => m.v.map((x) => m.q * x * Math.cos(m.w * t))), sum = [0, 1].map((i) => parts[0][i] + parts[1][i]);
-      const base = 220, story = 70, half = 31;
+      const base = 220, story = 70, half = 28;
       const frame = (x, u, color, name) => {
         const at = [0, ...u];
         line(c, [[x, base], [x, base - 2 * story - 14]], GREY, 1, [3, 4]); line(c, [[x - half - 12, base], [x + half + 12, base]], GREY, 1.5);
@@ -68,9 +68,29 @@
         for (const i of [1, 2]) { c.fillStyle = color; c.beginPath(); c.roundRect(x + at[i] - half, base - story * i - 6, 2 * half, 12, 3); c.fill(); dot(c, x + at[i], base - story * i, 4); }
         text(c, name, x, base + 8 + 13 * k, { size: 14 * k, align: 'center' });
       };
-      frame(80, sum, NAVY, 'Building'); frame(238, parts[0], PALE, 'Mode 1'); frame(374, parts[1], PALE, 'Mode 2');
-      text(c, '=', 163, base - story + 7, { size: 20 * k, align: 'center' }); text(c, '+', 312, base - story + 7, { size: 20 * k, align: 'center' });
-      text(c, 'M x″ + K x = 0', 430, 30, { size: 16 * k, italic: true, align: 'right' });
+      frame(90, sum, NAVY, 'Building'); frame(241, parts[0], PALE, 'Mode 1'); frame(376, parts[1], PALE, 'Mode 2');
+      text(c, '=', 166, base - story + 7, { size: 20 * k, align: 'center' }); text(c, '+', 314, base - story + 7, { size: 20 * k, align: 'center' });
+      // The floors are named on the building, and the equation shows its matrix; the entries that tie the floors together are orange
+      const z = 14 * k, sub = 0.68 * z, x = (i, dd = '') => ({ s: 'x', i, dd }), wide = (q, size = z) => { c.font = `${size}px Poppins, Arial, sans-serif`; return c.measureText(q).width; };
+      const width = (q) => (typeof q === 'object' ? wide('x') + Math.max(wide(q.i, sub), wide(q.dd)) : wide(q));
+      const put = (q, left, y, color = INK) => {
+        if (typeof q !== 'object') { text(c, q, left, y, { size: z, color }); return; }
+        const w = text(c, 'x', left, y, { size: z, italic: true }); text(c, q.i, left + w, y + 0.24 * z, { size: sub }); if (q.dd) text(c, q.dd, left + w, y - 0.1 * z, { size: z });
+      };
+      [1, 2].forEach((i) => put(x(`${i}`), 90 + sum[i - 1] - half - 5 - width(x(`${i}`)), base - story * i + 5));
+      const terms = ['m', [[x('1', '″')], [x('2', '″')]], '+', 'k', [['2', '−1'], ['−1', '1']], [[x('1')], [x('2')]], '=', [['0'], ['0']]], mid = 31, gap = 0.75 * z, pad = 0.42 * z;
+      const columns = (m) => m[0].map((_, j) => Math.max(...m.map((row) => width(row[j])))), size = (m) => (Array.isArray(m) ? columns(m).reduce((a, b) => a + b) + gap * (m[0].length - 1) + 2 * pad : wide(m) + (m === '+' || m === '=' ? 0.7 * z : 0));
+      let left = 430 - terms.reduce((a, m) => a + size(m) + 0.34 * z, -0.34 * z);
+      for (const m of terms) {
+        const w = size(m);
+        if (!Array.isArray(m)) text(c, m, left + w / 2, mid + 0.35 * z, { size: z, italic: m === 'm' || m === 'k', align: 'center' });
+        else {
+          let at = left + pad; const h = 1.42 * z;
+          columns(m).forEach((cw, j) => { m.forEach((row, i) => put(row[j], at + (cw - width(row[j])) / 2, mid + (i ? 1.08 : -0.34) * z, row[j] === '−1' ? '#b45f06' : INK)); at += cw + gap; });
+          for (const [e, d] of [[left, 4], [left + w, -4]]) line(c, [[e + d, mid - h], [e, mid - h], [e, mid + h], [e + d, mid + h]], INK, 1.2);
+        }
+        left += w + 0.34 * z;
+      }
     } },
     // Part 3: a large swing, found one step at a time. There is no exact curve to compare with
     pendulum: { length: 9, pts: pendulum(0.5), draw(c, s, k) {
