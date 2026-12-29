@@ -12,7 +12,6 @@ icon_dir: /excad-fem
 permalink: /excad-fem/
 sitemap: false
 noindex: true
-lead: 흙막이 굴착의 단계별 거동을 해석하는 유한요소해석 프로그램. 문헌에 보고된 굴착 사례로 검증하며 개발하고 있다.
 stages: [["0", 0, 0], ["2.8", 18, 5], ["4.9", 21, 10], ["8.6", 45, 27], ["11.8", 63, 39], ["15.2", 83, 52], ["17.3", 95, 61], ["19.7", 104, 70]]
 cases:
   - name: 타이베이 TNEC 굴착
@@ -54,30 +53,19 @@ cases:
 plan:
   - name: 탄소성 보 해석과 연계한 설계
     chart: plan-beam
-    text: EXCAD의 탄소성 보 해석과 같은 입력으로 FEM을 수행하고, 두 결과를 함께 검토하여 벽체와 지보재를 설계할 수 있도록 개발할 예정이다. <a href="#design">첫 비교 예제 보기</a>
+    text: EXCAD의 탄소성 보 해석과 같은 입력으로 FEM을 수행하고, 두 결과를 함께 검토하여 벽체와 지보재를 설계할 수 있도록 개발할 예정이다.
+    link: /excad-fem/b1_beam_fem.html
+    button: 소단굴착 예제 보기
   - name: 지하안전평가를 위한 침투-변형 연계해석
     chart: plan-seepage
     text: 굴착에 따른 지하수의 흐름과 지반의 변형을 연계하여 해석하고, 지하안전평가에 필요한 지하수위 저하와 지표 침하, 영향범위를 산정하도록 확장할 예정이다.
   - name: 계측 데이터를 이용한 역해석
     chart: plan-inverse
     text: 시공 중에 계측한 벽체 변위와 침하로 지반 물성을 보정하고, 보정한 물성으로 다음 굴착 단계의 거동을 예측하는 기능을 개발할 예정이다.
-design:
-  - name: 소단굴착의 보 해석과 FEM 비교
-    link: /excad-fem/b1_beam_fem.html
-    text: EXCAD의 소단굴착 예제를 탄소성 보 해석과 FEM으로 각각 해석하였다. 지반 강성을 지반반력계수에서 환산한 기준 조건에서 벽체 최대 변위는 두 해석이 비슷하였고 최대 휨모멘트는 보 해석이 다소 크게 산정되었다. 반면 1단 버팀보의 축력은 FEM에서 크게 산정되었다.
-    scale: 절점 5,447개, 해석 시간 약 26초(MC), 166초(HSsmall)
-    source: EXCAD 예제 B-1
-    chart: b1
-    caption: 최종 단계의 벽체 수평변위
-    keys: [["ln r", "보 해석"], ["ln da", "FEM (MC)"], ["ln", "FEM (HSsmall)"]]
-    cols: ["보 해석", "FEM (MC)", "FEM (HSsmall)"]
-    rows:
-      - ["벽체 최대 수평변위 (mm)", "10.1", "8.7", "8.8"]
-      - ["최대 휨모멘트 (kN·m/m)", "132", "103", "112"]
-      - ["1단 버팀보 축력 (kN/m)", "13", "55", "87"]
 ---
-{% assign last = page.stages | size | minus: 1 %}{% include head.html title=page.title joined=true %}
-<div class="stg" id="stg"><div class="fr">{% for s in page.stages %}<img src="/assets/img/excad-fem/stage{{ forloop.index0 }}.webp" srcset="/assets/img/excad-fem/stage{{ forloop.index0 }}-1000.webp 1000w, /assets/img/excad-fem/stage{{ forloop.index0 }}.webp 2000w" sizes="100vw" width="2000" height="960" alt="{% if forloop.last %}TNEC 굴착의 입체 해석 화면. 슬래브와 버팀보로 지지한 지하연속벽과 지층{% endif %}"{% if forloop.last %} class="on"{% endif %}>{% endfor %}</div>
+{% assign last = page.stages | size | minus: 1 %}
+<div class="stg" id="stg"><div class="op"><div class="fr">{% for s in page.stages %}<img src="/assets/img/excad-fem/stage{{ forloop.index0 }}.webp" srcset="/assets/img/excad-fem/stage{{ forloop.index0 }}-1000.webp 1000w, /assets/img/excad-fem/stage{{ forloop.index0 }}.webp 2000w" sizes="100vw" width="2000" height="960" alt="{% if forloop.last %}TNEC 굴착의 입체 해석 화면. 슬래브와 버팀보로 지지한 지하연속벽과 지층{% endif %}"{% if forloop.last %} class="on"{% endif %}>{% endfor %}</div>
+<div class="ti"><h1>EXCAD<br>FEM</h1><p class="d">흙막이 굴착의 단계별 거동을 해석하는 유한요소해석 프로그램</p><p>문헌에 보고된 굴착 사례로 검증하며 개발하고 있다.</p><p><a class="go or" href="#cases">검증 사례 보기</a></p></div></div>
 <div class="sb"><div><p>타이베이 TNEC 굴착의 해석 결과. 2차원 해석 결과를 벽체 방향으로 늘려 표현하였으며, 변형은 20배로 확대하였다.</p><div class="stp" role="group" aria-label="굴착 단계 선택"><button class="pl" type="button">재생</button>{% for s in page.stages %}<button type="button" data-v="{{ s | join: '|' }}" aria-label="{% if forloop.first %}굴착 전{% else %}{{ forloop.index0 }}단계{% endif %}" aria-pressed="{{ forloop.last }}">{{ forloop.index0 }}</button>{% endfor %}</div></div>
 <dl><div><dt>굴착 깊이</dt><dd><span>{{ page.stages[last][0] }}</span> <small>m</small></dd></div><div><dt>벽체 최대 변위</dt><dd><span>{{ page.stages[last][1] }}</span> <small>mm</small></dd></div><div><dt>지표 최대 침하</dt><dd><span>{{ page.stages[last][2] }}</span> <small>mm</small></dd></div></dl></div></div>
 <div class="body fem">
@@ -86,11 +74,8 @@ design:
 {% include excad/cases.html list=page.cases %}</div>
 <section class="dark plan" id="plan"><div class="in"><h2>개발 방향</h2>
 <p class="lead">문헌 사례로 해석을 검증하는 작업과 함께, 설계와 지하안전평가, 시공 관리에 활용하기 위한 다음 세 가지 기능을 개발할 예정이다.</p>
-<div class="g3">{% for p in page.plan %}<div>{% include excad/{{ p.chart }}.svg %}<h3>{{ p.name }}</h3><p>{{ p.text }}</p></div>{% endfor %}</div>
+<div class="g3">{% for p in page.plan %}<div>{% include excad/{{ p.chart }}.svg %}<h3>{{ p.name }}</h3><p>{{ p.text }}</p>{% if p.link %}<p class="bt"><a class="go or" href="{{ p.link }}">{{ p.button }}</a></p>{% endif %}</div>{% endfor %}</div>
 <p class="m">그림은 개발 내용을 설명하기 위한 개념도이다.</p></div></section>
-<div class="body fem">
-<h2 id="design">설계 연계의 첫 비교 예제</h2>
-{% include excad/cases.html list=page.design %}</div>
 <script>{const R=document.getElementById("stg"),I=[...R.querySelectorAll(".fr img")],B=[...R.querySelectorAll("[data-v]")],O=[...R.querySelectorAll("dd span")],P=R.querySelector(".pl"),N=B.length-1;let t=0;
 const go=k=>{I.forEach((e,i)=>e.classList.toggle("on",i===k));B.forEach((b,i)=>b.setAttribute("aria-pressed",i===k));B[k].dataset.v.split("|").forEach((v,i)=>O[i].textContent=v)},stop=()=>{clearInterval(t);t=0;P.textContent="재생"},play=()=>{let k=0;go(0);P.textContent="멈춤";t=setInterval(()=>{go(++k);if(k===N)stop()},1100)};
 B.forEach((b,i)=>b.onclick=()=>{stop();go(i)});P.onclick=()=>t?stop():play();if(!matchMedia("(prefers-reduced-motion: reduce)").matches)addEventListener("load",()=>setTimeout(()=>{if(!t&&scrollY<200&&B[N].getAttribute("aria-pressed")==="true")play()},900))}</script>
