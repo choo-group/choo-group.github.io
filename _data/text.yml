@@ -28,7 +28,7 @@ scales:
     text: Material behavior
   - name: Field Scale
     text: Engineering systems
-scales_alt: "Microscale, grains with water in their pores; specimen scale, a loaded soil specimen with a band of failure; field scale, a slope and a building on piles; each a closer look at the next"
+scales_alt: "Microscale, grains with water in their pores; specimen scale, a loaded soil specimen with a band of failure; field scale, a slope with a potential slip surface beside a building on piles; each a closer look at the next"
 areas: Areas
 related: Related Papers
 figures: From our papers
