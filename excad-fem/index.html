@@ -12,14 +12,14 @@ noindex: true
 warning: 개발 중인 프로그램의 검증&nbsp;예시이며 설계에 쓰지 않습니다.
 intro: 문헌에 실린 굴착 사례를 문헌의 지반 물성을 그대로 적용해 해석하고, 다른 해석 결과나 실측과 비교한 것입니다. 결과를 맞추려고 물성을 조정하지 않았고, 맞지 않는 부분도 그대로 제시합니다. 사례를 열면 굴착 단계를 따라 벽체 변위, 휨모멘트, 배면 침하가 어떻게 달라지는지 볼 수 있습니다.
 cases:
-  - name: Schweiger (1998) 깊은 굴착 벤치마크
-    link: /excad-fem/schweiger1998.html
-    text: 버팀보 2단으로 지지하며 깊이 12 m를 굴착하는 가상의 문제입니다. 여러 해석팀이 같은 조건으로 해석했는데도 결과가 크게 달랐던 사례로, 참가 12팀의 결과 범위와 비교합니다.
-    source: Schweiger (1998); Potts &amp; Zdravković (2001), 8.11.3절
-    image: /assets/img/excad-fem/schweiger1998.webp
+  - name: 타이베이 TNEC 굴착
+    link: /excad-fem/tnec_ou1998.html
+    text: 연약 점토 지반에서 지하연속벽과 슬래브로 깊이 19.7 m를 굴착한 톱다운 현장입니다. 같은 물성을 PLAXIS로 해석한 논문의 결과, 경사계와 지표 침하 실측과 비교합니다. 벽체 최대 변위와 침하는 비슷하고 벽체 선단(wall toe) 변위는 계산이 더 큽니다. 선단 변위에 가장 민감한 입력도 함께 설명합니다. 현장을 입체로 돌려 볼 수도 있습니다.
+    source: Ou, Liao &amp; Lin (1998), J. Geotech. Geoenviron. Eng. 124(9); Li, Abdi, Teng &amp; Ou (2023), J. GeoEngineering 18(3)
+    image: /assets/img/excad-fem/tnec_ou1998.webp
     image_w: 1404
-    image_h: 906
-    alt: 최종 굴착 단계의 수평변위 분포. 벽체 아래쪽에서 변위가 가장 크다.
+    image_h: 568
+    alt: 최종 굴착 단계의 수평변위 분포. 굴착 바닥 부근의 벽체에서 변위가 가장 크다.
     caption: 최종 굴착 단계의 수평변위 (mm, 굴착측 +)
   - name: 시카고 SQBRC 굴착
     link: /excad-fem/sqbrc_kim_finno2019.html
@@ -28,15 +28,6 @@ cases:
     image: /assets/img/excad-fem/sqbrc_kim_finno2019.webp
     image_w: 1404
     image_h: 428
-    alt: 최종 굴착 단계의 수평변위 분포. 굴착 바닥 부근의 벽체에서 변위가 가장 크다.
-    caption: 최종 굴착 단계의 수평변위 (mm, 굴착측 +)
-  - name: 타이베이 TNEC 굴착
-    link: /excad-fem/tnec_ou1998.html
-    text: 연약 점토 지반에서 지하연속벽과 슬래브로 깊이 19.7 m를 굴착한 톱다운 현장입니다. 같은 물성을 PLAXIS로 해석한 논문의 결과, 경사계와 지표 침하 실측과 비교합니다. 벽체 최대 변위와 침하는 비슷하고 벽체 선단(wall toe) 변위는 계산이 더 큽니다. 선단 변위에 가장 민감한 입력도 함께 설명합니다.
-    source: Ou, Liao &amp; Lin (1998), J. Geotech. Geoenviron. Eng. 124(9); Li, Abdi, Teng &amp; Ou (2023), J. GeoEngineering 18(3)
-    image: /assets/img/excad-fem/tnec_ou1998.webp
-    image_w: 1404
-    image_h: 568
     alt: 최종 굴착 단계의 수평변위 분포. 굴착 바닥 부근의 벽체에서 변위가 가장 크다.
     caption: 최종 굴착 단계의 수평변위 (mm, 굴착측 +)
 ---
@@ -48,4 +39,5 @@ cases:
 {% if c.image %}<figure><a href="{{ c.link }}" tabindex="-1" aria-hidden="true"><img src="{{ c.image }}" alt="{{ c.alt | escape }}" width="{{ c.image_w }}" height="{{ c.image_h }}"></a><figcaption>{{ c.caption }}</figcaption></figure>{% endif %}</section>
 {% endfor %}
 {% include excad-questions.html %}
+<p><a href="/excad-fem/schweiger1998.html">프로그램 간 비교</a>: 가상의 굴착 문제를 해석한 12팀의 결과 범위와 비교 (Schweiger 1998)</p>
 </div>
