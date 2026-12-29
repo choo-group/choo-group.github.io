@@ -1,7 +1,6 @@
 ---
 # 검증 예시를 더하려면 결과 파일을 이 폴더에 넣고 cases에 한 묶음을 더합니다.
 # link가 없는 사례는 링크 대신 "준비 중"으로 나옵니다. image는 assets/img/excad-fem/에 둡니다.
-# label, go, note는 없어도 됩니다(차례로 "사례 1", "해석 결과 보기", "출처: ..." 대신 나올 글).
 # 검색과 사이트맵에서 빠지고 메뉴에도 없습니다. 질문은 _includes/excad-questions.html에 있습니다.
 layout: default
 lang: ko
@@ -24,30 +23,19 @@ cases:
     caption: 최종 굴착 단계의 수평변위 (mm, 굴착 쪽 +)
   - name: 시카고 SQBRC 굴착
     link: /excad-fem/sqbrc_kim_finno2019.html
-    text: 널말뚝에 버팀보 1단과 앵커 2단을 쓴 깊이 13.1 m 현장입니다. 같은 조건을 PLAXIS로 푼 논문의 계산, 경사계 실측과 견줍니다. 앵커 긴장력은 논문에 없어 가정했고, 그 가정에 따라 결과가 달라지는 범위를 함께 보입니다.
+    text: 널말뚝에 버팀보 1단과 앵커 2단을 쓴 깊이 13.1 m 현장입니다. 같은 조건을 PLAXIS로 푼 논문의 계산, 경사계 실측과 견줍니다. 앵커 긴장력은 논문에 없어 가정했고, 그 가정에 따라 결과가 달라지는 범위를 함께 보입니다. 현장을 입체로 돌려 볼 수도 있습니다.
     source: Kim &amp; Finno (2019), J. Geotech. Geoenviron. Eng. 145(9); (2020), Comput. Geotech. 122
     image: /assets/img/excad-fem/sqbrc_kim_finno2019.webp
     image_w: 1404
     image_h: 428
     alt: 최종 굴착 단계의 수평변위 분포. 굴착 바닥 부근의 벽체에서 변위가 가장 크다.
     caption: 최종 굴착 단계의 수평변위 (mm, 굴착 쪽 +)
-  - name: 시카고 굴착 입체로 보기
-    label: 입체 화면
-    link: /excad-fem/sqbrc_3d.html
-    go: 입체로 보기
-    text: 같은 시카고 해석 결과를 현장처럼 입체로 보여 줍니다. 단계를 재생하며 돌리고 확대할 수 있습니다. 2차원 결과를 벽체 방향으로 늘린 그림이며 3차원 해석은 아닙니다.
-    note: 변형은 50배로 과장해 보입니다(배율 변경 가능)
-    image: /assets/img/excad-fem/sqbrc_3d.webp
-    image_w: 1404
-    image_h: 908
-    alt: 최종 굴착 단계의 입체 그림. 널말뚝 벽체를 버팀보와 앵커 2단이 받치고, 굴착 바닥에 굴착기와 사람이 있다.
-    caption: 최종 굴착 단계 (변형 50배)
 ---
 {% include head.html title=page.title joined=true %}
 <section class="ovw course fem"><div class="in"><div class="ov"><p class="lead">{{ page.warning }}</p><p>{{ page.intro }}</p></div></div></section>
 <div class="body fem">
-{% for c in page.cases %}<section class="case{% unless c.image %} plain{% endunless %}"><div><p class="m">{% if c.label %}{{ c.label }}{% else %}사례 {{ forloop.index }}{% endif %}</p><h2>{{ c.name }}</h2><p>{{ c.text }}</p><p class="m">{% if c.note %}{{ c.note }}{% else %}출처: {{ c.source }}{% endif %}</p>
-<p>{% if c.link %}<a class="go" href="{{ c.link }}">{{ c.go | default: '해석 결과 보기' }}</a>{% else %}<span class="wait">준비 중</span>{% endif %}</p></div>
+{% for c in page.cases %}<section class="case{% unless c.image %} plain{% endunless %}"><div><p class="m">사례 {{ forloop.index }}</p><h2>{{ c.name }}</h2><p>{{ c.text }}</p><p class="m">출처: {{ c.source }}</p>
+<p>{% if c.link %}<a class="go" href="{{ c.link }}">해석 결과 보기</a>{% else %}<span class="wait">준비 중</span>{% endif %}</p></div>
 {% if c.image %}<figure><a href="{{ c.link }}" tabindex="-1" aria-hidden="true"><img src="{{ c.image }}" alt="{{ c.alt | escape }}" width="{{ c.image_w }}" height="{{ c.image_h }}"></a><figcaption>{{ c.caption }}</figcaption></figure>{% endif %}</section>
 {% endfor %}
 {% include excad-questions.html %}
