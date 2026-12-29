@@ -34,16 +34,17 @@ function initPage(root) {
     g.style.maxWidth = Math.round(widest) + 'px';
   }
   // Research and Publications: the bar of links gets its background once it sticks, and marks the current part.
+  // On a page without a title strip (EXCAD FEM) the bar always has its background. A link without data-part leads to another page.
   // A link can stand for several parts (data-part="y2019 y2018"). Links whose parts a search has hidden are dimmed.
   const sub = root.querySelector('.sub');
   if (sub) {
-    const links = [...sub.querySelectorAll('a')], row = sub.querySelector('.in');
+    const links = [...sub.querySelectorAll('[data-part]')], row = sub.querySelector('.in'), head = root.querySelector('.head');
     const parts = links.map((l) => l.dataset.part.split(' ').map((id) => root.querySelector('#' + id))), shown = (list) => list.find((p) => p.getClientRects().length);
     let last = -1;
     const mark = () => {
       if (!sub.isConnected) return removeEventListener('scroll', mark);
       const line = sub.getBoundingClientRect().bottom, now = parts.findLastIndex((p) => shown(p)?.getBoundingClientRect().top <= line + 90);
-      sub.classList.toggle('stuck', root.querySelector('.head').getBoundingClientRect().bottom < line);
+      if (head) sub.classList.toggle('stuck', head.getBoundingClientRect().bottom < line);
       links.forEach((l, i) => { if (i === now) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); l.classList.toggle('off', !shown(parts[i])); });
       // Where the links do not all fit, the current one is kept in view.
       if (now !== last && row.scrollWidth > row.clientWidth) row.scrollTo({ left: now < 0 ? 0 : links[now].offsetLeft - row.offsetLeft - (row.clientWidth - links[now].offsetWidth) / 2, behavior: 'smooth' });

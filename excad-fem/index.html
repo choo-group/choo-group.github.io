@@ -64,6 +64,7 @@ plan:
     text: 시공 중에 계측한 벽체 변위와 침하로 지반 물성을 보정하고, 보정한 물성으로 다음 굴착 단계의 거동을 예측하는 기능을 개발할 예정이다.
 ---
 {% assign last = page.stages | size | minus: 1 %}
+<nav class="sub solid" aria-label="이 페이지의 메뉴"><div class="in"><a href="#cases" data-part="cases">검증 사례</a><a href="#plan" data-part="plan">개발 방향</a><a href="/excad-fem/b1_beam_fem.html">설계 예제</a></div></nav>
 <div class="stg" id="stg"><div class="op"><div class="fr">{% for s in page.stages %}<img src="/assets/img/excad-fem/stage{{ forloop.index0 }}.webp" srcset="/assets/img/excad-fem/stage{{ forloop.index0 }}-1000.webp 1000w, /assets/img/excad-fem/stage{{ forloop.index0 }}.webp 2000w" sizes="100vw" width="2000" height="960" alt="{% if forloop.last %}TNEC 굴착의 입체 해석 화면. 슬래브와 버팀보로 지지한 지하연속벽과 지층{% endif %}"{% if forloop.last %} class="on"{% endif %}>{% endfor %}</div>
 <div class="ti"><h1>EXCAD<br>FEM</h1><p class="d">흙막이 굴착의 단계별 거동을 해석하는 유한요소해석 프로그램</p><p>문헌에 보고된 굴착 사례로 검증하며 개발하고 있다.</p><p><a class="go or" href="#cases">검증 사례 보기</a></p></div></div>
 <div class="sb"><div><p>타이베이 TNEC 굴착의 해석 결과. 2차원 해석 결과를 벽체 방향으로 늘려 표현하였으며, 변형은 20배로 확대하였다.</p><div class="stp" role="group" aria-label="굴착 단계 선택"><button class="pl" type="button">재생</button>{% for s in page.stages %}<button type="button" data-v="{{ s | join: '|' }}" aria-label="{% if forloop.first %}굴착 전{% else %}{{ forloop.index0 }}단계{% endif %}" aria-pressed="{{ forloop.last }}">{{ forloop.index0 }}</button>{% endfor %}</div></div>
