@@ -51,4 +51,4 @@ teach_parts:
     text: Numerical methods
   - name: Practice
     text: Analysis and design
-teach_alt: "One excavation seen in three ways: a soil element beside the wall with the stresses acting on it, a finite element mesh showing the computed ground movement, and the excavation with its walls and struts next to buildings"
+teach_alt: "One excavation seen in three ways: a soil element under a building beside the excavation with the stresses acting on it, a finite element mesh showing the computed ground movement, and the excavation with its walls and struts next to buildings"
