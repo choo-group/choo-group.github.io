@@ -52,23 +52,25 @@
       line(c, [[m + 32, y], [X(t) - 5, y]], ORANGE, 1.2, [3, 4]); dot(c, m, y); dot(c, X(t), y, 5.5);
       text(c, 'x″ + 0.2 x′ + x = 0', 430, 48, { size: 16 * k, italic: true, align: 'right' });
     } },
-    // Part 2: the matrix A = [2 1; 1 2] maps the whole plane. The grid and its vectors move together; at the end the two directions that did not turn show in orange.
-    linear: { length: 6.2, draw(c, s, k) {
-      const e = ease((s - 0.7) / 3.2), cx = 300, cy = 130, S = 19.5, M = [[1 + e, e], [e, 1 + e]];
-      const at = ([x, y]) => [cx + S * x, cy - S * y], to = ([x, y]) => at([M[0][0] * x + M[0][1] * y, M[1][0] * x + M[1][1] * y]), box = [[-2, -2], [2, -2], [2, 2], [-2, 2], [-2, -2]];
-      line(c, [[cx, 6], [cx, 254]], GREY, 1); line(c, [[172, cy], [428, cy]], GREY, 1);
-      c.beginPath(); box.forEach((v, i) => (i ? c.lineTo(...to(v)) : c.moveTo(...to(v)))); c.fillStyle = 'rgba(139, 139, 196, .16)'; c.fill();
-      for (let i = -1.5; i < 2; i += 0.5) { line(c, [to([i, -2]), to([i, 2])], PALE, 1); line(c, [to([-2, i]), to([2, i])], PALE, 1); }
-      line(c, box.map(at), NAVY, 1.2, [4, 4]); line(c, box.map(to), NAVY, 2);
-      for (const v of [[2, 0], [0, 2], [-2, 0], [0, -2]]) arrow(c, cx, cy, ...to(v), NAVY, 2.2);
-      c.globalAlpha = ease((s - 4.2) / 0.8);
-      for (const v of [[2, 2], [-2, 2]]) arrow(c, cx, cy, ...to(v), ORANGE, 3.2);
-      c.globalAlpha = 1;
-      // Matrix
-      const z = 15 * k, x = 14, mid = 34 + 6 * k, w = text(c, 'A =', x, mid + 0.35 * z, { size: z, italic: true }), l = x + w + 8, n = 2.2 * z, h = 1.25 * z;
-      for (const [q, i, j] of [['2', 0, 0], ['1', 1, 0], ['1', 0, 1], ['2', 1, 1]]) text(c, q, l + n * (0.5 + 1.0 * i) * 0.9 + 2, mid + (j ? 0.95 : -0.25) * z, { size: z, align: 'center' });
-      const right = l + 1.8 * n + 4;
-      line(c, [[l + 5, mid - h], [l, mid - h], [l, mid + h], [l + 5, mid + h]], INK, 1.3); line(c, [[right - 5, mid - h], [right, mid - h], [right, mid + h], [right - 5, mid + h]], INK, 1.3);
+    // Part 2: a two-story building let go from a bent position, M x″ + K x = 0 with M = I and K = [2 -1; -1 1] (equal floor masses and story
+    // stiffnesses). The eigenvalue problem K v = ω² v gives two modes; the motion of the building is their sum at every moment.
+    building: { length: 9.5, start() {
+      const [a, b, d] = [2, -1, 1], mean = (a + d) / 2, r = Math.hypot((a - d) / 2, b);
+      this.modes = [mean - r, mean + r].map((w2) => { const v = [-b, a - w2], n = Math.hypot(...v); return { w: Math.sqrt(w2), v: v.map((x) => x / n) }; });
+      const x0 = [32.5, 21.5]; for (const m of this.modes) m.q = x0[0] * m.v[0] + x0[1] * m.v[1];
+    }, draw(c, s, k) {
+      const t = 6 * Math.PI / this.modes[0].w * clamp((s - 0.5) / 8.5), parts = this.modes.map((m) => m.v.map((x) => m.q * x * Math.cos(m.w * t))), sum = [0, 1].map((i) => parts[0][i] + parts[1][i]);
+      const base = 220, story = 70, half = 31;
+      const frame = (x, u, color, name) => {
+        const at = [0, ...u];
+        line(c, [[x, base], [x, base - 2 * story - 14]], GREY, 1, [3, 4]); line(c, [[x - half - 12, base], [x + half + 12, base]], GREY, 1.5);
+        for (const side of [-half + 4, half - 4]) for (const i of [0, 1]) line(c, curve((q) => [x + side + at[i] + (at[i + 1] - at[i]) * q * q * (3 - 2 * q), base - story * (i + q)], 0, 1, 0.05), color, 2);
+        for (const i of [1, 2]) { c.fillStyle = color; c.beginPath(); c.roundRect(x + at[i] - half, base - story * i - 6, 2 * half, 12, 3); c.fill(); dot(c, x + at[i], base - story * i, 4); }
+        text(c, name, x, base + 8 + 13 * k, { size: 14 * k, align: 'center' });
+      };
+      frame(80, sum, NAVY, 'Building'); frame(238, parts[0], PALE, 'Mode 1'); frame(374, parts[1], PALE, 'Mode 2');
+      text(c, '=', 163, base - story + 7, { size: 20 * k, align: 'center' }); text(c, '+', 312, base - story + 7, { size: 20 * k, align: 'center' });
+      text(c, 'M x″ + K x = 0', 430, 30, { size: 16 * k, italic: true, align: 'right' });
     } },
     // Part 3: a large swing, found one step at a time. There is no exact curve to compare with
     pendulum: { length: 9, pts: pendulum(0.5), draw(c, s, k) {
