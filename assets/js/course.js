@@ -107,8 +107,18 @@
       const [x, y] = at(q); line(c, [[px, py], [x, y]], NAVY, 2.5); dot(c, px, py, 4, NAVY); dot(c, x, y, 13, NAVY); dot(c, x, y);
       line(c, [[212, 48], [212, 246]], GREY, 1); line(c, [[204, 160], [430, 160]], GREY, 1);
       text(c, 'θ', 200, 64, { size: 15 * k, italic: true, align: 'right' }); text(c, 't', 430, 166 + 12 * k, { size: 15 * k, italic: true, align: 'right' });
-      text(c, 'θ″ + 0.2 θ′ + sin θ = 0', 430, 28, { size: 15 * k, italic: true, align: 'right' });
+      // One Runge–Kutta step, written as in the lecture notes: the increments k contain the time step. The two points it links have the same colors in the graph
+      const z = 14.5 * k, small = 0.66 * z, NEW = '#b45f06', wide = (v, size = z, italic = false) => { c.font = `${italic ? 'italic ' : ''}${size}px Poppins, Arial, sans-serif`; return c.measureText(v).width; };
+      const terms = [['θ', 'n+1', NEW], ' = ', ['θ', 'n', NAVY], ' + ', '/', ' (', ['k', '1'], ' + 2', ['k', '2'], ' + 2', ['k', '3'], ' + ', ['k', '4'], ')'], sixth = wide('6') + 4;
+      const size = (m) => (m === '/' ? sixth : typeof m === 'string' ? wide(m) : wide(m[0], z, true) + wide(m[1], small, m[0] === 'θ') + 1); let left = 430 - terms.reduce((a, m) => a + size(m), 0);
+      for (const m of terms) {
+        if (m === '/') { const x = left + sixth / 2; text(c, '1', x, 26 - 0.28 * z, { size: z, align: 'center' }); text(c, '6', x, 26 + 1.02 * z, { size: z, align: 'center' }); line(c, [[left, 26], [left + sixth, 26]], INK, 1.2); }
+        else if (typeof m === 'string') text(c, m, left, 26 + 0.35 * z, { size: z });
+        else { const w = text(c, m[0], left, 26 + 0.35 * z, { size: z, italic: true, color: m[2] || INK }); text(c, m[1], left + w + 0.5, 26 + 0.58 * z, { size: small, italic: m[0] === 'θ', color: m[2] || INK }); }
+        left += size(m);
+      }
       line(c, pts.slice(0, done + 1).map(([t, v]) => [X(t), Y(v)]), ORANGE, 1.6); pts.slice(0, done + 1).forEach(([t, v]) => dot(c, X(t), Y(v), 3.4));
+      if (done > 0) { dot(c, X(pts[done - 1][0]), Y(pts[done - 1][1]), 4.6, NAVY); dot(c, X(pts[done][0]), Y(pts[done][1]), 4.6, NEW); }
     } },
   };
 
