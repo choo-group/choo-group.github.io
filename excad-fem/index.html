@@ -1,0 +1,36 @@
+---
+# 검증 예시를 더하려면 결과 파일을 이 폴더에 넣고 cases에 한 묶음을 더합니다.
+# link가 없는 사례는 링크 대신 "준비 중"으로 나옵니다. image는 assets/img/excad-fem/에 둡니다.
+# 검색과 사이트맵에서 빠지고 메뉴에도 없습니다. 질문은 _includes/excad-questions.html에 있습니다.
+layout: default
+lang: ko
+title: EXCAD FEM 검증 예시
+description: 개발 중인 굴착 해석 프로그램 EXCAD FEM의 검증 예시
+permalink: /excad-fem/
+sitemap: false
+noindex: true
+warning: 개발 중인 프로그램의 검증&nbsp;예시이며 설계에 쓰지 않습니다.
+intro: 문헌에 실린 굴착 문제를 문헌의 물성 그대로 풀고, 맞추기 위한 조정 없이 결과를 그대로 보입니다. 각 사례에서 굴착 단계를 재생하고 변위 분포, 벽체 변위와 모멘트, 배면 침하를 볼 수 있습니다.
+cases:
+  - name: Schweiger (1998) 깊은 굴착 벤치마크
+    link: /excad-fem/schweiger1998.html
+    text: 굴착 깊이 12 m, 버팀보 2단, Mohr-Coulomb. 계측이 없는 가상 문제로, 참가 12팀 결과의 범위와 비교합니다.
+    source: Schweiger (1998); Potts &amp; Zdravković (2001), 8.11.3절
+    image: /assets/img/excad-fem/schweiger1998.webp
+    image_w: 1404
+    image_h: 906
+    alt: 최종 굴착 단계의 수평변위 분포. 벽체 아래쪽에서 변위가 가장 크다.
+    caption: 최종 굴착 단계의 수평변위 (mm, 굴착 쪽 +)
+  - name: 시카고 SQBRC 굴착
+    text: 버팀보와 앵커로 지지한 굴착을 경사계 실측과 비교합니다.
+    source: Kim &amp; Finno (2019), J. Geotech. Geoenviron. Eng. 145(9)
+---
+{% include head.html title=page.title joined=true %}
+<section class="ovw course fem"><div class="in"><div class="ov"><p class="lead">{{ page.warning }}</p><p>{{ page.intro }}</p></div></div></section>
+<div class="body fem">
+{% for c in page.cases %}<section class="case{% unless c.image %} plain{% endunless %}"><div><p class="m">사례 {{ forloop.index }}</p><h2>{{ c.name }}</h2><p>{{ c.text }}</p><p class="m">출처: {{ c.source }}</p>
+<p>{% if c.link %}<a class="go" href="{{ c.link }}">해석 결과 보기</a>{% else %}<span class="wait">준비 중</span>{% endif %}</p></div>
+{% if c.image %}<figure><a href="{{ c.link }}" tabindex="-1" aria-hidden="true"><img src="{{ c.image }}" alt="{{ c.alt | escape }}" width="{{ c.image_w }}" height="{{ c.image_h }}"></a><figcaption>{{ c.caption }}</figcaption></figure>{% endif %}</section>
+{% endfor %}
+{% include excad-questions.html %}
+</div>

@@ -1,0 +1,26 @@
+<!-- EXCAD FEM: 현장 경험자께 드리는 질문. 이 조각만 옮겨 넣으면 됩니다(스타일과 스크립트 포함, 바깥 자원 없음, 전송·저장 없음). -->
+<section id="xq" lang="ko">
+<style>
+#xq{max-width:900px;font-size:16px;line-height:1.7}#xq h2{font-size:22px;font-weight:600;color:#0f0f70;margin:0 0 6px;padding-bottom:6px;border-bottom:2px solid #f78f1e}
+#xq p{margin:8px 0}#xq ol{padding-left:22px;margin:14px 0}#xq li{margin:0 0 16px}#xq label{display:block;font-weight:600}
+#xq textarea{display:block;width:100%;box-sizing:border-box;min-height:64px;margin-top:6px;padding:8px 10px;font:inherit;font-size:15px;border:1px solid #c9c7a0;border-radius:4px;resize:vertical}
+#xq textarea:focus{outline:2px solid #f78f1e;outline-offset:1px}#xq button{font:inherit;font-weight:600;padding:9px 18px;border:0;border-radius:4px;background:#f78f1e;color:#0f0f70;cursor:pointer}
+#xq .s{font-size:14px;color:#555}#xq .first{display:inline-block;margin-left:6px;padding:0 8px;font-size:12px;font-weight:600;border-radius:10px;background:#0f0f70;color:#fff;vertical-align:middle}#xq-msg{margin-left:10px;font-size:14px;color:#024638}
+</style>
+<h2>현장 경험자께 여쭙니다</h2>
+<p>해석 결과에 영향이 큰데 문헌만으로는 정하기 어려웠던 것들입니다. 아시는 만큼만 편하게 적어 주시면 됩니다. 시간이 없으시면 1번과 3번이 먼저입니다.</p>
+<ol>
+<li><label for="xq1">앵커 긴장력은 보통 설계축력의 몇 % 정도로 주나요? 정착하고 나면 얼마나 빠지나요? <span class="first">먼저</span></label><textarea id="xq1"></textarea></li>
+<li><label for="xq2">버팀보 선행하중은 실제로 얼마나 주나요? 도면대로 들어가는 편인가요?</label><textarea id="xq2"></textarea></li>
+<li><label for="xq3">버팀보나 앵커를 설치하기 전에, 계획보다 더 파는 경우가 흔한가요? 보통 얼마나 더 파나요? <span class="first">먼저</span></label><textarea id="xq3"></textarea></li>
+<li><label for="xq4">벽체 변위가 계산보다 크게 나올 때, 가장 먼저 의심하시는 것은 무엇인가요?</label><textarea id="xq4"></textarea></li>
+<li><label for="xq5">벽체와 흙 사이 마찰은 설계에서 어떻게 보시나요? H-pile 토류판, CIP, 지하연속벽에 따라 다르게 보시나요?</label><textarea id="xq5"></textarea></li>
+</ol>
+<p><button type="button" id="xq-copy">적은 답 모두 복사</button><span id="xq-msg" role="status"></span></p>
+<p class="s">적으신 답은 어디에도 전송하거나 저장하지 않습니다. 이 화면에만 있고, 페이지를 닫으면 사라집니다. 복사한 뒤 메신저나 메일에 붙여 보내 주세요.</p>
+<script>
+(function(){var b=document.getElementById('xq-copy'),m=document.getElementById('xq-msg');b.addEventListener('click',function(){var t=[];for(var i=1;i<=5;i++){var a=document.getElementById('xq'+i),l=a.parentNode.querySelector('label').firstChild.textContent.trim();t.push(i+'. '+l+'\n답: '+(a.value.trim()||'(비움)'))}t=t.join('\n\n');
+function ok(){m.textContent='복사했습니다.'}function fb(){var x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');ok()}catch(e){m.textContent='복사하지 못했습니다. 답을 직접 선택해 복사해 주세요.'}document.body.removeChild(x)}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()})})();
+</script>
+</section>
