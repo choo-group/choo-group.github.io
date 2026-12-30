@@ -1,7 +1,7 @@
 ---
 # 사례를 더하려면 결과 파일을 이 폴더에 넣고 cases에 한 묶음을 더합니다.
 # 글, 그래프, 표의 숫자는 EXCAD의 site/index.html과 같습니다. 그래프는 _includes/excad/, 그림은 assets/img/excad-fem/에 둡니다.
-# stages: 맨 위 그림의 단계별 값(굴착 깊이 m, 벽체 최대 변위 mm, 지표 최대 침하 mm). 그림은 berlin0.webp부터 차례로 둡니다.
+# stages: 맨 위 그림의 단계별 값(굴착 깊이 m, 벽체 최대 변위 mm, 지표 최대 침하 mm). 그림은 pit0.webp부터 차례로 둡니다.
 # 검색과 사이트맵에서 빠지고 메뉴에도 없습니다.
 layout: default
 lang: ko
@@ -12,8 +12,23 @@ icon_dir: /excad-fem
 permalink: /excad-fem/
 sitemap: false
 noindex: true
-stages: [["0", 0, 0], ["4.8", 9, 7], ["9.3", 8, 7], ["14.4", 20, 11], ["16.8", 21, 14]]
+stages: [["0.0", 0, 0], ["3.2", 14, 7], ["6.5", 39, 23], ["9.8", 68, 43], ["10.5", 74, 48], ["13.4", 89, 61], ["14.1", 96, 66], ["16.3", 100, 73]]
 cases:
+  - name: 3차원 굴착 해석 예제
+    link: /excad-fem/finno2007_3d.html
+    text: 굴착 평면이 작을수록 모서리가 벽체를 구속하여 변위가 감소하는 효과를 3차원으로 해석하고, 문헌의 3차원 해석과 비교하였다. 한 변 80 m 굴착의 중앙은 평면변형 해석과 거의 같았고, 한 변 20 m 굴착에서는 변위가 약 70%로 감소하였다. 한 변 80 m의 변위는 가정한 버팀보 강성과 벽면 마찰의 영향으로 문헌보다 작았으며, 두 조건을 바꾸어 해석하면 문헌과의 차이가 6% 이내로 줄어든다. 한 변 20 m에서는 같은 조건으로 바꾸어도 최종 굴착 시 약 20%의 차이가 남는다.
+    time: 464
+    scale: 한 변 80 m 굴착의 7단계 전체를 3차원으로 해석한 시간. 대칭 조건으로 1/4을 모델링한 요소망(절점 64,715개), 코어 4개. 그래프와 표의 80 m 굴착과 같은 해석이다.
+    source: Finno 등(2007). 문헌의 값은 그림에서 육안으로 판독
+    image: /assets/img/excad-fem/finno3d.webp
+    alt: 한 변 80 m 굴착을 중앙에서 자른 3차원 해석 결과. 버팀보 4단으로 지지한 널말뚝 벽체와 지층
+    chart: finno3d
+    caption: 벽체 3 m 배면의 수평변위, 한 변 80 m, 깊이 16.3 m
+    keys: [["ln", "EXCAD FEM"], ["mk", "문헌의 3차원 해석"]]
+    cols: ["EXCAD FEM", "문헌의 3차원 해석"]
+    rows:
+      - ["최대 수평변위, 한 변 80 m (mm)", "92", "116"]
+      - ["평면변형 해석에 대한 변위의 비, 한 변 20 m", "0.70", "0.74"]
   - name: 베를린 모래 굴착
     link: /excad-fem/berlin_ak16.html
     text: 모래 지반에서 지하연속벽을 앵커 3단으로 지지하여 깊이 16.8 m를 굴착한 현장이다. 해석으로 구한 벽체 최대 수평변위는 실측과 0.5 mm 차이로 유사하였고, 실측값이 있는 모든 깊이에서 차이가 2.5 mm 이내였다. PLAXIS 해석값보다는 2.0 mm 작았으며, 차이는 벽체 상부에서 컸다.
@@ -85,10 +100,10 @@ plan:
 ---
 {% assign last = page.stages | size | minus: 1 %}
 <nav class="sub solid" aria-label="이 페이지의 메뉴"><div class="in"><a href="#cases" data-part="cases">검증 사례</a><a href="#plan" data-part="plan">개발 방향</a><a href="/excad-fem/b1_beam_fem.html">설계 예제</a></div></nav>
-<div class="stg" id="stg"><div class="op"><div class="fr">{% for s in page.stages %}<img src="/assets/img/excad-fem/berlin{{ forloop.index0 }}.webp" srcset="/assets/img/excad-fem/berlin{{ forloop.index0 }}-1000.webp 1000w, /assets/img/excad-fem/berlin{{ forloop.index0 }}.webp 2000w" sizes="100vw" width="2000" height="960" alt="{% if forloop.last %}베를린 굴착의 입체 해석 화면. 앵커 3단으로 지지한 지하연속벽과 모래 지반{% endif %}"{% if forloop.last %} class="on"{% endif %}>{% endfor %}</div>
+<div class="stg" id="stg"><div class="op"><div class="fr">{% for s in page.stages %}<img src="/assets/img/excad-fem/pit{{ forloop.index0 }}.webp" srcset="/assets/img/excad-fem/pit{{ forloop.index0 }}-1000.webp 1000w, /assets/img/excad-fem/pit{{ forloop.index0 }}.webp 2000w" sizes="100vw" width="2000" height="960" alt="{% if forloop.last %}한 변 80 m 굴착의 3차원 해석 화면. 버팀보 4단으로 지지한 벽체와 지층의 중앙 단면{% endif %}"{% if forloop.last %} class="on"{% endif %}>{% endfor %}</div>
 <div class="ti"><h1>EXCAD<br>FEM</h1><p class="d">흙막이 굴착의 단계별 거동을 해석하는 유한요소해석 프로그램</p><p>문헌에 보고된 굴착 사례로 검증하며 개발하고 있다.</p><p><a class="go or" href="#cases">검증 사례 보기</a></p></div></div>
-<div class="sb"><div><p>베를린 모래 굴착의 해석 결과. 2차원 해석 결과를 벽체 방향으로 늘려 표현하였으며, 변형은 100배로 확대하였다.</p><div class="stp" role="group" aria-label="굴착 단계 선택"><button class="pl" type="button">재생</button>{% for s in page.stages %}<button type="button" data-v="{{ s | join: '|' }}" aria-label="{% if forloop.first %}굴착 전{% else %}{{ forloop.index0 }}단계{% endif %}" aria-pressed="{{ forloop.last }}">{{ forloop.index0 }}</button>{% endfor %}</div></div>
-<dl><div><dt>굴착 깊이</dt><dd><span>{{ page.stages[last][0] }}</span> <small>m</small></dd></div><div><dt>벽체 최대 변위 (선단 기준)</dt><dd><span>{{ page.stages[last][1] }}</span> <small>mm</small></dd></div><div><dt>지표 최대 침하</dt><dd><span>{{ page.stages[last][2] }}</span> <small>mm</small></dd></div></dl></div></div>
+<div class="sb"><div><p>한 변 80 m 굴착의 3차원 해석 결과. 변형은 50배로 확대하였으며, 버팀보의 배치와 장비는 표시용이다.</p><div class="stp" role="group" aria-label="굴착 단계 선택"><button class="pl" type="button">재생</button>{% for s in page.stages %}<button type="button" data-v="{{ s | join: '|' }}" aria-label="{% if forloop.first %}굴착 전{% else %}{{ forloop.index0 }}단계{% endif %}" aria-pressed="{{ forloop.last }}">{{ forloop.index0 }}</button>{% endfor %}</div></div>
+<dl><div><dt>굴착 깊이</dt><dd><span>{{ page.stages[last][0] }}</span> <small>m</small></dd></div><div><dt>벽체 최대 변위</dt><dd><span>{{ page.stages[last][1] }}</span> <small>mm</small></dd></div><div><dt>지표 최대 침하</dt><dd><span>{{ page.stages[last][2] }}</span> <small>mm</small></dd></div></dl></div></div>
 <div class="body fem">
 <h2 id="cases">검증 사례</h2>
 <div class="fi"><p>문헌의 지반 물성과 시공 단계를 적용하여 해석하고, 다른 프로그램의 해석값 및 현장 계측값과 비교하였다. 실측에 맞추기 위하여 물성을 조정하지 않았으며, 문헌에 없는 입력은 가정한 값을 각 보고서의 표에 정리하였다.</p></div>
