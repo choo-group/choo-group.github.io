@@ -72,7 +72,9 @@ plan:
     button: 소단굴착 예제 보기
   - name: 지하안전평가를 위한 침투-변형 연계해석
     chart: plan-seepage
-    text: 굴착에 따른 지하수의 흐름과 지반의 변형을 연계하여 해석하고, 지하안전평가에 필요한 지하수위 저하와 지표 침하, 영향범위를 산정하도록 확장할 예정이다.
+    text: 굴착에 따른 지하수의 흐름과 지반의 변형을 연계하여 해석하고, 지하안전평가에 필요한 지하수위 저하와 지표 침하, 영향범위를 산정한다. 침투해석의 수압을 변형해석에 적용하는 단방향 연계를 먼저 구현하였고, 두 해석을 동시에 수행하는 양방향 연계로 확장할 예정이다.
+    link: /excad-fem/b1_seepage_fem.html
+    button: 단방향 연계 예제 보기
   - name: 계측 데이터를 이용한 역해석
     chart: plan-inverse
     text: 시공 중에 계측한 벽체 변위와 침하로 지반 물성을 보정하고, 보정한 물성으로 다음 굴착 단계의 거동을 예측하는 기능을 개발할 예정이다.
@@ -88,7 +90,7 @@ plan:
 <div class="fi"><p>문헌의 지반 물성과 시공 단계를 적용하여 해석하고, 다른 프로그램의 해석값 및 현장 계측값과 비교하였다. 실측에 맞추기 위하여 물성을 조정하지 않았으며, 문헌에 없는 입력은 가정한 값을 각 보고서의 표에 정리하였다.</p></div>
 {% include excad/cases.html list=page.cases %}</div>
 <section class="dark plan" id="plan"><div class="in"><h2>개발 방향</h2>
-<p class="lead">문헌 사례로 해석을 검증하는 작업과 함께, 설계와 지하안전평가, 시공 관리에 활용하기 위한 다음 세 가지 기능을 개발할 예정이다.</p>
+<p class="lead">문헌 사례로 해석을 검증하는 작업과 함께, 설계와 지하안전평가, 시공 관리에 활용하기 위한 다음 세 가지 기능을 개발하고 있다.</p>
 <div class="g3">{% for p in page.plan %}<div>{% include excad/{{ p.chart }}.svg %}<h3>{{ p.name }}</h3><p>{{ p.text }}</p>{% if p.link %}<p class="bt"><a class="go or" href="{{ p.link }}">{{ p.button }}</a></p>{% endif %}</div>{% endfor %}</div>
 <p class="m">그림은 개발 내용을 설명하기 위한 개념도이다.</p></div></section>
 <script>{const R=document.getElementById("stg"),I=[...R.querySelectorAll(".fr img")],B=[...R.querySelectorAll("[data-v]")],O=[...R.querySelectorAll("dd span")],P=R.querySelector(".pl"),N=B.length-1;let t=0;
