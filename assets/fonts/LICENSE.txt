@@ -1,3 +1,4 @@
 Paperlogy: Copyright (c) 2024 PT&, redesigned by Lee Juim, glyphs from Gmarket Sans and Montserrat.
 Licensed under the SIL Open Font License, Version 1.1: https://scripts.sil.org/OFL
 Files are unmodified. Source: https://freesentation.blog/paperlogyfont
+TeX Gyre Heros (used only for the charts on the EXCAD FEM page, there named "EXCAD Graph"): GUST Font License, see TeXGyreHeros-LICENSE.txt. https://www.gust.org.pl/projects/e-foundry/tex-gyre
