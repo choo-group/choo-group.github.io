@@ -61,6 +61,7 @@ cases:
       - ["지표 최대 침하 (mm)", "75", "71", "78"]
   - name: 시카고 SQBRC 굴착
     link: /excad-fem/sqbrc_kim_finno2019.html
+    result: /excad-fem/result.html?c=1
     text: 널말뚝을 앵커 2단과 버팀보 1단으로 지지하여 깊이 13.1 m를 굴착한 현장이다. 벽체의 변형 형태는 실측과 유사하였으나, 최대 변위는 PLAXIS 해석값보다 12%, 실측보다 27% 작았다. 앵커 긴장력에 따라 결과가 크게 달라졌다.
     time: 10
     scale: 굴착 4단계 전체. 자동으로 만든 실무 기본 요소망(절점 3,219개), 코어 4개. 그래프와 표를 구한 해석과는 해석 영역도 다르며, 차이는 벽체 변위 1.2%, 지표 침하 1.4%
@@ -88,6 +89,7 @@ plan:
     chart: plan-beam
     text: EXCAD의 탄소성 보 해석과 같은 입력으로 FEM을 수행하고, 두 결과를 함께 검토하여 벽체와 지보재를 설계할 수 있도록 개발할 예정이다.
     link: /excad-fem/b1_beam_fem.html
+    result: /excad-fem/result.html?c=0
     button: 소단굴착 예제 보기
   - name: 지하안전평가를 위한 침투-변형 연계해석
     chart: plan-seepage
@@ -110,7 +112,7 @@ plan:
 {% include excad/cases.html list=page.cases %}</div>
 <section class="dark plan" id="plan"><div class="in"><h2>개발 방향</h2>
 <p class="lead">문헌 사례로 해석을 검증하는 작업과 함께, 설계와 지하안전평가, 시공 관리에 활용하기 위한 다음 세 가지 기능을 개발하고 있다.</p>
-<div class="g3">{% for p in page.plan %}<div>{% include excad/{{ p.chart }}.svg %}<h3>{{ p.name }}</h3><p>{{ p.text }}</p>{% if p.link %}<p class="bt"><a class="go or" href="{{ p.link }}">{{ p.button }}</a></p>{% endif %}</div>{% endfor %}</div>
+<div class="g3">{% for p in page.plan %}<div>{% include excad/{{ p.chart }}.svg %}<h3>{{ p.name }}</h3><p>{{ p.text }}</p>{% if p.link %}<p class="bt gos"><a class="go or" href="{{ p.link }}">{{ p.button }}</a>{% if p.result %} <a class="go or" href="{{ p.result }}">결과 화면 보기</a>{% endif %}</p>{% endif %}</div>{% endfor %}</div>
 <p class="m">그림은 개발 내용을 설명하기 위한 개념도이다.</p></div></section>
 <script>{const R=document.getElementById("stg"),I=[...R.querySelectorAll(".fr img")],B=[...R.querySelectorAll("[data-v]")],O=[...R.querySelectorAll("dd span")],P=R.querySelector(".pl"),N=B.length-1;let t=0;
 const go=k=>{I.forEach((e,i)=>e.classList.toggle("on",i===k));B.forEach((b,i)=>b.setAttribute("aria-pressed",i===k));B[k].dataset.v.split("|").forEach((v,i)=>O[i].textContent=v)},stop=()=>{clearInterval(t);t=0;P.textContent="재생"},play=()=>{let k=0;go(0);P.textContent="멈춤";t=setInterval(()=>{go(++k);if(k===N)stop()},1100)};
