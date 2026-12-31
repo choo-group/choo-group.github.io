@@ -316,3 +316,4 @@ footer { padding-block: 40px; font-size: 15px; } footer p { text-wrap: balance; 
 @media (max-width: 640px) { .fem .case svg text { font-size: 20.5px; } .fem .case svg .ax { font-size: 21px; } .fem .case figcaption span { font-size: 16px; } }
 @media (max-width: 375px) { .fem .case svg text { font-size: 21.4px; } .fem .case svg .ax { font-size: 21.8px; } }
 .fem .case figure { container-type: inline-size; } @container (min-width: 540px) { .fem .case svg text { font-size: 15.5px; } .fem .case svg .ax { font-size: 17px; } }
+.gos { display: flex; flex-wrap: wrap; gap: 10px; }
